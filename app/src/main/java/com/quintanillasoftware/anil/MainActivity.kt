@@ -30,7 +30,8 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Solo en la versión debug: anil://debug?nivel=5&pasos=3 abre el nivel 5 con
-     * 3 movimientos de la solución hechos; &resolver=1 lo termina. Lo usan las
+     * 3 pasos de la solución hechos; &resolver=1 la termina y abre la tela
+     * (nivel=0 abre el Encargo del día). Lo usan las
      * capturas automáticas de la CI. En la versión de Play no hace nada.
      */
     private fun handleDebugLink(intent: Intent?) {
@@ -41,6 +42,11 @@ class MainActivity : ComponentActivity() {
         val pasos = data.getQueryParameter("pasos")?.toIntOrNull() ?: 0
         val resolver = data.getQueryParameter("resolver") != null
         vm.debugOpen(nivel - 1, pasos, resolver)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        vm.onResume()
     }
 
     override fun onPause() {

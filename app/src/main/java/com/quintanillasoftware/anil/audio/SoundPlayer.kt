@@ -5,12 +5,15 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import com.quintanillasoftware.anil.core.Synth
 
+/** Efectos de sonido de Añil (todos generados por [Synth]). */
+enum class Sfx { FOLD, UNFOLD, TIE, SPLASH, AIR, TAP, WIN, MISS }
+
 /**
- * Reproductor de los sonidos generados por [Synth]. Copiado de Constelia (audio/SoundPlayer.kt).
+ * Reproductor de los sonidos generados por [Synth].
  *
- * Un solo hilo mezcla campanas sueltas (estrellas que se encienden) y el fondo
- * ambiental ("la música de las esferas"). El hilo se apaga solo cuando no hay
- * nada sonando, así no gasta batería.
+ * Un solo hilo mezcla los efectos sueltos y el fondo del taller (agua y
+ * marimba lejana). El hilo se apaga solo cuando no hay nada sonando, así no
+ * gasta batería.
  */
 object SoundPlayer {
     @Volatile var enabled: Boolean = true
@@ -20,19 +23,25 @@ object SoundPlayer {
         }
 
     private val lock = Object()
-    private val cache = HashMap<Int, FloatArray>()
-    private val activationSound: FloatArray by lazy { Synth.activation() }
-    private val errorSound: FloatArray by lazy { Synth.error() }
+    private val cache = java.util.EnumMap<Sfx, FloatArray>(Sfx::class.java)
+
+    private fun make(s: Sfx): FloatArray = when (s) {
+        Sfx.FOLD -> Synth.swish()
+        Sfx.UNFOLD -> Synth.unfold()
+        Sfx.TIE -> Synth.tie()
+        Sfx.SPLASH -> Synth.splash()
+        Sfx.AIR -> Synth.air()
+        Sfx.TAP -> Synth.tap()
+        Sfx.WIN -> Synth.win()
+        Sfx.MISS -> Synth.miss()
+    }
+
+    private fun data(s: Sfx): FloatArray = synchronized(cache) { cache.getOrPut(s) { make(s) } }
 
     /** Prepara los sonidos en segundo plano para que el primero no tarde. */
     fun warmUp() {
-        Thread({
-            runCatching {
-                activationSound
-                errorSound
-                for (s in 0..9) chime(s, 0.45, -1)
-            }
-        }, "anil-audio-warmup").apply { isDaemon = true; start() }
+        Thread({ runCatching { Sfx.entries.forEach { data(it) } } }, "anil-audio-warmup")
+            .apply { isDaemon = true; start() }
     }
     private val voices = ArrayList<IntArrayVoice>()
     private var ambient: Synth.Ambient? = null
@@ -40,26 +49,9 @@ object SoundPlayer {
 
     private class IntArrayVoice(val data: FloatArray, var pos: Int = 0, var delay: Int = 0)
 
-    /** Campana de la nota [step] de la pentatónica (0 = La4). */
-    fun chime(step: Int, volume: Double = 0.45, delayMs: Int = 0) {
+    fun play(s: Sfx, delayMs: Int = 0) {
         if (!enabled) return
-        val key = step * 100 + (volume * 100).toInt()
-        val data = synchronized(cache) {
-            cache.getOrPut(key) { Synth.chime(Synth.pentatonic(step), 1.6, volume) }
-        }
-        if (delayMs >= 0) add(data, delayMs)
-    }
-
-    /** Sonido de error: la estrella quedó en un lugar donde no puede ir. */
-    fun error() {
-        if (!enabled) return
-        add(errorSound, 0)
-    }
-
-    /** Sonido de "activación": las estrellas despiertan. */
-    fun activation() {
-        if (!enabled) return
-        add(activationSound, 0)
+        add(data(s), delayMs)
     }
 
     /** Empieza el fondo ambiental (si ya suena, no hace nada). */

@@ -1,134 +1,235 @@
 package com.quintanillasoftware.anil.ui
 
-import android.content.Intent
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.quintanillasoftware.anil.GameViewModel
 import com.quintanillasoftware.anil.Mode
 import com.quintanillasoftware.anil.R
 import com.quintanillasoftware.anil.Screen
-import com.quintanillasoftware.anil.core.Board
-import kotlin.math.ceil
-import kotlin.math.min
+import com.quintanillasoftware.anil.core.Orders
+import com.quintanillasoftware.anil.nowMs
+import kotlin.math.sin
 
 @Composable
 fun AppRoot(vm: GameViewModel) {
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(Workshop.background)
-            .safeDrawingPadding()
-    ) {
+    Box(Modifier.fillMaxSize().background(Workshop.background).safeDrawingPadding()) {
         when (vm.screen) {
             Screen.HOME -> HomeScreen(vm)
+            Screen.LEVELS -> LevelsScreen(vm)
             Screen.GAME -> GameScreen(vm)
-            Screen.RESULT -> ResultScreen(vm)
-        }
-        if (vm.loading) {
-            CircularProgressIndicator(Modifier.align(Alignment.Center), color = Workshop.Gold)
         }
     }
+}
+
+// ---------------------------------------------------------------- Piezas comunes
+@Composable
+fun Pill(
+    text: String, modifier: Modifier = Modifier, primary: Boolean = false, on: Boolean = false,
+    enabled: Boolean = true, onClick: () -> Unit,
+) {
+    val bg = when { primary -> Workshop.Gold; on -> Workshop.Text; else -> Workshop.Surface }
+    val fg = if (primary || on) Workshop.BgBottom else Workshop.Text
+    Box(
+        modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(bg.copy(alpha = if (enabled) 1f else 0.4f))
+            .border(1.5.dp, if (primary || on) bg else Workshop.Line, RoundedCornerShape(14.dp))
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, color = fg.copy(alpha = if (enabled) 1f else 0.6f), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center)
+    }
+}
+
+/** Dibuja un diseño de tela n×n. [compare] marca en dorado los cuadros distintos. */
+fun DrawScope.drawPattern(shades: List<Int>, n: Int, compare: List<Int>? = null) {
+    val z = size.width / n
+    for (i in shades.indices) {
+        val tl = Offset((i % n) * z, (i / n) * z)
+        drawRect(Indigo.shades[shades[i]], tl, Size(z + 0.5f, z + 0.5f))
+        if (compare != null && compare[i] != shades[i]) drawRect(Workshop.Gold, tl + Offset(2f, 2f), Size(z - 4f, z - 4f), style = Stroke(3f))
+    }
+}
+
+@Composable
+fun PatternView(shades: List<Int>, n: Int, modifier: Modifier, compare: List<Int>? = null) {
+    Canvas(modifier.aspectRatio(1f).clip(RoundedCornerShape(8.dp))) { drawPattern(shades, n, compare) }
+}
+
+/** Reloj por cuadro. Léelo dentro de un dibujo para no recomponer la pantalla entera. */
+@Composable
+private fun frameClock(): State<Long> {
+    val f = remember { mutableLongStateOf(nowMs()) }
+    LaunchedEffect(Unit) { while (true) withFrameMillis { f.longValue = nowMs() } }
+    return f
 }
 
 // ---------------------------------------------------------------- Portada
 @Composable
 fun HomeScreen(vm: GameViewModel) {
     val d = vm.data
+    val showcase = remember { listOf(Orders.level(6), Orders.level(14), Orders.level(25)) }
+    val doneToday = d.dailyBest[vm.today()]
     Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 28.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Spacer(Modifier.height(12.dp))
-        Text(stringResource(R.string.app_name).uppercase(), style = MaterialTheme.typography.headlineLarge, color = Workshop.Gold)
-        Text(stringResource(R.string.tagline), style = MaterialTheme.typography.titleMedium, color = Workshop.Mist)
-        // Muestra decorativa: las tinas del icono, con los 8 tintes.
-        DyeStrip(Modifier.fillMaxWidth().height(28.dp), patterns = d.patterns)
-        Spacer(Modifier.height(8.dp))
-
-        BigButton(stringResource(R.string.play_path, d.nextLevel + 1)) { vm.playPath() }
-
-        // Tinte del día
-        Card(
-            colors = CardDefaults.cardColors(containerColor = Workshop.Surface),
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier.fillMaxWidth(),
+        DryingLine(showcase, Modifier.fillMaxWidth().height(250.dp))
+        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Workshop.Text, fontSize = 52.sp)
+        Text(stringResource(R.string.tagline), style = MaterialTheme.typography.titleMedium, color = Workshop.Gold)
+        Spacer(Modifier.height(4.dp))
+        Pill(stringResource(R.string.play_path, d.nextLevel + 1), Modifier.fillMaxWidth(), primary = true) { vm.openLevel(d.nextLevel) }
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Workshop.Surface).clickable { vm.openDaily() }.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.daily_title, vm.todayNumber().toInt()), style = MaterialTheme.typography.titleLarge, color = Workshop.Gold)
-                val best = d.dailyBest[vm.today()]
-                if (best != null) {
-                    Text(stringResource(R.string.daily_done, best, "✓"), style = MaterialTheme.typography.bodyMedium)
-                }
-                Text(stringResource(R.string.streak, vm.shownStreak), style = MaterialTheme.typography.bodyMedium, color = Workshop.Mist)
-                OutlinedButton(onClick = { vm.playDaily() }, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
-                    Text(stringResource(R.string.daily_play), style = MaterialTheme.typography.labelLarge, color = Workshop.Text)
-                }
-            }
+            Text(stringResource(R.string.daily_title), style = MaterialTheme.typography.titleMedium, color = Workshop.Text)
+            Text(
+                if (doneToday != null) stringResource(R.string.daily_done, doneToday) else stringResource(R.string.daily_play),
+                color = Workshop.Mist, fontSize = 15.sp,
+            )
+            if (d.streak > 0) Text(stringResource(R.string.streak, d.streak), color = Workshop.Gold, fontSize = 14.sp)
         }
-
-        Text(stringResource(R.string.stars_total, d.totalStars) + "  ★", style = MaterialTheme.typography.bodyLarge, color = Workshop.Gold)
-
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            TextButton(onClick = { vm.toggleSound() }, modifier = Modifier.weight(1f)) {
-                Text(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), color = Workshop.Mist, textAlign = TextAlign.Center)
-            }
-            TextButton(onClick = { vm.togglePatterns() }, modifier = Modifier.weight(1f)) {
-                Text(stringResource(if (d.patterns) R.string.patterns_on else R.string.patterns_off), color = Workshop.Mist, textAlign = TextAlign.Center)
-            }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Pill(stringResource(R.string.levels) + "  " + stringResource(R.string.stars_total, d.totalStars), Modifier.weight(1f)) { vm.screen = Screen.LEVELS }
+            Pill(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), Modifier.weight(1f)) { vm.toggleSound() }
         }
-        Text(stringResource(R.string.studio), style = MaterialTheme.typography.bodyMedium, color = Workshop.Mist)
+        Spacer(Modifier.height(4.dp))
+        Text(stringResource(R.string.fact), color = Workshop.Mist, fontSize = 14.sp, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.studio), color = Workshop.Mist.copy(alpha = 0.7f), fontSize = 13.sp)
     }
 }
 
+/** Telas teñidas secándose en un lazo, meciéndose con el viento, sobre la tina. */
 @Composable
-private fun BigButton(text: String, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Workshop.Gold, contentColor = Workshop.BgBottom),
-    ) { Text(text, style = MaterialTheme.typography.titleMedium, color = Workshop.BgBottom) }
+fun DryingLine(cloths: List<com.quintanillasoftware.anil.core.Order>, modifier: Modifier) {
+    val clock = frameClock()
+    Canvas(modifier) {
+        val now = clock.value
+        val w = size.width
+        val h = size.height
+        val lineY = h * 0.12f
+        val sag = Path().apply { moveTo(0f, lineY - 10f); quadraticTo(w / 2, lineY + 22f, w, lineY - 10f) }
+        drawPath(sag, Workshop.CordLight, style = Stroke(3f))
+        val cw = w * 0.26f
+        cloths.forEachIndexed { i, o ->
+            val cx = w * (0.2f + 0.3f * i)
+            val top = lineY - 10f + 32f * (1 - ((cx - w / 2) / (w / 2)).let { it * it }) * 0.5f + 4f
+            val ang = sin(now / (900f + i * 170f) + i * 1.7f) * 4.5f
+            rotate(ang, Offset(cx, top)) {
+                val z = cw / o.n
+                // Ondulación: cada fila se desplaza un poco, como tela al viento.
+                for (y in 0 until o.n) {
+                    val wave = sin(now / 350f + y * 0.6f + i) * (y + 1) * 0.5f
+                    for (x in 0 until o.n) {
+                        drawRect(Indigo.shades[o.target[y * o.n + x]], Offset(cx - cw / 2 + x * z + wave, top + y * z), Size(z + 0.6f, z + 0.6f))
+                    }
+                }
+                drawRect(Color(0xFFB07A44), Offset(cx - cw * 0.3f, top - 8f), Size(7f, 18f))
+                drawRect(Color(0xFFB07A44), Offset(cx + cw * 0.3f - 7f, top - 8f), Size(7f, 18f))
+            }
+        }
+        // La tina con su flor cobriza.
+        val vy = h * 0.86f
+        drawRect(Workshop.Wood, Offset(w * 0.05f, vy - 4f), Size(w * 0.9f, 8f))
+        drawRect(Brush.verticalGradient(listOf(Color(0xFF1C2A6E), Color(0xFF0A1030)), vy, h), Offset(w * 0.07f, vy + 4f), Size(w * 0.86f, h - vy - 4f))
+        for (k in 0 until 18) {
+            val fx = w * 0.09f + ((k * 0.381f) % 1f) * w * 0.82f + sin(now / 1300f + k) * 5f
+            val r = 3f + ((k * 0.53f) % 1f) * 5f
+            drawOval(Color(0xFFB06834), Offset(fx - r, vy + 5f - r * 0.5f), Size(r * 2, r))
+        }
+    }
 }
 
+// ---------------------------------------------------------------- Niveles
 @Composable
-private fun DyeStrip(modifier: Modifier, patterns: Boolean) {
-    Canvas(modifier) {
-        val w = size.width / Dyes.size
-        Dyes.forEachIndexed { i, dye ->
-            val r = Rect(Offset(i * w + 3f, 0f), Size(w - 6f, size.height))
-            drawRoundRect(dye.color, r.topLeft, r.size, CornerRadius(8f, 8f))
-            if (patterns) drawPattern(dye.pattern, r)
+fun LevelsScreen(vm: GameViewModel) {
+    BackHandler { vm.screen = Screen.HOME }
+    val d = vm.data
+    Column(Modifier.fillMaxSize().padding(16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Pill(stringResource(R.string.back)) { vm.screen = Screen.HOME }
+            Spacer(Modifier.width(12.dp))
+            Text(stringResource(R.string.levels), style = MaterialTheme.typography.titleLarge)
+        }
+        Spacer(Modifier.height(12.dp))
+        LazyVerticalGrid(GridCells.Fixed(5), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(maxOf(30, d.nextLevel + 10)) { i ->
+                val open = i <= d.nextLevel
+                val stars = d.stars[i] ?: 0
+                Column(
+                    Modifier.aspectRatio(1f).clip(RoundedCornerShape(12.dp))
+                        .background(if (open) Workshop.Surface else Workshop.Surface.copy(alpha = 0.35f))
+                        .clickable(enabled = open) { vm.openLevel(i) },
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                ) {
+                    Text("${i + 1}", color = if (open) Workshop.Text else Workshop.Mist.copy(alpha = 0.4f), fontWeight = FontWeight.SemiBold)
+                    if (stars > 0) Text("★".repeat(stars), color = Workshop.Gold, fontSize = 11.sp)
+                }
+            }
         }
     }
 }
@@ -136,180 +237,118 @@ private fun DyeStrip(modifier: Modifier, patterns: Boolean) {
 // ---------------------------------------------------------------- Juego
 @Composable
 fun GameScreen(vm: GameViewModel) {
-    BackHandler { vm.goHome() }
-    val b = vm.board ?: return
-    val lvl = vm.level ?: return
-    val title = when (val m = vm.mode) {
-        is Mode.Path -> stringResource(R.string.level_n, m.index + 1)
-        is Mode.Daily -> stringResource(R.string.daily_title, m.number.toInt())
-        null -> ""
-    }
-    Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { vm.goHome() }) { Text(stringResource(R.string.back), color = Workshop.Mist) }
-            Spacer(Modifier.weight(1f))
-            Text(title, style = MaterialTheme.typography.titleMedium, color = Workshop.Gold)
-        }
-        Spacer(Modifier.height(6.dp))
-        Text(
-            stringResource(R.string.moves_par, vm.moves, lvl.par),
-            style = MaterialTheme.typography.titleLarge,
-            color = if (vm.moves <= lvl.par) Workshop.Text else Workshop.Mist,
-        )
-        if (vm.moves == 0 && (vm.mode as? Mode.Path)?.index == 0) {
-            Text(stringResource(R.string.hint_tap), style = MaterialTheme.typography.bodyMedium, color = Workshop.Mist, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
-        }
-        BoardView(
-            board = b,
-            selected = vm.selected,
-            patterns = vm.data.patterns,
-            onTap = { vm.tapTube(it) },
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-        )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton(onClick = { vm.undo() }, enabled = vm.canUndo, modifier = Modifier.weight(1f).heightIn(min = 54.dp)) {
-                Text("↶ " + stringResource(R.string.undo), style = MaterialTheme.typography.labelLarge, color = Workshop.Text)
+    val o = vm.order ?: return
+    BackHandler { if (!vm.opening) vm.screen = Screen.HOME }
+    var big by remember { mutableStateOf(false) }
+    val who = stringArrayResource(R.array.who)
+    val what = stringArrayResource(R.array.what)
+    val beatT = rememberInfiniteTransition(label = "encargo")
+    val beat by beatT.animateFloat(1f, 1.05f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "latido")
+    var nudgeOn by remember { mutableStateOf(false) }
+    LaunchedEffect(vm.nudge) { if (vm.nudge != null) { nudgeOn = true; kotlinx.coroutines.delay(2600); nudgeOn = false } }
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Pill("‹", Modifier.width(48.dp)) { if (!vm.opening) vm.screen = Screen.HOME }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        if (vm.levelIndex >= 0) stringResource(R.string.level_n, vm.levelIndex + 1) else stringResource(R.string.daily_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(stringResource(R.string.order_from, who[o.who], what[o.what]), color = Workshop.Mist, fontSize = 13.sp, maxLines = 1)
+                    Text(stringResource(R.string.moves_par, vm.moves, o.par), color = Workshop.Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    // El encargo late suave para invitar a tocarlo.
+                    PatternView(o.target, o.n, Modifier.size(64.dp).graphicsLayer { scaleX = beat; scaleY = beat }.border(2.dp, Workshop.Gold, RoundedCornerShape(8.dp)).clickable { big = true })
+                    Text(stringResource(R.string.order), color = Workshop.Gold, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                }
             }
-            OutlinedButton(onClick = { vm.restart() }, modifier = Modifier.weight(1f).heightIn(min = 54.dp)) {
-                Text("⟲ " + stringResource(R.string.restart), style = MaterialTheme.typography.labelLarge, color = Workshop.Text)
+            val nudge = vm.nudge
+            val hint = when {
+                nudge != null && nudgeOn -> stringResource(nudge.first)
+                o.tutorial >= 0 -> stringResource(listOf(R.string.tut_0, R.string.tut_1, R.string.tut_2, R.string.tut_3, R.string.tut_4, R.string.tut_5)[o.tutorial])
+                else -> stringResource(when (vm.mode) { Mode.FOLD -> R.string.hint_fold; Mode.TIE -> R.string.hint_tie; Mode.DYE -> R.string.hint_dye })
+            }
+            Text(
+                hint, fontSize = 15.sp, color = Workshop.Text,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Workshop.Surface).padding(10.dp),
+            )
+            ClothStage(vm, Modifier.weight(1f).fillMaxWidth())
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(Mode.FOLD to R.string.mode_fold, Mode.TIE to R.string.mode_tie, Mode.DYE to R.string.mode_dye).forEach { (m, r) ->
+                    Pill(stringResource(r), Modifier.weight(1f), on = vm.mode == m) { vm.mode = m }
+                }
+            }
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy) { vm.undo() }
+                Pill(stringResource(R.string.rotate), Modifier.weight(1f), enabled = !vm.busy) { vm.act(com.quintanillasoftware.anil.core.Op.Rotate) }
+                Pill(stringResource(R.string.restart), Modifier.weight(1f), enabled = !vm.opening) { vm.restart() }
+                Pill(stringResource(R.string.open), Modifier.weight(1.5f), primary = true, enabled = !vm.busy) { vm.open() }
             }
         }
+        if (big) {
+            Box(Modifier.fillMaxSize().background(Color(0xDD0A0E22)).clickable { big = false }, contentAlignment = Alignment.Center) {
+                Column(Modifier.padding(24.dp).clip(RoundedCornerShape(18.dp)).background(Workshop.Surface).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(stringResource(R.string.order), style = MaterialTheme.typography.titleLarge)
+                    Spacer(Modifier.height(12.dp))
+                    PatternView(o.target, o.n, Modifier.size(280.dp))
+                    Spacer(Modifier.height(12.dp))
+                    Pill(stringResource(R.string.close_big), Modifier.fillMaxWidth()) { big = false }
+                }
+            }
+        }
+        vm.outcome?.let { ResultCard(vm, it) }
     }
 }
 
-/**
- * Las tinas, dibujadas con código. Hasta 5 por fila. La tina elegida sube un poco
- * y se marca en dorado. Toda la columna de la tina responde al toque.
- */
 @Composable
-fun BoardView(board: Board, selected: Int?, patterns: Boolean, onTap: (Int) -> Unit, modifier: Modifier) {
-    val n = board.size
-    val perRow = if (n <= 5) n else ceil(n / 2.0).toInt()
-    val rows = ceil(n / perRow.toDouble()).toInt()
-    val lift by animateFloatAsState(if (selected != null) 1f else 0f, label = "lift")
-    var rects by remember { mutableStateOf(emptyList<Rect>()) }
-    Canvas(
-        modifier.pointerInput(board, selected) {
-            detectTapGestures { p ->
-                val i = rects.indexOfFirst { r -> p.x in r.left..r.right && p.y in (r.top - r.height * 0.25f)..(r.bottom + r.height * 0.1f) }
-                if (i >= 0) onTap(i)
+private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcome) {
+    val o = vm.order ?: return
+    val pops = remember(r) { List(3) { Animatable(0f) } }
+    LaunchedEffect(r) {
+        pops.forEachIndexed { i, a ->
+            kotlinx.coroutines.delay(if (i == 0) 250 else 220)
+            a.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
+        }
+    }
+    Box(Modifier.fillMaxSize().background(Color(0xDB0A0E22)), contentAlignment = Alignment.Center) {
+        Column(
+            Modifier.padding(20.dp).clip(RoundedCornerShape(20.dp)).background(Workshop.Surface).padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                stringResource(if (!r.ok) R.string.res_miss else if (r.moves < r.par) R.string.res_better else R.string.res_ok),
+                style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
+            )
+            if (r.ok) Row {
+                for (i in 0 until 3) Text(
+                    if (i < r.stars) "★" else "☆", fontSize = 42.sp, color = Workshop.Gold,
+                    modifier = Modifier.padding(horizontal = 4.dp).scale(pops[i].value),
+                )
+            }
+            Text(
+                if (r.ok) stringResource(R.string.res_moves, r.moves, r.par) + (if (r.stars < 3) " " + stringResource(R.string.res_par, r.par) else "")
+                else stringResource(R.string.res_miss_body),
+                color = Workshop.Mist, fontSize = 15.sp, textAlign = TextAlign.Center,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(stringResource(R.string.order), color = Workshop.Mist, fontSize = 13.sp)
+                    PatternView(o.target, o.n, Modifier.size(120.dp))
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(stringResource(R.string.yours), color = Workshop.Mist, fontSize = 13.sp)
+                    PatternView(r.mine, o.n, Modifier.size(120.dp), compare = if (r.ok) null else o.target)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill(stringResource(if (r.ok) R.string.again else R.string.try_again), Modifier.weight(1f)) { vm.dismissOutcome(false) }
+                if (r.ok) Pill(
+                    stringResource(if (vm.levelIndex >= 0) R.string.next_level else R.string.home), Modifier.weight(1f), primary = true,
+                ) { vm.dismissOutcome(true) }
             }
         }
-    ) {
-        val cellW = size.width / perRow
-        val tubeW = min(cellW * 0.62f, 86.dp.toPx())
-        val rowH = size.height / rows
-        val tubeH = min(rowH * 0.72f, tubeW * 3.4f)
-        val out = ArrayList<Rect>(n)
-        for (i in 0 until n) {
-            val row = i / perRow
-            val col = i % perRow
-            val inRow = if (row == rows - 1) n - perRow * (rows - 1) else perRow
-            val rowStart = (size.width - inRow * cellW) / 2f
-            val cx = rowStart + col * cellW + cellW / 2f
-            val cy = row * rowH + rowH / 2f
-            val up = if (selected == i) tubeH * 0.10f * lift else 0f
-            val r = Rect(Offset(cx - tubeW / 2f, cy - tubeH / 2f - up), Size(tubeW, tubeH))
-            out += r.translate(0f, up) // el área de toque no se mueve
-            drawTube(r, board.tubes[i], board.capacity, selected == i, board.isTubeDone(i) && board.tubes[i].isNotEmpty(), patterns)
-        }
-        rects = out
     }
 }
-
-private fun DrawScope.drawTube(r: Rect, layers: List<Int>, capacity: Int, isSelected: Boolean, done: Boolean, patterns: Boolean) {
-    val radius = r.width / 2f
-    val glass = Path().apply {
-        moveTo(r.left, r.top)
-        lineTo(r.left, r.bottom - radius)
-        arcTo(Rect(Offset(r.left, r.bottom - 2 * radius), Size(r.width, 2 * radius)), 180f, -180f, false)
-        lineTo(r.right, r.top)
-        close()
-    }
-    // Interior del vidrio
-    drawPath(glass, Color.White.copy(alpha = 0.06f))
-    val inset = r.width * 0.09f
-    val fillTop = r.top + r.height * 0.08f
-    val layerH = (r.bottom - inset - fillTop) / capacity
-    clipPath(glass) {
-        layers.forEachIndexed { k, dyeIndex ->
-            val dye = Dyes[dyeIndex % Dyes.size]
-            val bottom = r.bottom - inset * 0.5f - k * layerH
-            val lr = Rect(Offset(r.left + inset, bottom - layerH), Size(r.width - 2 * inset, layerH + 1f))
-            drawRect(dye.color, lr.topLeft, lr.size)
-            if (patterns) drawPattern(dye.pattern, lr)
-        }
-    }
-    // Borde del vidrio (dorado si está elegida o terminada)
-    val stroke = when {
-        isSelected -> Workshop.Gold
-        done -> Workshop.Gold.copy(alpha = 0.7f)
-        else -> Workshop.Glass.copy(alpha = 0.85f)
-    }
-    drawPath(glass, stroke, style = Stroke(width = if (isSelected) 5f else 3.5f))
-    drawLine(stroke, Offset(r.left - 6f, r.top), Offset(r.right + 6f, r.top), strokeWidth = 4f)
-    // Brillo del vidrio
-    drawLine(Color.White.copy(alpha = 0.18f), Offset(r.left + r.width * 0.2f, r.top + r.height * 0.1f), Offset(r.left + r.width * 0.2f, r.bottom - radius), strokeWidth = r.width * 0.07f)
-}
-
-/** Dibujo propio de cada tinte, para distinguirlos sin depender del color. */
-fun DrawScope.drawPattern(p: Pattern, r: Rect) {
-    val ink = Color.Black.copy(alpha = 0.28f)
-    val s = 14f
-    clipRect(r.left, r.top, r.right, r.bottom) {
-        when (p) {
-            Pattern.NONE -> {}
-            Pattern.DOTS -> { var y = r.top + s / 2; var row = 0
-                while (y < r.bottom) { var x = r.left + s / 2 + (row % 2) * s / 2; while (x < r.right) { drawCircle(ink, 3f, Offset(x, y)); x += s }; y += s; row++ } }
-            Pattern.DIAGONAL -> { var x = r.left - r.height; while (x < r.right) { drawLine(ink, Offset(x, r.bottom), Offset(x + r.height, r.top), 3f); x += s } }
-            Pattern.HORIZONTAL -> { var y = r.top + s / 2; while (y < r.bottom) { drawLine(ink, Offset(r.left, y), Offset(r.right, y), 3f); y += s } }
-            Pattern.VERTICAL -> { var x = r.left + s / 2; while (x < r.right) { drawLine(ink, Offset(x, r.top), Offset(x, r.bottom), 3f); x += s } }
-            Pattern.CROSS -> { var y = r.top + s / 2
-                while (y < r.bottom) { var x = r.left + s / 2; while (x < r.right) { drawLine(ink, Offset(x - 4, y), Offset(x + 4, y), 2.5f); drawLine(ink, Offset(x, y - 4), Offset(x, y + 4), 2.5f); x += s }; y += s } }
-            Pattern.RINGS -> { var y = r.top + s / 2
-                while (y < r.bottom) { var x = r.left + s / 2; while (x < r.right) { drawCircle(ink, 4.5f, Offset(x, y), style = Stroke(2f)); x += s * 1.2f }; y += s * 1.2f } }
-            Pattern.CHECKS -> { var y = r.top; var row = 0
-                while (y < r.bottom) { var x = r.left + (row % 2) * s / 2; while (x < r.right) { drawRect(ink, Offset(x, y), Size(s / 2, s / 2)); x += s }; y += s / 2; row++ } }
-        }
-    }
-}
-
-// ---------------------------------------------------------------- Resultado
-@Composable
-fun ResultScreen(vm: GameViewModel) {
-    BackHandler { vm.goHome() }
-    val lvl = vm.level ?: return
-    val ctx = LocalContext.current
-    val stars = vm.stars
-    val isDaily = vm.mode is Mode.Daily
-    val name = stringResource(R.string.app_name)
-    val movesWord = stringResource(R.string.moves_word)
-    val shareLabel = stringResource(R.string.share)
-    Column(
-        Modifier.fillMaxSize().padding(28.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
-    ) {
-        Text(stringResource(R.string.solved), style = MaterialTheme.typography.titleLarge, color = Workshop.Gold, textAlign = TextAlign.Center)
-        Text("★".repeat(stars) + "☆".repeat(3 - stars), style = MaterialTheme.typography.headlineLarge, color = Workshop.Gold)
-        Text(stringResource(R.string.result_moves, vm.moves, lvl.par), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(if (stars == 3) R.string.perfect else R.string.near), style = MaterialTheme.typography.bodyLarge, color = Workshop.Mist)
-        DyeStrip(Modifier.fillMaxWidth().height(22.dp).clip(RoundedCornerShape(8.dp)), patterns = vm.data.patterns)
-        if (isDaily) {
-            BigButton(shareLabel) {
-                val text = vm.shareText(name, movesWord) ?: return@BigButton
-                val send = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }
-                runCatching { ctx.startActivity(Intent.createChooser(send, shareLabel)) }
-            }
-        } else {
-            BigButton(stringResource(R.string.next_level)) { vm.nextAfterResult() }
-        }
-        if (stars < 3) {
-            OutlinedButton(onClick = { vm.retry() }, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
-                Text(stringResource(R.string.try_again), style = MaterialTheme.typography.labelLarge, color = Workshop.Text)
-            }
-        }
-        TextButton(onClick = { vm.goHome() }) { Text(stringResource(R.string.home), color = Workshop.Mist) }
-    }
-}
-

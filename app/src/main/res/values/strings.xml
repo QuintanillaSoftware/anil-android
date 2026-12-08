@@ -1,39 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Añil</string>
-    <string name="tagline">Color Sort Puzzle</string>
+    <string name="tagline">Fold · Tie · Dye</string>
     <string name="studio">A Quintanilla Software game</string>
-    <string name="play_path">Play · Level %1$d</string>
-    <string name="daily_title">Dye of the Day #%1$d</string>
-    <string name="daily_play">Play today\'s dye</string>
-    <string name="daily_done">Done today: %1$d moves · %2$s</string>
+    <string name="fact">Salvadoran indigo comes from the jiquilite plant (Indigofera suffruticosa).</string>
+    <string name="play_path">Continue · Level %1$d</string>
+    <string name="levels">Levels</string>
+    <string name="daily_title">Order of the day</string>
+    <string name="daily_play">Dye today\'s order</string>
+    <string name="daily_done">Done today in %1$d moves</string>
     <string name="streak">Streak: %1$d days</string>
-    <string name="stars_total">Stars: %1$d</string>
+    <string name="stars_total">★ %1$d</string>
     <string name="level_n">Level %1$d</string>
+    <string name="order_from">Order from %1$s: %2$s</string>
     <string name="moves_par">Moves %1$d · Par %2$d</string>
+    <string name="order">Order</string>
+    <string name="mode_fold">Fold</string>
+    <string name="mode_tie">Tie</string>
+    <string name="mode_dye">Dye</string>
+    <string name="hint_fold">Swipe across the cloth to fold it: sideways, up, down or diagonally.</string>
+    <string name="hint_tie">Swipe along the cloth to tie a cord on that row or column.</string>
+    <string name="hint_dye">Drag the cloth down into the vat. The deeper you dip, the more rows take the dye.</string>
+    <string name="tut_0">Drag the cloth into the vat. What gets wet comes out green… and turns blue in the air.</string>
+    <string name="tut_1">Fold: swipe down over the cloth. The dye soaks through every layer.</string>
+    <string name="tut_2">↻ Turn is free: use it to dye another edge.</string>
+    <string name="tut_3">Every dip darkens the blue. Dip deeper or shallower to make gradients.</string>
+    <string name="tut_4">Tie: swipe along the cloth to tie a cord. Where it squeezes, the dye can\'t get in. Once tied, it can\'t be folded.</string>
+    <string name="tut_5">Swipe diagonally to fold the cloth into a triangle.</string>
+    <string name="nudge_tied">It\'s already tied, so it can\'t be folded. Dye it, or undo the cord with ↶.</string>
+    <string name="nudge_fold">That fold isn\'t possible right now.</string>
+    <string name="nudge_tie">There\'s already a cord there.</string>
     <string name="undo">Undo</string>
+    <string name="rotate">↻ Turn</string>
     <string name="restart">Restart</string>
+    <string name="open">Untie and open</string>
     <string name="back">‹ Back</string>
-    <string name="solved">Workshop clean!</string>
-    <string name="result_moves">%1$d moves · par %2$d</string>
-    <string name="perfect">Perfect par!</string>
-    <string name="near">So close to par. Try again?</string>
-    <string name="next_level">Next level</string>
-    <string name="try_again">Try for 3 stars</string>
-    <string name="share">Share result</string>
+    <string name="rows_one">1 row</string>
+    <string name="rows_many">%1$d rows</string>
+    <string name="res_ok">Just like the order!</string>
+    <string name="res_better">Better than the master!</string>
+    <string name="res_miss">Close… it doesn\'t match</string>
+    <string name="res_moves">Done in %1$d moves (par %2$d).</string>
+    <string name="res_par">Can you do it in %1$d?</string>
+    <string name="res_miss_body">The marked squares don\'t have the order\'s shade. The cloth unfolds the way it was folded: think backwards.</string>
+    <string name="yours">Your cloth</string>
+    <string name="again">Again</string>
+    <string name="try_again">Try again</string>
+    <string name="next_level">Next order</string>
     <string name="home">Home</string>
-    <string name="moves_word">moves</string>
+    <string name="close_big">Back to the vat</string>
     <string name="sound_on">Sound: on</string>
     <string name="sound_off">Sound: off</string>
-    <string name="patterns_on">Color patterns: on</string>
-    <string name="patterns_off">Color patterns: off</string>
-    <string name="hint_tap">Tap a vat, then tap where to pour. Pour only onto the same dye or into an empty vat.</string>
-    <string name="dye_0">Indigo</string>
-    <string name="dye_1">Cochineal</string>
-    <string name="dye_2">Annatto</string>
-    <string name="dye_3">Walnut</string>
-    <string name="dye_4">Logwood</string>
-    <string name="dye_5">Turmeric</string>
-    <string name="dye_6">Madder</string>
-    <string name="dye_7">Weld + indigo green</string>
+    <string-array name="who">
+        <item>Doña Rosa</item><item>Don Chepe</item><item>Niña Tere</item><item>Don Memo</item>
+        <item>Doña Lupe</item><item>Seño Mari</item><item>Don Toño</item><item>Niña Chayo</item>
+    </string-array>
+    <string-array name="what">
+        <item>a handkerchief</item><item>a shawl</item><item>a napkin</item><item>a tablecloth</item>
+        <item>a shirt</item><item>a scarf</item><item>a cushion</item><item>a ribbon</item>
+    </string-array>
 </resources>

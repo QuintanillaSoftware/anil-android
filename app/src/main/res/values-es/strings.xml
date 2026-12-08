@@ -1,38 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tagline">Ordena colores</string>
+    <string name="tagline">Doblar · Amarrar · Teñir</string>
     <string name="studio">Un juego de Quintanilla Software</string>
-    <string name="play_path">Jugar · Nivel %1$d</string>
-    <string name="daily_title">Tinte del día #%1$d</string>
-    <string name="daily_play">Jugar el tinte de hoy</string>
-    <string name="daily_done">Hecho hoy: %1$d mov. · %2$s</string>
+    <string name="fact">El añil salvadoreño sale del jiquilite (Indigofera suffruticosa).</string>
+    <string name="play_path">Continuar · Nivel %1$d</string>
+    <string name="levels">Niveles</string>
+    <string name="daily_title">Encargo del día</string>
+    <string name="daily_play">Teñir el encargo de hoy</string>
+    <string name="daily_done">Hoy lo lograste en %1$d movidas</string>
     <string name="streak">Racha: %1$d días</string>
-    <string name="stars_total">Estrellas: %1$d</string>
+    <string name="stars_total">★ %1$d</string>
     <string name="level_n">Nivel %1$d</string>
-    <string name="moves_par">Movimientos %1$d · Par %2$d</string>
+    <string name="order_from">Encargo de %1$s: %2$s</string>
+    <string name="moves_par">Movidas %1$d · Par %2$d</string>
+    <string name="order">Encargo</string>
+    <string name="mode_fold">Doblar</string>
+    <string name="mode_tie">Amarrar</string>
+    <string name="mode_dye">Teñir</string>
+    <string name="hint_fold">Desliza sobre la tela para doblarla: a los lados, arriba, abajo o en diagonal.</string>
+    <string name="hint_tie">Desliza a lo largo de la tela para atar un cordón en esa fila o columna.</string>
+    <string name="hint_dye">Arrastra la tela hacia la tina. Entre más la hundes, más filas se tiñen.</string>
+    <string name="tut_0">Arrastra la tela hacia la tina. Lo que se moja sale verde… y al aire se vuelve azul.</string>
+    <string name="tut_1">Doblar: desliza el dedo hacia abajo sobre la tela. El tinte atraviesa todas las capas.</string>
+    <string name="tut_2">↻ Girar no cuenta como movida: sirve para teñir otro borde.</string>
+    <string name="tut_3">Cada inmersión oscurece el azul. Hunde más o menos para lograr degradados.</string>
+    <string name="tut_4">Amarrar: desliza a lo largo de la tela para atar un cordón. Donde aprieta, el tinte no entra. Amarrada ya no se puede doblar.</string>
+    <string name="tut_5">Desliza en diagonal para doblar la tela en triángulo.</string>
+    <string name="nudge_tied">Ya está amarrada: no se puede doblar. Tiñe, o deshaz el cordón con ↶.</string>
+    <string name="nudge_fold">Ese doblez no se puede ahora.</string>
+    <string name="nudge_tie">Ahí ya hay un cordón.</string>
     <string name="undo">Deshacer</string>
+    <string name="rotate">↻ Girar</string>
     <string name="restart">Reiniciar</string>
+    <string name="open">Desatar y abrir</string>
     <string name="back">‹ Volver</string>
-    <string name="solved">¡Taller ordenado!</string>
-    <string name="result_moves">%1$d movimientos · par %2$d</string>
-    <string name="perfect">¡Par perfecto!</string>
-    <string name="near">Casi en el par. ¿Otra vez?</string>
-    <string name="next_level">Siguiente nivel</string>
-    <string name="try_again">Ir por 3 estrellas</string>
-    <string name="share">Compartir resultado</string>
+    <string name="rows_one">1 fila</string>
+    <string name="rows_many">%1$d filas</string>
+    <string name="res_ok">¡Igualito al encargo!</string>
+    <string name="res_better">¡Mejor que la maestra!</string>
+    <string name="res_miss">Casi… no coincide</string>
+    <string name="res_moves">Lo lograste en %1$d movidas (par %2$d).</string>
+    <string name="res_par">¿Puedes hacerlo en %1$d?</string>
+    <string name="res_miss_body">Los cuadros marcados no tienen el tono del encargo. La tela se desdobla igual que se dobló: piensa al revés.</string>
+    <string name="yours">Tu tela</string>
+    <string name="again">Otra vez</string>
+    <string name="try_again">Intentar de nuevo</string>
+    <string name="next_level">Siguiente encargo</string>
     <string name="home">Inicio</string>
-    <string name="moves_word">mov.</string>
+    <string name="close_big">Volver a la tina</string>
     <string name="sound_on">Sonido: sí</string>
     <string name="sound_off">Sonido: no</string>
-    <string name="patterns_on">Dibujos de color: sí</string>
-    <string name="patterns_off">Dibujos de color: no</string>
-    <string name="hint_tap">Toca una tina y luego dónde verter. Solo sobre el mismo tinte o en una tina vacía.</string>
-    <string name="dye_0">Añil</string>
-    <string name="dye_1">Cochinilla</string>
-    <string name="dye_2">Achiote</string>
-    <string name="dye_3">Nogal</string>
-    <string name="dye_4">Palo de Campeche</string>
-    <string name="dye_5">Cúrcuma</string>
-    <string name="dye_6">Granza</string>
-    <string name="dye_7">Verde de gualda y añil</string>
+    <string-array name="who">
+        <item>doña Rosa</item><item>don Chepe</item><item>la niña Tere</item><item>don Memo</item>
+        <item>doña Lupe</item><item>la seño Mari</item><item>don Toño</item><item>la niña Chayo</item>
+    </string-array>
+    <string-array name="what">
+        <item>un pañuelo</item><item>un rebozo</item><item>una servilleta</item><item>un mantel</item>
+        <item>una camisa</item><item>una bufanda</item><item>un cojín</item><item>una cinta</item>
+    </string-array>
 </resources>

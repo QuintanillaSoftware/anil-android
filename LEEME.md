@@ -1,11 +1,54 @@
-# Añil: Color Sort Puzzle
+# Añil: Doblar, amarrar y teñir
 
-Juego de ordenar tintes para Android de **Quintanilla Software** (El Salvador).
-Kotlin + Jetpack Compose, 100 % AdMob, sin servidores. Mismo enfoque que Constelia.
+Puzle de teñido con añil para Android de **Quintanilla Software** (El Salvador).
+Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
-## Novedades de la v0.1.0 (primer nivel jugable)
+## Novedades de la v0.2.0 (identidad propia)
+
+La v0.1.0 era un "ordena colores" como cualquier otro. La v0.2.0 cambia por completo la mecánica, el dibujo y el sonido. Ahora el juego se basa en cómo se tiñe de verdad con añil.
+
+**Cómo se juega.** Cada nivel es un **encargo** (por ejemplo, "Encargo de doña Rosa: un rebozo") con un diseño de tela. Para lograrlo:
+
+1. **Doblar:** desliza el dedo sobre la tela. A los lados, arriba o abajo dobla por la mitad; en diagonal la dobla en triángulo. El doblez se anima como tela de verdad: la solapa se levanta, proyecta sombra y cae sobre el resto.
+2. **Amarrar:** desliza a lo largo de la tela para atar un cordón en una fila o columna. Donde aprieta, el tinte no entra (franjas blancas). Una vez amarrada ya no se dobla.
+3. **Teñir:** arrastra la tela hacia la tina. Entre más la hundes, más filas se tiñen; una guía dorada marca la profundidad. Cada inmersión oscurece el azul (3 tonos). El tinte atraviesa todas las capas dobladas.
+4. **↻ Girar** no cuenta como movida y sirve para teñir otro borde. **↶ Deshacer** y **Reiniciar** siempre están.
+5. **Desatar y abrir:** los cordones se sueltan y la tela se desdobla doblez por doblez, al revés de como la doblaste. Ahí aparece el dibujo.
+
+Hay **par** (las movidas del maestro): 3 estrellas en el par o menos, 2 hasta par + 2 y 1 si se logra con más. Si no coincide, se marcan en dorado los cuadros distintos.
+
+**Lo que no tiene ningún otro juego del género:**
+- **La oxidación real del añil.** La tela sale de la tina **verde amarillento** y en segundos se vuelve **azul** frente a tus ojos, con un brillo. Así pasa en los obrajes: el añil se fija al contacto con el aire.
+- **Pensar al revés.** El diseño se ve completo hasta abrir la tela, así que hay que imaginar cómo se desdobla. Es el amarrado y doblado tradicional (como el *shibori* japonés o el *amarrado* de los talleres salvadoreños) convertido en puzle de lógica.
+- **La tina viva.** La tela cuelga y se mece. La tina tiene la espuma cobriza que el añil forma en la superficie (la "flor"), burbujas que suben, ondas al hundir, gotas que saltan y la tela que gotea al salir. El celular vibra al doblar y en cada fila que se hunde.
+- **Sonido propio, nada de Constelia:** agua (chapuzón, "glup" y burbujas), roce de algodón al doblar, cuerda pulsada al amarrar y **marimba** en Sol mayor, con **redobles** al ganar, como la marimba centroamericana. De fondo, agua quieta y una marimba lejana que toca frases cortas que nunca se repiten.
+
+**Contenido:**
+- **6 niveles guiados.** Cada uno enseña una idea: teñir, doblar, girar, degradado con dos inmersiones, amarrar y doblez en triángulo.
+- **Niveles infinitos generados con semilla:** de tela 6×6 a 8×8 y de 1 a 4 dobleces, con diagonales, cordones e inmersiones entre dobleces. Se aceptan solo si **ninguna acción sobra**, así el par es exigente.
+- **Encargo del día:** el mismo para todos en la misma fecha, con racha de días.
+- **Pantalla de niveles** con estrellas.
+- **Portada animada:** tres telas de encargos reales secándose en un lazo que se mecen y ondulan con el viento, sobre la tina.
+- Icono nuevo: tela teñida por dobleces con la franja blanca del amarre y su cordón.
+- Textos en **español e inglés**.
+
+**Código:**
+- `core/Cloth.kt`: la tela como pilas de cuadritos, dobleces (con su recta, para animarlos), giro, amarres e inmersiones. Todo inmutable, así deshacer es volver al estado anterior.
+- `core/Orders.kt`: niveles guiados, generador con semilla, Encargo del día y regla de estrellas.
+- `core/Synth.kt`: el sonido nuevo (marimba, redoble, agua, tela y cuerda de Karplus-Strong).
+- `ui/ClothStage.kt`: la tina y la tela animadas, y los gestos.
+- `ui/Screens.kt`: portada, niveles, juego y resultado.
+- 15 pruebas en `core/src/test`. Entre ellas: cada doblez conserva todos los cuadritos, el amarre resiste el tinte, el doblez diagonal es simétrico, 114 niveles generados se resuelven con su solución, ninguna acción sobra, los niveles son deterministas y los sonidos suenan sin saturar.
+
+**Se quitó** la mecánica de verter tintes (Board, Solver, Generator y Progression de la v0.1.0) y los sonidos copiados de Constelia. El guardado de la 0.1.0 se conserva: el progreso del camino viejo sirve como desbloqueo de niveles.
+
+Pendiente para la v0.3.0: anuncios (AdMob con el contrato de Constelia), fichas de los tintes que se desbloquean (empezando por el añil salvadoreño), Firebase Analytics y más tintes (cochinilla, achiote) para encargos de dos colores.
+
+## Historial
+
+### v0.1.0 (primer nivel jugable, mecánica reemplazada en la v0.2.0)
 
 - **App Android (`:app`)**, paquete definitivo `com.quintanillasoftware.anil`, minSdk 24, targetSdk 36.
 - **Portada:** Jugar el Camino de niveles, tarjeta del **Tinte del día** (número, racha, mejor resultado de hoy), estrellas totales y ajustes de sonido y de dibujos de color.
@@ -19,8 +62,6 @@ Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con captur
 - **CI:** pruebas de `:core`, APK debug, prueba de instalación encima de la versión anterior, recorrido con capturas y publicación en la rama `apk`.
 
 Pendiente para la v0.2.0: anuncios (AdMob con el contrato de Constelia), tutorial de 3 pasos, pedidos de tela, fichas de los tintes y Firebase Analytics.
-
-## Historial
 
 ### v0.0.1 (8 de diciembre de 2026)
 

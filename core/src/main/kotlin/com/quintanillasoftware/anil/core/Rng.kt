@@ -4,8 +4,8 @@ package com.quintanillasoftware.anil.core
  * Generador pseudoaleatorio propio (SplitMix64). Copiado de Constelia (core/Rng.kt).
  *
  * Es determinista: la misma semilla produce siempre la misma secuencia en
- * cualquier teléfono. Así el "Tinte del día" y los códigos de reto generan
- * exactamente el mismo nivel para todos, sin servidor.
+ * cualquier teléfono. Así el "Encargo del día" y los códigos de reto generan
+ * exactamente el mismo encargo para todos, sin servidor.
  */
 class Rng(seed: Long) {
     private var state: Long = seed
@@ -24,6 +24,14 @@ class Rng(seed: Long) {
         val r = (nextLong() ushr 1) % bound
         return r.toInt()
     }
+
+    /** Real uniforme en [0, 1). */
+    fun nextDouble(): Double = (nextLong() ushr 11) * (1.0 / (1L shl 53))
+
+    /** Entero uniforme en [a, b] (ambos incluidos). */
+    fun between(a: Int, b: Int): Int = if (b <= a) a else a + nextInt(b - a + 1)
+
+    fun <T> pick(list: List<T>): T = list[nextInt(list.size)]
 
     fun <T> shuffle(list: MutableList<T>) {
         for (i in list.size - 1 downTo 1) {

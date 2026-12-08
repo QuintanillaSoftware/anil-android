@@ -2,220 +2,247 @@ package com.quintanillasoftware.anil
 
 import android.app.Application
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.viewModelScope
 import com.quintanillasoftware.anil.audio.SoundPlayer
-import com.quintanillasoftware.anil.core.Board
-import com.quintanillasoftware.anil.core.Level
-import com.quintanillasoftware.anil.core.Progression
-import com.quintanillasoftware.anil.data.SaveData
+import com.quintanillasoftware.anil.audio.Sfx
+import com.quintanillasoftware.anil.core.Cell
+import com.quintanillasoftware.anil.core.Cloth
+import com.quintanillasoftware.anil.core.ClothState
+import com.quintanillasoftware.anil.core.Effect
+import com.quintanillasoftware.anil.core.FoldLine
+import com.quintanillasoftware.anil.core.Op
+import com.quintanillasoftware.anil.core.Order
+import com.quintanillasoftware.anil.core.Orders
 import com.quintanillasoftware.anil.data.SaveStore
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.util.Calendar
-import java.util.TimeZone
+import java.time.LocalDate
 
-enum class Screen { HOME, GAME, RESULT }
+enum class Screen { HOME, LEVELS, GAME }
+enum class Mode { FOLD, TIE, DYE }
 
-/** Qué se está jugando: un nivel del camino o el Tinte del día. */
-sealed class Mode {
-    data class Path(val index: Int) : Mode()
-    data class Daily(val yyyymmdd: Int, val number: Long) : Mode()
+/** Una animación de la tela. La pantalla la corre de 0 a 1 y avisa al terminar. */
+sealed interface Anim {
+    val durationMs: Int
+    data class Fold(
+        val pre: Map<Cell, List<Int>>, val post: Map<Cell, List<Int>>, val line: FoldLine,
+        val moving: Set<Cell>, val reverse: Boolean, override val durationMs: Int,
+    ) : Anim
+    data class Rotate(
+        val pre: Map<Cell, List<Int>>, val post: Map<Cell, List<Int>>, val reverse: Boolean,
+        override val durationMs: Int,
+    ) : Anim
+    data class Pause(override val durationMs: Int) : Anim
 }
+
+data class Outcome(val ok: Boolean, val stars: Int, val moves: Int, val par: Int, val mine: List<Int>)
+
+/** Reloj de las animaciones (el mismo que usa Compose para cada cuadro). */
+fun nowMs(): Long = System.nanoTime() / 1_000_000
 
 class GameViewModel(app: Application) : AndroidViewModel(app) {
     private val store = SaveStore(app)
+    var data by mutableStateOf(store.load()); private set
 
-    var data by mutableStateOf(store.load())
-        private set
     var screen by mutableStateOf(Screen.HOME)
-    var mode: Mode? by mutableStateOf(null)
-        private set
-    var level: Level? by mutableStateOf(null)
-        private set
-    var board: Board? by mutableStateOf(null)
-        private set
-    var moves by mutableStateOf(0)
-        private set
-    var selected: Int? by mutableStateOf(null)
-        private set
-    var loading by mutableStateOf(false)
-        private set
-    /** Tina que acaba de quedar terminada (para el destello). */
-    var justDone: Int? by mutableStateOf(null)
-        private set
+    var order by mutableStateOf<Order?>(null); private set
+    /** Índice del nivel del camino, o -1 en el Encargo del día. */
+    var levelIndex by mutableIntStateOf(0); private set
+    var cloth by mutableStateOf(Cloth.fresh(4)); private set
+    var moves by mutableIntStateOf(0); private set
+    var mode by mutableStateOf(Mode.FOLD)
+    var anim by mutableStateOf<Anim?>(null); private set
+    var opening by mutableStateOf(false); private set
+    var outcome by mutableStateOf<Outcome?>(null); private set
+    /** Cuándo empezó a oxidarse cada cuadrito recién teñido (verde -> azul). */
+    val dyedAt = mutableStateMapOf<Int, Long>()
+    /** Sube en cada inmersión: la pantalla lanza el chapuzón y las gotas. */
+    var dipCount by mutableIntStateOf(0); private set
+    var lastDipDepth by mutableIntStateOf(0); private set
+    /** Momento en que terminó de abrirse la tela (destello y sacudida). */
+    var revealAt by mutableStateOf(0L); private set
+    /** Mensaje corto cuando una acción no se puede (id de texto), y cuándo. */
+    var nudge by mutableStateOf<Pair<Int, Long>?>(null); private set
 
-    private val history = ArrayList<Board>()
+    private data class Snap(val cloth: ClothState, val log: List<Effect>, val moves: Int)
+    private val undo = ArrayList<Snap>()
+    var canUndo by mutableStateOf(false); private set
+    private var log = ArrayList<Effect>()
+    private val queue = ArrayDeque<Pair<Anim, () -> Unit>>()
+    private var onAnimEnd: (() -> Unit)? = null
 
-    val canUndo: Boolean get() = history.isNotEmpty()
+    val busy get() = anim != null || opening
 
-    // ---------- Fechas sin java.time (minSdk 24)
-    fun today(): Int = ymd(Calendar.getInstance())
-    private fun yesterday(): Int = ymd(Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, -1) })
-    private fun ymd(c: Calendar) = c.get(Calendar.YEAR) * 10_000 + (c.get(Calendar.MONTH) + 1) * 100 + c.get(Calendar.DAY_OF_MONTH)
-    fun todayNumber(): Long {
-        val c = Calendar.getInstance()
-        val utc = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
-            clear(); set(c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH))
-        }
-        return Progression.dailyNumber(utc.timeInMillis / 86_400_000L)
-    }
+    fun today(): Int = LocalDate.now().let { it.year * 10000 + it.monthValue * 100 + it.dayOfMonth }
 
-    /** La racha que se muestra: si ayer no se jugó (y hoy tampoco), ya se perdió. */
-    val shownStreak: Int get() = if (data.lastDaily == today() || data.lastDaily == yesterday()) data.streak else 0
+    fun openLevel(i: Int) = load(i, Orders.level(i))
+    fun openDaily() = load(-1, Orders.daily(today()))
 
-    // ---------- Empezar a jugar
-    fun playPath(index: Int = data.nextLevel) = start(Mode.Path(index)) { Progression.pathLevel(index) }
-
-    fun playDaily() {
-        val d = today()
-        start(Mode.Daily(d, todayNumber())) { Progression.dailyLevel(d) }
-    }
-
-    private fun start(m: Mode, make: () -> Level?) {
-        if (loading) return
-        loading = true
-        viewModelScope.launch {
-            val lvl = withContext(Dispatchers.Default) { make() }
-            loading = false
-            if (lvl == null) return@launch
-            mode = m
-            level = lvl
-            board = lvl.board
-            moves = 0
-            selected = null
-            justDone = null
-            history.clear()
-            screen = Screen.GAME
-        }
-    }
-
-    // ---------- Jugar
-    fun tapTube(i: Int) {
-        val b = board ?: return
-        val sel = selected
-        when {
-            sel == null -> {
-                if (b.tubes[i].isNotEmpty() && !b.isTubeDone(i)) { selected = i; SoundPlayer.chime(0, 0.18) }
-            }
-            sel == i -> selected = null
-            b.canPour(sel, i) -> pour(b, sel, i)
-            b.tubes[i].isNotEmpty() && !b.isTubeDone(i) -> { selected = i; SoundPlayer.error() }
-            else -> { selected = null; SoundPlayer.error() }
-        }
-    }
-
-    private fun pour(b: Board, from: Int, to: Int) {
-        val amount = b.pourAmount(from, to)
-        history.add(b)
-        val nb = b.pour(from, to)
-        board = nb
-        moves++
-        selected = null
-        // Nota según la altura que alcanza el tinte: suena a "llenar".
-        SoundPlayer.chime(nb.tubes[to].size + 2, 0.35)
-        if (amount > 1) SoundPlayer.chime(nb.tubes[to].size + 4, 0.25, 90)
-        if (nb.isTubeDone(to) && nb.tubes[to].isNotEmpty()) {
-            justDone = to
-            SoundPlayer.chime(7, 0.4, 160)
-        }
-        if (nb.isSolved()) finish()
-    }
-
-    fun undo() {
-        if (history.isEmpty()) return
-        board = history.removeAt(history.size - 1)
-        moves = maxOf(0, moves - 1) // deshacer devuelve el movimiento: pensar no se castiga
-        selected = null
-        justDone = null
-    }
-
-    fun restart() {
-        val lvl = level ?: return
-        board = lvl.board
+    private fun load(i: Int, o: Order) {
+        levelIndex = i
+        order = o
+        cloth = Cloth.fresh(o.n)
         moves = 0
-        selected = null
-        justDone = null
-        history.clear()
-    }
-
-    val stars: Int get() = level?.let { Progression.stars(moves, it.par) } ?: 0
-
-    private fun finish() {
-        SoundPlayer.activation()
-        val lvl = level ?: return
-        val s = Progression.stars(moves, lvl.par)
-        data = when (val m = mode) {
-            is Mode.Path -> data.copy(
-                nextLevel = maxOf(data.nextLevel, m.index + 1),
-                stars = data.stars + (m.index to maxOf(s, data.stars[m.index] ?: 0)),
-            )
-            is Mode.Daily -> {
-                val best = minOf(moves, data.dailyBest[m.yyyymmdd] ?: Int.MAX_VALUE)
-                val streak = when (data.lastDaily) {
-                    m.yyyymmdd -> data.streak
-                    yesterday() -> data.streak + 1
-                    else -> 1
-                }
-                data.copy(dailyBest = data.dailyBest + (m.yyyymmdd to best), streak = streak, lastDaily = m.yyyymmdd)
-            }
-            null -> data
-        }
-        store.save(data)
-        screen = Screen.RESULT
-    }
-
-    fun shareText(gameName: String, movesWord: String): String? {
-        val m = mode as? Mode.Daily ?: return null
-        val lvl = level ?: return null
-        return Progression.shareText(gameName, m.number, moves, lvl.par, movesWord)
-    }
-
-    fun nextAfterResult() {
-        when (mode) {
-            is Mode.Path -> playPath(data.nextLevel)
-            else -> screen = Screen.HOME
-        }
-    }
-
-    fun retry() {
-        restart()
+        undo.clear(); canUndo = false
+        log = ArrayList()
+        queue.clear(); anim = null; onAnimEnd = null
+        opening = false; outcome = null; revealAt = 0L
+        dyedAt.clear()
+        mode = if (o.tutorial == 0 || o.tutorial == 3) Mode.DYE else if (o.tutorial == 4) Mode.TIE else Mode.FOLD
         screen = Screen.GAME
     }
 
-    fun goHome() {
-        screen = Screen.HOME
-        selected = null
+    fun restart() { if (!opening) order?.let { load(levelIndex, it) } }
+
+    /** Intenta una acción del jugador. Devuelve false si no se puede (y avisa). */
+    fun act(op: Op): Boolean {
+        if (busy) return false
+        val res = Cloth.apply(cloth, op)
+        if (res == null) {
+            val msg = when {
+                op is Op.Fold && cloth.ties.isNotEmpty() -> R.string.nudge_tied
+                op is Op.Fold -> R.string.nudge_fold
+                op is Op.Tie -> R.string.nudge_tie
+                else -> R.string.nudge_fold
+            }
+            nudge = msg to nowMs()
+            return false
+        }
+        undo += Snap(cloth, log.toList(), moves); canUndo = true
+        cloth = res.first
+        if (op.counts) moves++
+        when (val e = res.second) {
+            is Effect.Folded -> {
+                log += e
+                enqueue(Anim.Fold(e.pre, cloth.stacks, e.line, e.moving, false, 440)) {}
+                SoundPlayer.play(Sfx.FOLD)
+            }
+            is Effect.Rotated -> {
+                log += e
+                enqueue(Anim.Rotate(e.pre, cloth.stacks, false, 320)) {}
+                SoundPlayer.play(Sfx.FOLD)
+            }
+            Effect.Tied -> SoundPlayer.play(Sfx.TIE)
+            is Effect.Dipped -> {
+                val t = nowMs() + 380
+                e.dyed.forEach { dyedAt[it] = t }
+                lastDipDepth = (op as Op.Dip).depth
+                dipCount++
+                SoundPlayer.play(Sfx.SPLASH)
+                SoundPlayer.play(Sfx.AIR, 900)
+            }
+        }
+        return true
+    }
+
+    fun undo() {
+        if (busy || undo.isEmpty()) return
+        val s = undo.removeAt(undo.size - 1)
+        cloth = s.cloth; log = ArrayList(s.log); moves = s.moves
+        canUndo = undo.isNotEmpty()
+        SoundPlayer.play(Sfx.TAP)
+    }
+
+    private fun enqueue(a: Anim, end: () -> Unit) {
+        if (anim == null) { anim = a; onAnimEnd = end } else queue.addLast(a to end)
+    }
+
+    /** La pantalla terminó de animar [a]. */
+    fun animFinished(a: Anim) {
+        if (anim !== a) return
+        onAnimEnd?.invoke()
+        val next = queue.removeFirstOrNull()
+        anim = next?.first
+        onAnimEnd = next?.second
+        if (next?.first is Anim.Fold && (next.first as Anim.Fold).reverse) SoundPlayer.play(Sfx.UNFOLD)
+    }
+
+    /** Desata los cordones y abre la tela doblez por doblez, al revés. */
+    fun open() {
+        if (busy) return
+        opening = true
+        SoundPlayer.play(Sfx.UNFOLD)
+        val hadTies = cloth.ties.isNotEmpty()
+        enqueue(Anim.Pause(if (hadTies) 420 else 60)) { cloth = cloth.copy(ties = emptyList()) }
+        for (i in log.indices.reversed()) {
+            val post = if (i == log.size - 1) cloth.stacks else when (val nx = log[i + 1]) {
+                is Effect.Folded -> nx.pre
+                is Effect.Rotated -> nx.pre
+                else -> cloth.stacks
+            }
+            when (val e = log[i]) {
+                is Effect.Folded -> enqueue(Anim.Fold(e.pre, post, e.line, e.moving, true, 540)) { cloth = cloth.copy(stacks = e.pre) }
+                is Effect.Rotated -> enqueue(Anim.Rotate(e.pre, post, true, 380)) { cloth = cloth.copy(stacks = e.pre) }
+                else -> {}
+            }
+        }
+        enqueue(Anim.Pause(900)) { revealAt = nowMs() }
+        enqueue(Anim.Pause(700)) { finish() }
+    }
+
+    private fun finish() {
+        val o = order ?: return
+        val mine = cloth.shade
+        val ok = mine == o.target
+        val stars = if (ok) Orders.stars(moves, o.par) else 0
+        outcome = Outcome(ok, stars, moves, o.par, mine)
+        if (ok) {
+            SoundPlayer.play(Sfx.WIN)
+            data = if (levelIndex >= 0) {
+                data.copy(
+                    nextLevel = maxOf(data.nextLevel, levelIndex + 1),
+                    stars = data.stars + (levelIndex to maxOf(data.stars[levelIndex] ?: 0, stars)),
+                )
+            } else {
+                val d = today()
+                val yesterday = LocalDate.now().minusDays(1).let { it.year * 10000 + it.monthValue * 100 + it.dayOfMonth }
+                val streak = when (data.lastDaily) { d -> data.streak; yesterday -> data.streak + 1; else -> 1 }
+                data.copy(
+                    dailyBest = data.dailyBest + (d to minOf(data.dailyBest[d] ?: Int.MAX_VALUE, moves)),
+                    lastDaily = d, streak = streak,
+                )
+            }
+            store.save(data)
+        } else SoundPlayer.play(Sfx.MISS)
+        opening = false
+    }
+
+    fun dismissOutcome(next: Boolean) {
+        val o = outcome ?: return
+        outcome = null
+        when {
+            next && o.ok && levelIndex >= 0 -> openLevel(levelIndex + 1)
+            next && levelIndex < 0 -> screen = Screen.HOME
+            else -> restart()
+        }
     }
 
     fun toggleSound() {
         data = data.copy(sound = !data.sound)
         SoundPlayer.enabled = data.sound
+        if (data.sound) SoundPlayer.startAmbient()
         store.save(data)
     }
 
-    fun togglePatterns() {
-        data = data.copy(patterns = !data.patterns)
-        store.save(data)
-    }
+    fun onPause() { store.save(data); SoundPlayer.stopAmbient() }
+    fun onResume() { if (data.sound) SoundPlayer.startAmbient() }
 
-    fun onPause() {
-        store.save(data)
-        SoundPlayer.stopAll()
-    }
-
-    // ---------- Solo para las capturas automáticas de la CI (versión debug)
-    /** Abre el nivel [index] y aplica los primeros [steps] movimientos de la solución óptima. */
-    fun debugOpen(index: Int, steps: Int, solve: Boolean) {
-        viewModelScope.launch {
-            val lvl = withContext(Dispatchers.Default) { Progression.pathLevel(index) } ?: return@launch
-            mode = Mode.Path(index); level = lvl; board = lvl.board; moves = 0; history.clear(); selected = null
-            screen = Screen.GAME
-            val n = if (solve) lvl.solution.size else minOf(steps, lvl.solution.size)
-            for (k in 0 until n) { val mv = lvl.solution[k]; board?.let { pour(it, mv.from, mv.to) } }
+    /**
+     * Solo en debug (capturas de la CI): abre el nivel [i] con los primeros
+     * [steps] pasos de la solución hechos; [solve] la termina y abre la tela.
+     */
+    fun debugOpen(i: Int, steps: Int, solve: Boolean) {
+        val o = if (i < 0) Orders.daily(today()) else Orders.level(i)
+        load(i, o)
+        val ops = if (solve) o.solution else o.solution.take(steps)
+        for (op in ops) {
+            val r = Cloth.apply(cloth, op) ?: break
+            cloth = r.first
+            if (op.counts) moves++
+            if (r.second is Effect.Folded || r.second is Effect.Rotated) log += r.second
         }
+        if (solve) open()
     }
 }

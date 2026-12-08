@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icono: una tina de vidrio con tres capas de tinte (añil, cochinilla, achiote). -->
+<!-- Icono: tela de algodón teñida de añil por dobleces, con la franja blanca de un amarre y el cordón. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#E9B949" android:pathData="M42,64 L66,64 L66,74 Q66,80 60,80 L48,80 Q42,80 42,74 Z"/>
-    <path android:fillColor="#C2185B" android:pathData="M42,52 L66,52 L66,64 L42,64 Z"/>
-    <path android:fillColor="#3F51C7" android:pathData="M42,40 L66,40 L66,52 L42,52 Z"/>
-    <path android:strokeColor="#F4F7FC" android:strokeWidth="2.4" android:fillColor="#00000000"
-        android:pathData="M40,30 L40,74 Q40,82 48,82 L60,82 Q68,82 68,74 L68,30"/>
-    <path android:strokeColor="#F4F7FC" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M37,30 L71,30"/>
+    <path android:fillColor="#F1E9D8" android:pathData="M34,32 L74,32 L74,76 L34,76 Z"/>
+    <path android:fillColor="#223A80" android:pathData="M34,32 L74,32 L74,41 L34,41 Z"/>
+    <path android:fillColor="#4D72B9" android:pathData="M34,41 L74,41 L74,48 L34,48 Z"/>
+    <path android:fillColor="#4D72B9" android:pathData="M34,60 L74,60 L74,67 L34,67 Z"/>
+    <path android:fillColor="#223A80" android:pathData="M34,67 L74,67 L74,76 L34,76 Z"/>
+    <path android:fillColor="#93B6DE" android:pathData="M34,48 L50,48 L50,60 L34,60 Z M58,48 L74,48 L74,60 L58,60 Z"/>
+    <path android:strokeColor="#C8955A" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M54,28 L54,80"/>
+    <path android:strokeColor="#C8955A" android:strokeWidth="2.2" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M54,80 Q50,86 52,90 M54,80 Q58,86 57,91"/>
+    <path android:fillColor="#F0B43C" android:pathData="M51,26 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
 </vector>

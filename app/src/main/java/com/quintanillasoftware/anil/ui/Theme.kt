@@ -13,36 +13,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.quintanillasoftware.anil.R
 
-/** Paleta del taller: noche de añil con acento dorado. */
+/** Paleta del taller de añil: noche de índigo, algodón crudo y acento cempasúchil. */
 object Workshop {
-    val BgTop = Color(0xFF1A2A6C)
-    val BgBottom = Color(0xFF0B1233)
-    val Gold = Color(0xFFE9B949)
-    val Text = Color(0xFFF4F7FC)
-    val Mist = Color(0xFFC9D0F0)
-    val Glass = Color(0xFFDDE4FF)
-    val Surface = Color(0xFF1F2A5C)
+    val BgTop = Color(0xFF1F2A5C)
+    val BgBottom = Color(0xFF131A3A)
+    val Gold = Color(0xFFF0B43C)
+    val Text = Color(0xFFF3ECDC)
+    val Mist = Color(0xFFAAB3D6)
+    val Surface = Color(0xFF1C2552)
+    val Line = Color(0xFF2D3870)
+    val Wood = Color(0xFF6B4423)
+    val WoodLight = Color(0xFF8A5A30)
+    val Cord = Color(0xFF5B3A1E)
+    val CordLight = Color(0xFFC8955A)
     val background = Brush.verticalGradient(listOf(BgTop, BgBottom))
 }
 
-/**
- * Los 8 tintes naturales del MVP. El color es una aproximación del tono que da
- * cada tinte; el dibujo (patrón) permite distinguirlos sin ver colores.
- */
-enum class Pattern { NONE, DOTS, DIAGONAL, HORIZONTAL, CROSS, RINGS, VERTICAL, CHECKS }
-
-data class Dye(val color: Color, val pattern: Pattern, val nameRes: Int)
-
-val Dyes = listOf(
-    Dye(Color(0xFF3F51C7), Pattern.NONE, R.string.dye_0),       // añil
-    Dye(Color(0xFFC2185B), Pattern.DOTS, R.string.dye_1),       // cochinilla
-    Dye(Color(0xFFF57C00), Pattern.DIAGONAL, R.string.dye_2),   // achiote
-    Dye(Color(0xFF8D5A3B), Pattern.HORIZONTAL, R.string.dye_3), // nogal
-    Dye(Color(0xFF7B3FA0), Pattern.CROSS, R.string.dye_4),      // palo de Campeche
-    Dye(Color(0xFFF2D13A), Pattern.RINGS, R.string.dye_5),      // cúrcuma
-    Dye(Color(0xFFD84535), Pattern.VERTICAL, R.string.dye_6),   // granza
-    Dye(Color(0xFF3E9B5A), Pattern.CHECKS, R.string.dye_7),     // verde (gualda + añil)
-)
+/** Tonos de la tela: algodón crudo y tres azules de añil (de una a tres inmersiones). */
+object Indigo {
+    val shades = listOf(Color(0xFFF1E9D8), Color(0xFF93B6DE), Color(0xFF4D72B9), Color(0xFF223A80))
+    /** El tinte recién salido de la tina es verde amarillento (leucoíndigo) y se oxida a azul. */
+    val Green = Color(0xFFB9C24C)
+}
 
 val Lexend = FontFamily(
     Font(R.font.lexend_400, FontWeight.Normal),
