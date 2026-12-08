@@ -21,5 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Anil"
 // :core = lógica pura en Kotlin/JVM (reglas, solver, generador), probada sin Android.
-// :app (Android + Compose) se añade en el siguiente paso reutilizando Constelia.
-include(":core")
+// :app = la app Android (Jetpack Compose), que usa :core.
+include(":core", ":app")

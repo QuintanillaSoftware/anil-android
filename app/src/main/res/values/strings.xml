@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Añil</string>
+    <string name="tagline">Color Sort Puzzle</string>
+    <string name="studio">A Quintanilla Software game</string>
+    <string name="play_path">Play · Level %1$d</string>
+    <string name="daily_title">Dye of the Day #%1$d</string>
+    <string name="daily_play">Play today\'s dye</string>
+    <string name="daily_done">Done today: %1$d moves · %2$s</string>
+    <string name="streak">Streak: %1$d days</string>
+    <string name="stars_total">Stars: %1$d</string>
+    <string name="level_n">Level %1$d</string>
+    <string name="moves_par">Moves %1$d · Par %2$d</string>
+    <string name="undo">Undo</string>
+    <string name="restart">Restart</string>
+    <string name="back">‹ Back</string>
+    <string name="solved">Workshop clean!</string>
+    <string name="result_moves">%1$d moves · par %2$d</string>
+    <string name="perfect">Perfect par!</string>
+    <string name="near">So close to par. Try again?</string>
+    <string name="next_level">Next level</string>
+    <string name="try_again">Try for 3 stars</string>
+    <string name="share">Share result</string>
+    <string name="home">Home</string>
+    <string name="moves_word">moves</string>
+    <string name="sound_on">Sound: on</string>
+    <string name="sound_off">Sound: off</string>
+    <string name="patterns_on">Color patterns: on</string>
+    <string name="patterns_off">Color patterns: off</string>
+    <string name="hint_tap">Tap a vat, then tap where to pour. Pour only onto the same dye or into an empty vat.</string>
+    <string name="dye_0">Indigo</string>
+    <string name="dye_1">Cochineal</string>
+    <string name="dye_2">Annatto</string>
+    <string name="dye_3">Walnut</string>
+    <string name="dye_4">Logwood</string>
+    <string name="dye_5">Turmeric</string>
+    <string name="dye_6">Madder</string>
+    <string name="dye_7">Weld + indigo green</string>
+</resources>

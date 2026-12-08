@@ -1,4 +1,4 @@
-# Versiones verificadas el 5-dic-2026 (últimas estables).
+# Versiones verificadas el 5-dic-2026 (últimas estables). Copiado de Constelia.
 [versions]
 agp = "9.5.3"                 # Android Gradle Plugin (trae Kotlin integrado, KGP 2.2.10)
 kotlin = "2.2.10"             # Debe coincidir con el Kotlin que usa AGP
@@ -27,3 +27,4 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

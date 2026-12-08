@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Ordena colores</string>
+    <string name="studio">Un juego de Quintanilla Software</string>
+    <string name="play_path">Jugar · Nivel %1$d</string>
+    <string name="daily_title">Tinte del día #%1$d</string>
+    <string name="daily_play">Jugar el tinte de hoy</string>
+    <string name="daily_done">Hecho hoy: %1$d mov. · %2$s</string>
+    <string name="streak">Racha: %1$d días</string>
+    <string name="stars_total">Estrellas: %1$d</string>
+    <string name="level_n">Nivel %1$d</string>
+    <string name="moves_par">Movimientos %1$d · Par %2$d</string>
+    <string name="undo">Deshacer</string>
+    <string name="restart">Reiniciar</string>
+    <string name="back">‹ Volver</string>
+    <string name="solved">¡Taller ordenado!</string>
+    <string name="result_moves">%1$d movimientos · par %2$d</string>
+    <string name="perfect">¡Par perfecto!</string>
+    <string name="near">Casi en el par. ¿Otra vez?</string>
+    <string name="next_level">Siguiente nivel</string>
+    <string name="try_again">Ir por 3 estrellas</string>
+    <string name="share">Compartir resultado</string>
+    <string name="home">Inicio</string>
+    <string name="moves_word">mov.</string>
+    <string name="sound_on">Sonido: sí</string>
+    <string name="sound_off">Sonido: no</string>
+    <string name="patterns_on">Dibujos de color: sí</string>
+    <string name="patterns_off">Dibujos de color: no</string>
+    <string name="hint_tap">Toca una tina y luego dónde verter. Solo sobre el mismo tinte o en una tina vacía.</string>
+    <string name="dye_0">Añil</string>
+    <string name="dye_1">Cochinilla</string>
+    <string name="dye_2">Achiote</string>
+    <string name="dye_3">Nogal</string>
+    <string name="dye_4">Palo de Campeche</string>
+    <string name="dye_5">Cúrcuma</string>
+    <string name="dye_6">Granza</string>
+    <string name="dye_7">Verde de gualda y añil</string>
+</resources>

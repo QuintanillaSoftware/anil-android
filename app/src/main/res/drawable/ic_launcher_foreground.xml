@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono: una tina de vidrio con tres capas de tinte (añil, cochinilla, achiote). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#E9B949" android:pathData="M42,64 L66,64 L66,74 Q66,80 60,80 L48,80 Q42,80 42,74 Z"/>
+    <path android:fillColor="#C2185B" android:pathData="M42,52 L66,52 L66,64 L42,64 Z"/>
+    <path android:fillColor="#3F51C7" android:pathData="M42,40 L66,40 L66,52 L42,52 Z"/>
+    <path android:strokeColor="#F4F7FC" android:strokeWidth="2.4" android:fillColor="#00000000"
+        android:pathData="M40,30 L40,74 Q40,82 48,82 L60,82 Q68,82 68,74 L68,30"/>
+    <path android:strokeColor="#F4F7FC" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M37,30 L71,30"/>
+</vector>

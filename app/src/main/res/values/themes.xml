@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base sin barra de acción; el fondo oscuro evita un destello blanco al abrir. -->
+    <style name="Theme.Anil" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/workshop_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <color name="workshop_bg">#0B1233</color>
+</resources>
