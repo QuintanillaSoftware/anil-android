@@ -156,7 +156,8 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val next = queue.removeFirstOrNull()
         anim = next?.first
         onAnimEnd = next?.second
-        if (next?.first is Anim.Fold && (next.first as Anim.Fold).reverse) SoundPlayer.play(Sfx.UNFOLD)
+        val nf = next?.first
+        if (nf is Anim.Fold && nf.reverse) SoundPlayer.play(Sfx.UNFOLD)
     }
 
     /** Desata los cordones y abre la tela doblez por doblez, al revés. */

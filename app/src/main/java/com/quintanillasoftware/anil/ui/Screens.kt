@@ -309,7 +309,7 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
     val pops = remember(r) { List(3) { Animatable(0f) } }
     LaunchedEffect(r) {
         pops.forEachIndexed { i, a ->
-            kotlinx.coroutines.delay(if (i == 0) 250 else 220)
+            kotlinx.coroutines.delay(if (i == 0) 250L else 220L)
             a.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
         }
     }
