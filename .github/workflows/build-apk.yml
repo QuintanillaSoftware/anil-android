@@ -31,9 +31,9 @@ jobs:
       - name: Leer la versión
         run: echo "VN=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_ENV"
       - name: Pruebas de la lógica (:core)
-        run: ./gradlew :core:test
+        run: set -o pipefail; ./gradlew :core:test 2>&1 | tee test.log
       - name: Compilar APK debug
-        run: ./gradlew :app:assembleDebug
+        run: set -o pipefail; ./gradlew :app:assembleDebug 2>&1 | tee build.log
       - name: Bajar el APK publicado anterior (para probar que actualiza encima)
         run: |
           if git fetch --depth=1 origin apk 2>/dev/null; then
@@ -67,6 +67,7 @@ jobs:
             adb logcat -d -b crash > crash2.txt || true
             cat crash2.txt
             adb shell pidof com.quintanillasoftware.anil || (echo "LA APP SE CERRÓ DURANTE EL RECORRIDO" && adb logcat -d | grep -iE "anil|AndroidRuntime" | tail -60 && exit 1)
+            adb logcat -d > logcat.txt || true
             test ! -s crash2.txt || (echo "CIERRE INESPERADO DURANTE EL RECORRIDO" && exit 1)
       - uses: actions/upload-artifact@v4
         with:
@@ -85,3 +86,17 @@ jobs:
           git add .
           git commit -qm "anil-v${VN} (${GITHUB_SHA::7}, build ${GITHUB_RUN_NUMBER})"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" apk
+      # Si algo falla, los registros quedan en la rama "ci-log" (para revisarlos sin entrar a Actions).
+      - name: Guardar registros del fallo
+        if: failure()
+        run: |
+          mkdir /tmp/log
+          cp -f test.log build.log crash.txt crash2.txt logcat.txt /tmp/log/ 2>/dev/null || true
+          cd /tmp/log
+          echo "${GITHUB_SHA::7} build ${GITHUB_RUN_NUMBER}" > FALLO.txt
+          git init -q -b ci-log
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add .
+          git commit -qm "registros del fallo ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-log
