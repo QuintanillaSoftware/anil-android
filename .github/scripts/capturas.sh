@@ -4,7 +4,8 @@
 PKG=com.quintanillasoftware.anil
 mkdir -p capturas
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "capturas/$1.png"; echo "captura $1"; }
-link() { adb shell am start -W -a android.intent.action.VIEW -d "$1" $PKG >/dev/null; }
+# Entre comillas simples: si no, el shell del teléfono corta la URL en el "&".
+link() { adb shell "am start -W -a android.intent.action.VIEW -d '$1' $PKG" >/dev/null; }
 shot 01-portada 2
 link "anil://debug?nivel=1&pasos=0"; shot 02-nivel-1
 link "anil://debug?nivel=12&pasos=0"; shot 03-nivel-12-cinco-tintes
