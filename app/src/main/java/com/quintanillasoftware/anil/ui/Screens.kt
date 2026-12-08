@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
@@ -174,7 +175,7 @@ fun DryingLine(cloths: List<com.quintanillasoftware.anil.core.Order>, modifier: 
         val lineY = h * 0.12f
         val sag = Path().apply { moveTo(0f, lineY - 10f); quadraticTo(w / 2, lineY + 22f, w, lineY - 10f) }
         drawPath(sag, Workshop.CordLight, style = Stroke(3f))
-        val cw = w * 0.26f
+        val cw = minOf(w * 0.27f, h * 0.56f)
         cloths.forEachIndexed { i, o ->
             val cx = w * (0.2f + 0.3f * i)
             val top = lineY - 10f + 32f * (1 - ((cx - w / 2) / (w / 2)).let { it * it }) * 0.5f + 4f
@@ -283,9 +284,9 @@ fun GameScreen(vm: GameViewModel) {
             }
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy) { vm.undo() }
+                Pill("↺", Modifier.width(52.dp), enabled = !vm.opening) { vm.restart() }
                 Pill(stringResource(R.string.rotate), Modifier.weight(1f), enabled = !vm.busy) { vm.act(com.quintanillasoftware.anil.core.Op.Rotate) }
-                Pill(stringResource(R.string.restart), Modifier.weight(1f), enabled = !vm.opening) { vm.restart() }
-                Pill(stringResource(R.string.open), Modifier.weight(1.5f), primary = true, enabled = !vm.busy) { vm.open() }
+                Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy) { vm.open() }
             }
         }
         if (big) {
@@ -315,7 +316,7 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
     }
     Box(Modifier.fillMaxSize().background(Color(0xDB0A0E22)), contentAlignment = Alignment.Center) {
         Column(
-            Modifier.padding(20.dp).clip(RoundedCornerShape(20.dp)).background(Workshop.Surface).padding(20.dp),
+            Modifier.padding(20.dp).widthIn(max = 420.dp).clip(RoundedCornerShape(20.dp)).background(Workshop.Surface).padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
@@ -333,14 +334,14 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
                 else stringResource(R.string.res_miss_body),
                 color = Workshop.Mist, fontSize = 15.sp, textAlign = TextAlign.Center,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(stringResource(R.string.order), color = Workshop.Mist, fontSize = 13.sp)
-                    PatternView(o.target, o.n, Modifier.size(120.dp))
+                    PatternView(o.target, o.n, Modifier.fillMaxWidth())
                 }
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(stringResource(R.string.yours), color = Workshop.Mist, fontSize = 13.sp)
-                    PatternView(r.mine, o.n, Modifier.size(120.dp), compare = if (r.ok) null else o.target)
+                    PatternView(r.mine, o.n, Modifier.fillMaxWidth(), compare = if (r.ok) null else o.target)
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
