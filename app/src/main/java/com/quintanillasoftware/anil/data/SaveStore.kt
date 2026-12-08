@@ -25,12 +25,17 @@ data class SaveData(
  * Guardado JSON atómico (misma idea que el SaveStore de Constelia): se escribe a
  * un archivo temporal y se renombra, así nunca queda un guardado a medias.
  */
+private const val SAVE_VERSION = 2
+
 class SaveStore(context: Context) {
     private val file = File(context.filesDir, "save.json")
 
     fun load(): SaveData = runCatching {
         if (!file.exists()) return SaveData()
         val o = JSONObject(file.readText())
+        // Versión 2 = mecánica de doblar, amarrar y teñir (v0.2). El progreso de la
+        // v0.1 era de otro juego (verter tintes): se descarta y solo se conserva el sonido.
+        if (o.optInt("v", 1) < SAVE_VERSION) return SaveData(sound = o.optBoolean("sound", true))
         SaveData(
             nextLevel = o.optInt("nextLevel", 0),
             stars = o.optJSONObject("stars").toIntMap(),
@@ -45,7 +50,7 @@ class SaveStore(context: Context) {
     fun save(d: SaveData) {
         runCatching {
             val o = JSONObject()
-                .put("v", 1)
+                .put("v", SAVE_VERSION)
                 .put("nextLevel", d.nextLevel)
                 .put("stars", d.stars.toJson())
                 .put("dailyBest", d.dailyBest.toJson())

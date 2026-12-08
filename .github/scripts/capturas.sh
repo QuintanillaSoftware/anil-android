@@ -6,17 +6,18 @@ mkdir -p capturas
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "capturas/$1.png"; echo "captura $1"; }
 # Entre comillas simples: si no, el shell del teléfono corta la URL en el "&".
 link() { adb shell "am start -W -a android.intent.action.VIEW -d '$1' $PKG" >/dev/null; }
-# Tamaño de la pantalla, para deslizar el dedo sobre la tela.
 SZ=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${SZ%x*}; H=${SZ#*x}
 CX=$((W / 2)); CY=$((H * 45 / 100))
-shot 01-portada 3
-link "anil://debug?nivel=1&pasos=0"; shot 02-nivel-1-tutorial
-# Gesto real: deslizar hacia abajo dobla la tela (nivel 2).
-link "anil://debug?nivel=2&pasos=0"; sleep 2
-adb shell input swipe $CX $((CY - H / 12)) $CX $((CY + H / 12)) 250; shot 03-gesto-doblar 2
-link "anil://debug?nivel=9&pasos=1"; shot 04-nivel-9-doblada
-link "anil://debug?nivel=16&pasos=2"; shot 05-nivel-16-a-medias
-link "anil://debug?nivel=27&pasos=3"; shot 06-nivel-27-amarrada
-link "anil://debug?nivel=27&resolver=1"; shot 07-nivel-27-abierta 8
-link "anil://debug?nivel=0&pasos=2"; shot 08-encargo-del-dia
-adb shell input keyevent 4; shot 09-portada-con-progreso
+shot 01-portada-nivel-1 3
+# Tutorial guiado: el botón "Teñir" destella; luego dedo y línea dorada.
+link "anil://debug?nivel=1"; shot 02-guia-toca-tenir
+link "anil://debug?nivel=1&modo=tenir"; shot 03-guia-linea-dorada 2
+# Nivel 2: el dedo muestra el doblez; el gesto real dobla la tela.
+link "anil://debug?nivel=2"; shot 04-guia-doblar 2
+adb shell input swipe $CX $((CY - H / 12)) $CX $((CY + H / 12)) 250; shot 05-gesto-doblar-hecho 2
+# Nivel 3: el tutorial presenta la pista.
+link "anil://debug?nivel=3"; shot 06-tutorial-pista 2
+link "anil://debug?nivel=9&modo=doblar&pista=1"; shot 07-pista-doblez 2
+link "anil://debug?nivel=27&pasos=3&modo=tenir&pista=1"; shot 08-pista-tenir 2
+link "anil://debug?nivel=27&resolver=1"; shot 09-nivel-27-abierta 8
+adb shell input keyevent 4; shot 10-portada-con-progreso

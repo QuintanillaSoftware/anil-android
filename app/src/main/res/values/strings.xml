@@ -59,4 +59,18 @@
         <item>a handkerchief</item><item>a shawl</item><item>a napkin</item><item>a tablecloth</item>
         <item>a shirt</item><item>a scarf</item><item>a cushion</item><item>a ribbon</item>
     </string-array>
+    <string name="play_first">Play</string>
+    <string name="coach_tap_mode">First tap “%1$s”.</string>
+    <string name="coach_fold">Swipe your finger the way the arrow shows to fold the cloth.</string>
+    <string name="coach_dip">Drag the cloth down into the vat, to the golden line.</string>
+    <string name="coach_tie">Swipe along the dotted line to tie the cord.</string>
+    <string name="coach_rotate">Tap ↻ Turn. Turning is free.</string>
+    <string name="coach_open">Done! Tap “Untie and open” to see your design.</string>
+    <string name="coach_wrong">Follow the golden arrow.</string>
+    <string name="hint_btn">Hint · %1$d</string>
+    <string name="hint_intro">Stuck? Tap Hint: an animation shows you the next move. You get 2 per level and you decide when to use them. Try it now.</string>
+    <string name="hint_intro_wrong">First tap Hint (the glowing golden button).</string>
+    <string name="hint_back">Back to the last correct step.</string>
+    <string name="hint_none">No hints left on this level.</string>
+    <string name="here">to here</string>
 </resources>

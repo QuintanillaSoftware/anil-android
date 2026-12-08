@@ -64,6 +64,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.quintanillasoftware.anil.GameViewModel
+import com.quintanillasoftware.anil.HINTS_PER_LEVEL
+import com.quintanillasoftware.anil.core.Op
 import com.quintanillasoftware.anil.Mode
 import com.quintanillasoftware.anil.R
 import com.quintanillasoftware.anil.Screen
@@ -86,12 +88,19 @@ fun AppRoot(vm: GameViewModel) {
 @Composable
 fun Pill(
     text: String, modifier: Modifier = Modifier, primary: Boolean = false, on: Boolean = false,
-    enabled: Boolean = true, onClick: () -> Unit,
+    enabled: Boolean = true, glow: Boolean = false, onClick: () -> Unit,
 ) {
     val bg = when { primary -> Workshop.Gold; on -> Workshop.Text; else -> Workshop.Surface }
     val fg = if (primary || on) Workshop.BgBottom else Workshop.Text
+    // "Destello": el botón que hay que tocar late y se rodea de dorado.
+    val pulse = if (glow) {
+        val tr = rememberInfiniteTransition(label = "destello")
+        tr.animateFloat(0f, 1f, infiniteRepeatable(tween(650), RepeatMode.Reverse), label = "p")
+    } else null
     Box(
         modifier
+            .graphicsLayer { val p = pulse?.value ?: 0f; scaleX = 1f + 0.07f * p; scaleY = 1f + 0.07f * p }
+            .then(if (pulse != null) Modifier.border(3.dp, Workshop.Gold.copy(alpha = 0.55f + 0.45f * (pulse.value)), RoundedCornerShape(16.dp)).padding(3.dp) else Modifier)
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(bg.copy(alpha = if (enabled) 1f else 0.4f))
@@ -142,7 +151,7 @@ fun HomeScreen(vm: GameViewModel) {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Workshop.Text, fontSize = 52.sp)
         Text(stringResource(R.string.tagline), style = MaterialTheme.typography.titleMedium, color = Workshop.Gold)
         Spacer(Modifier.height(4.dp))
-        Pill(stringResource(R.string.play_path, d.nextLevel + 1), Modifier.fillMaxWidth(), primary = true) { vm.openLevel(d.nextLevel) }
+        Pill(if (d.nextLevel == 0) stringResource(R.string.play_first) else stringResource(R.string.play_path, d.nextLevel + 1), Modifier.fillMaxWidth(), primary = true) { vm.openLevel(d.nextLevel) }
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Workshop.Surface).clickable { vm.openDaily() }.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -155,7 +164,7 @@ fun HomeScreen(vm: GameViewModel) {
             if (d.streak > 0) Text(stringResource(R.string.streak, d.streak), color = Workshop.Gold, fontSize = 14.sp)
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill(stringResource(R.string.levels) + "  " + stringResource(R.string.stars_total, d.totalStars), Modifier.weight(1f)) { vm.screen = Screen.LEVELS }
+            Pill(stringResource(R.string.levels), Modifier.weight(1f)) { vm.screen = Screen.LEVELS }
             Pill(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), Modifier.weight(1f)) { vm.toggleSound() }
         }
         Spacer(Modifier.height(4.dp))
@@ -214,7 +223,8 @@ fun LevelsScreen(vm: GameViewModel) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Pill(stringResource(R.string.back)) { vm.screen = Screen.HOME }
             Spacer(Modifier.width(12.dp))
-            Text(stringResource(R.string.levels), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.levels), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.stars_total, d.totalStars), color = Workshop.Gold, fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(12.dp))
         LazyVerticalGrid(GridCells.Fixed(5), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -267,26 +277,54 @@ fun GameScreen(vm: GameViewModel) {
                 }
             }
             val nudge = vm.nudge
-            val hint = when {
+            val cOp = vm.coachOp
+            val needMode = when (cOp) { is Op.Fold -> Mode.FOLD; is Op.Tie -> Mode.TIE; is Op.Dip -> Mode.DYE; else -> null }
+            val modeName = mapOf(Mode.FOLD to R.string.mode_fold, Mode.TIE to R.string.mode_tie, Mode.DYE to R.string.mode_dye)
+            val coachText: String? = when {
+                vm.hintIntro -> stringResource(R.string.hint_intro)
+                vm.coachStep == null -> null
+                vm.coachOpen -> stringResource(R.string.coach_open)
+                cOp == Op.Rotate -> stringResource(R.string.coach_rotate)
+                needMode != null && needMode != vm.mode -> stringResource(R.string.coach_tap_mode, stringResource(modeName.getValue(needMode)))
+                cOp is Op.Fold -> stringResource(R.string.coach_fold)
+                cOp is Op.Tie -> stringResource(R.string.coach_tie)
+                else -> stringResource(R.string.coach_dip)
+            }
+            val lesson = if (o.tutorial >= 0) stringResource(listOf(R.string.tut_0, R.string.tut_1, R.string.tut_2, R.string.tut_3, R.string.tut_4, R.string.tut_5)[o.tutorial]) else null
+            val main = when {
                 nudge != null && nudgeOn -> stringResource(nudge.first)
-                o.tutorial >= 0 -> stringResource(listOf(R.string.tut_0, R.string.tut_1, R.string.tut_2, R.string.tut_3, R.string.tut_4, R.string.tut_5)[o.tutorial])
+                coachText != null -> coachText
+                lesson != null -> lesson
                 else -> stringResource(when (vm.mode) { Mode.FOLD -> R.string.hint_fold; Mode.TIE -> R.string.hint_tie; Mode.DYE -> R.string.hint_dye })
             }
-            Text(
-                hint, fontSize = 15.sp, color = Workshop.Text,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Workshop.Surface).padding(10.dp),
-            )
+            Row(
+                Modifier.padding(horizontal = 12.dp, vertical = 6.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                    .background(if (coachText != null) Workshop.Gold.copy(alpha = 0.16f) else Workshop.Surface).padding(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(main, fontSize = 15.sp, color = Workshop.Text, fontWeight = if (coachText != null) FontWeight.SemiBold else FontWeight.Normal)
+                    if (coachText != null && lesson != null && !vm.hintIntro) Text(lesson, fontSize = 13.sp, color = Workshop.Mist)
+                }
+                if (!vm.guided) {
+                    Spacer(Modifier.width(8.dp))
+                    Pill(
+                        stringResource(R.string.hint_btn, if (vm.hintIntro) HINTS_PER_LEVEL else vm.hintsLeft),
+                        primary = vm.hintIntro, glow = vm.hintIntro, enabled = vm.hintIntro || vm.hintsLeft > 0,
+                    ) { vm.hint() }
+                }
+            }
             ClothStage(vm, Modifier.weight(1f).fillMaxWidth())
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(Mode.FOLD to R.string.mode_fold, Mode.TIE to R.string.mode_tie, Mode.DYE to R.string.mode_dye).forEach { (m, r) ->
-                    Pill(stringResource(r), Modifier.weight(1f), on = vm.mode == m) { vm.mode = m }
+                    Pill(stringResource(r), Modifier.weight(1f), on = vm.mode == m, glow = needMode == m && vm.mode != m) { vm.mode = m }
                 }
             }
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy) { vm.undo() }
+                Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy && !vm.guided) { vm.undo() }
                 Pill("↺", Modifier.width(52.dp), enabled = !vm.opening) { vm.restart() }
-                Pill(stringResource(R.string.rotate), Modifier.weight(1f), enabled = !vm.busy) { vm.act(com.quintanillasoftware.anil.core.Op.Rotate) }
-                Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy) { vm.open() }
+                Pill(stringResource(R.string.rotate), Modifier.weight(1f), enabled = !vm.busy, glow = cOp == Op.Rotate && !vm.hintIntro) { vm.act(com.quintanillasoftware.anil.core.Op.Rotate) }
+                Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy, glow = vm.coachOpen) { vm.open() }
             }
         }
         if (big) {

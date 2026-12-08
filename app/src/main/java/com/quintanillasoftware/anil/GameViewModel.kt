@@ -39,6 +39,8 @@ sealed interface Anim {
 
 data class Outcome(val ok: Boolean, val stars: Int, val moves: Int, val par: Int, val mine: List<Int>)
 
+const val HINTS_PER_LEVEL = 2
+
 /** Reloj de las animaciones (el mismo que usa Compose para cada cuadro). */
 fun nowMs(): Long = System.nanoTime() / 1_000_000
 
@@ -66,6 +68,50 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /** Mensaje corto cuando una acción no se puede (id de texto), y cuándo. */
     var nudge by mutableStateOf<Pair<Int, Long>?>(null); private set
 
+    // ---------------------------------------------------------- Guía y pistas
+    /** Estados de la tela a lo largo de la solución del maestro (0 = tela nueva). */
+    private var path: List<ClothState> = emptyList()
+    /** Niveles 1 y 2: cada paso se guía y solo se acepta el paso indicado. */
+    var guided by mutableStateOf(false); private set
+    /** Paso de la solución que se está mostrando (o null si no hay guía a la vista). */
+    var coachStep by mutableStateOf<Int?>(null); private set
+    var hintsLeft by mutableIntStateOf(0); private set
+    /** Nivel 3: el tutorial presenta la pista (la primera es gratis y obligatoria). */
+    var hintIntro by mutableStateOf(false); private set
+
+    /** La acción que la guía muestra ahora; null con guía activa = "Desatar y abrir". */
+    val coachOp: Op? get() = coachStep?.let { order?.solution?.getOrNull(it) }
+    val coachOpen: Boolean get() = coachStep != null && coachOp == null
+
+    private fun stepOf(c: ClothState): Int? = path.indices.lastOrNull { path[it] == c }
+
+    private fun refreshCoach() {
+        coachStep = if (guided) stepOf(cloth) ?: coachStep else null
+    }
+
+    /** Usa una pista: muestra con animación el siguiente movimiento del maestro. */
+    fun hint() {
+        if (busy || outcome != null) return
+        if (!hintIntro && hintsLeft <= 0) { nudge = R.string.hint_none to nowMs(); return }
+        var step = stepOf(cloth)
+        if (step == null) {
+            // Te desviaste: vuelve al último estado que sí iba por el camino del maestro.
+            val k = undo.indices.lastOrNull { stepOf(undo[it].cloth) != null }
+            if (k != null) {
+                val sn = undo[k]
+                while (undo.size > k) undo.removeAt(undo.size - 1)
+                cloth = sn.cloth; log = ArrayList(sn.log); moves = sn.moves
+                canUndo = undo.isNotEmpty()
+                step = stepOf(cloth)
+                nudge = R.string.hint_back to nowMs()
+            }
+        }
+        if (step == null) return
+        if (hintIntro) hintIntro = false else hintsLeft--
+        coachStep = step
+        SoundPlayer.play(Sfx.TAP)
+    }
+
     private data class Snap(val cloth: ClothState, val log: List<Effect>, val moves: Int)
     private val undo = ArrayList<Snap>()
     var canUndo by mutableStateOf(false); private set
@@ -90,7 +136,15 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         queue.clear(); anim = null; onAnimEnd = null
         opening = false; outcome = null; revealAt = 0L
         dyedAt.clear()
-        mode = if (o.tutorial == 0 || o.tutorial == 3) Mode.DYE else if (o.tutorial == 4) Mode.TIE else Mode.FOLD
+        mode = Mode.FOLD
+        path = buildList {
+            var c = Cloth.fresh(o.n); add(c)
+            for (op in o.solution) { c = Cloth.apply(c, op)?.first ?: break; add(c) }
+        }
+        guided = i in 0..1
+        hintIntro = i == 2
+        hintsLeft = if (i in 0..1) 0 else HINTS_PER_LEVEL
+        coachStep = if (guided) 0 else null
         screen = Screen.GAME
     }
 
@@ -99,6 +153,10 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /** Intenta una acción del jugador. Devuelve false si no se puede (y avisa). */
     fun act(op: Op): Boolean {
         if (busy) return false
+        if (guided || hintIntro) {
+            val want = coachOp
+            if (op != want) { nudge = (if (hintIntro) R.string.hint_intro_wrong else R.string.coach_wrong) to nowMs(); return false }
+        }
         val res = Cloth.apply(cloth, op)
         if (res == null) {
             val msg = when {
@@ -134,14 +192,18 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
                 SoundPlayer.play(Sfx.AIR, 900)
             }
         }
+        // La pista dura un movimiento (o los giros que falten para volver al camino).
+        if (guided) refreshCoach()
+        else if (coachStep != null) coachStep = if (op == Op.Rotate && stepOf(cloth) == null) coachStep else null
         return true
     }
 
     fun undo() {
-        if (busy || undo.isEmpty()) return
+        if (busy || undo.isEmpty() || guided) return
         val s = undo.removeAt(undo.size - 1)
         cloth = s.cloth; log = ArrayList(s.log); moves = s.moves
         canUndo = undo.isNotEmpty()
+        coachStep = null
         SoundPlayer.play(Sfx.TAP)
     }
 
@@ -163,6 +225,8 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /** Desata los cordones y abre la tela doblez por doblez, al revés. */
     fun open() {
         if (busy) return
+        if (guided && !coachOpen) { nudge = R.string.coach_wrong to nowMs(); return }
+        coachStep = null
         opening = true
         SoundPlayer.play(Sfx.UNFOLD)
         val hadTies = cloth.ties.isNotEmpty()
@@ -244,6 +308,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             if (op.counts) moves++
             if (r.second is Effect.Folded || r.second is Effect.Rotated) log += r.second
         }
-        if (solve) open()
+        refreshCoach()
+        if (solve) { if (guided) coachStep = path.size - 1; open() }
     }
 }

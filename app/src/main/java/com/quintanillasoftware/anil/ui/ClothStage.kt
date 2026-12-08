@@ -23,6 +23,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -109,6 +110,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
     val measurer = rememberTextMeasurer()
     val rowsOne = stringResource(R.string.rows_one)
     val rowsMany = stringResource(R.string.rows_many, 99)
+    val hereText = stringResource(R.string.here)
 
     // Cada inmersión: anillos en el agua, gotas que saltan y goteo de la tela.
     LaunchedEffect(vm.dipCount) {
@@ -231,7 +233,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
             }
         }
 
-        fun drawFlap(af: Anim.Fold, c: Cam, t: Float) {
+        fun drawFlap(af: Anim.Fold, c: Cam, t: Float, alpha: Float = 1f) {
             val f = 1 - cos(PI * t)
             val up = cos(PI * t) > 0
             val lift = sin(PI * t).toFloat() * 10f
@@ -242,11 +244,11 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
                     scr(c, px.toFloat(), py.toFloat())
                 }
                 val path = Path().apply { moveTo(pts[0].x, pts[0].y); for (i in 1..3) lineTo(pts[i].x, pts[i].y); close() }
-                translate(lift, lift) { drawPath(path, Color(0x40000000)) }
+                translate(lift, lift) { drawPath(path, Color(0x40000000), alpha = alpha) }
                 val id = if (up) st.last() else st.first()
                 val col = if (up) colorOf(id) else lerp(colorOf(id), Color.Black, 0.1f)
-                drawPath(path, col)
-                drawPath(path, Color(0x24281E14), style = Stroke(1f))
+                drawPath(path, col, alpha = alpha)
+                drawPath(path, Color(0x24281E14), style = Stroke(1f), alpha = alpha)
             }
         }
 
@@ -321,6 +323,82 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
         }
 
         drawVatFront(surf, now, splashes)
+
+        // ---- Guía animada (niveles guiados y pistas): dedo, flecha y "video" del movimiento.
+        val cOp = vm.coachOp
+        val guideOn = an == null && !vm.opening && cOp != null && when (cOp) {
+            is Op.Fold -> vm.mode == Mode.FOLD
+            is Op.Tie -> vm.mode == Mode.TIE
+            is Op.Dip -> vm.mode == Mode.DYE
+            else -> false
+        }
+        if (guideOn) {
+            val ph = (now % 1700L) / 1700f
+            val b = vm.cloth.box
+            val tl = scr(camNow, b.x0.toFloat(), b.y0.toFloat())
+            val br = scr(camNow, b.x1 + 1f, b.y1 + 1f)
+            val center = (tl + br) / 2f
+            val gold = Workshop.Gold
+            val fingerR = 13.dp.toPx()
+            fun finger(p: Offset, press: Float) {
+                drawCircle(Color.White.copy(alpha = 0.25f * press), fingerR * (1.6f + press), p)
+                drawCircle(Color.White.copy(alpha = 0.92f), fingerR, p)
+                drawCircle(gold, fingerR, p, style = Stroke(3.dp.toPx()))
+            }
+            fun arrow(a: Offset, z: Offset) {
+                val sw = 5.dp.toPx()
+                drawLine(gold.copy(alpha = 0.9f), a, z, sw, StrokeCap.Round)
+                val d = z - a
+                val len = d.getDistance().coerceAtLeast(1f)
+                val u = Offset(d.x / len, d.y / len)
+                val head = 16.dp.toPx()
+                val left = Offset(-u.y, u.x)
+                drawLine(gold, z, z - u * head + left * head * 0.6f, sw, StrokeCap.Round)
+                drawLine(gold, z, z - u * head - left * head * 0.6f, sw, StrokeCap.Round)
+            }
+            val move = ease((ph * 1.25f).coerceAtMost(1f))
+            val press = if (ph < 0.12f) ph / 0.12f else if (ph > 0.85f) 0f else 1f
+            when (cOp) {
+                is Op.Fold -> {
+                    Cloth.foldLine(vm.cloth.stacks, cOp.dir)?.let { (line, moving) ->
+                        drawFlap(Anim.Fold(vm.cloth.stacks, vm.cloth.stacks, line, moving, false, 0), camNow, move, 0.5f)
+                    }
+                    val r = 0.7071f
+                    val v = when (cOp.dir) {
+                        FoldDir.RIGHT -> Offset(1f, 0f); FoldDir.LEFT -> Offset(-1f, 0f)
+                        FoldDir.DOWN -> Offset(0f, 1f); FoldDir.UP -> Offset(0f, -1f)
+                        FoldDir.DOWN_LEFT -> Offset(-r, r); FoldDir.DOWN_RIGHT -> Offset(r, r)
+                        FoldDir.UP_RIGHT -> Offset(r, -r); FoldDir.UP_LEFT -> Offset(-r, -r)
+                    }
+                    val len = maxOf(minOf(br.x - tl.x, br.y - tl.y) * 0.85f, 110.dp.toPx())
+                    val a0 = center - v * (len / 2); val a1 = center + v * (len / 2)
+                    arrow(a0, a1)
+                    finger(a0 + (a1 - a0) * move, press)
+                }
+                is Op.Dip -> {
+                    val y = scr(camNow, 0f, (b.y1 + 1 - cOp.depth).toFloat()).y
+                    drawLine(gold, Offset(tl.x - 14f, y), Offset(br.x + 14f, y), 3.dp.toPx(), StrokeCap.Round,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 12f), (now % 1000L) / 1000f * 30f))
+                    val lay = measurer.measure(hereText, TextStyle(color = gold, fontSize = 14.sp, fontWeight = FontWeight.Bold))
+                    drawText(lay, topLeft = Offset(minOf(br.x + 16f, w - lay.size.width - 6f), y - lay.size.height / 2f))
+                    if (dragDy == 0f) {
+                        val drop = gap + cOp.depth * cs
+                        val a0 = Offset(center.x, center.y)
+                        arrow(a0, a0 + Offset(0f, drop))
+                        finger(a0 + Offset(0f, drop * move), press)
+                    }
+                }
+                is Op.Tie -> {
+                    val (p, q) = if (cOp.line.axis == Axis.ROW) scr(camNow, b.x0 - 0.25f, cOp.line.v + 0.5f) to scr(camNow, b.x1 + 1.25f, cOp.line.v + 0.5f)
+                    else scr(camNow, cOp.line.v + 0.5f, b.y0 - 0.25f) to scr(camNow, cOp.line.v + 0.5f, b.y1 + 1.25f)
+                    drawLine(Workshop.CordLight.copy(alpha = 0.5f + 0.4f * sin(now / 250f)), p, q, maxOf(4f, cs * 0.16f), StrokeCap.Round,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 12f)))
+                    finger(p + (q - p) * move, press)
+                }
+                else -> {}
+            }
+        }
+
         if (vm.revealAt > 0) {
             val rv = ((now - vm.revealAt) / 900f).coerceIn(0f, 1f)
             if (rv < 1f) drawRect(Color.White.copy(alpha = 0.3f * (1 - rv)), size = Size(w, surf))

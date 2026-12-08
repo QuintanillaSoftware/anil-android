@@ -58,4 +58,18 @@
         <item>un pañuelo</item><item>un rebozo</item><item>una servilleta</item><item>un mantel</item>
         <item>una camisa</item><item>una bufanda</item><item>un cojín</item><item>una cinta</item>
     </string-array>
+    <string name="play_first">Jugar</string>
+    <string name="coach_tap_mode">Primero toca «%1$s».</string>
+    <string name="coach_fold">Desliza el dedo como indica la flecha para doblar la tela.</string>
+    <string name="coach_dip">Arrastra la tela hacia la tina, hasta la línea dorada.</string>
+    <string name="coach_tie">Desliza a lo largo de la línea punteada para atar el cordón.</string>
+    <string name="coach_rotate">Toca ↻ Girar. Girar es gratis.</string>
+    <string name="coach_open">¡Listo! Toca «Desatar y abrir» para ver tu diseño.</string>
+    <string name="coach_wrong">Sigue la flecha dorada.</string>
+    <string name="hint_btn">Pista · %1$d</string>
+    <string name="hint_intro">¿Atorado? Toca Pista: una animación te muestra el siguiente movimiento. Tienes 2 por nivel y tú decides cuándo usarlas. Pruébala ahora.</string>
+    <string name="hint_intro_wrong">Primero toca Pista (el botón dorado que brilla).</string>
+    <string name="hint_back">Volvimos al último paso correcto.</string>
+    <string name="hint_none">Ya no te quedan pistas en este nivel.</string>
+    <string name="here">hasta aquí</string>
 </resources>
