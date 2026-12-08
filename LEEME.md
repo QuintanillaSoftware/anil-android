@@ -5,6 +5,18 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.2.1 (tutorial interactivo y pistas)
+
+- **Empieza en el nivel 1.** El progreso guardado por la v0.1.0 era de la mecánica anterior (verter tintes) y hacía que el juego arrancara en el nivel 8 con 18 estrellas. Ahora el guardado tiene versión 2 y el progreso viejo se descarta; solo se conserva el ajuste de sonido. En la portada el botón dice **Jugar** la primera vez, y las estrellas se ven dentro de *Niveles*.
+- **Niveles 1 y 2 guiados paso a paso, como en los juegos de caramelos:**
+  - El botón que hay que tocar **destella** (late y se rodea de dorado): primero el modo (*Teñir*, *Doblar*...), al final **Desatar y abrir**.
+  - Sobre la tela, un **dedo animado** recorre una **flecha dorada** en la dirección exacta del gesto, y una **tela fantasma** muestra el doblez que va a pasar.
+  - Para teñir aparece una **línea dorada punteada "hasta aquí"**: hay que hundir la tela hasta ese punto.
+  - La barra de arriba se pinta de dorado y dice en una frase qué hacer. Solo se acepta el paso indicado; si haces otro, te dice "Sigue la flecha dorada".
+- **Pistas (desde el nivel 3):** botón **Pista · 2** junto al mensaje. Cada nivel trae **2 pistas**; tú decides si las usas y cuándo. Al tocarla, el siguiente movimiento del maestro se muestra en bucle, como un video: dedo, flecha y tela fantasma; para amarrar, el cordón punteado; para girar, destella *↻ Girar*. La pista dura un movimiento. Si te desviaste del camino, la pista te regresa al último paso correcto y te lo dice.
+- **El tutorial explica las pistas:** en el nivel 3 el botón *Pista* destella y el mensaje explica que hay 2 por nivel y que tú decides cuándo usarlas. La primera es gratis y hay que probarla.
+- En los niveles guiados no hay *Deshacer* (no hace falta). El cordón fantasma, la flecha y la línea dorada se dibujan sobre la tina para que se vean bien.
+
 ## Novedades de la v0.2.0 (identidad propia)
 
 La v0.1.0 era un "ordena colores" como cualquier otro. La v0.2.0 cambia por completo la mecánica, el dibujo y el sonido. Ahora el juego se basa en cómo se tiñe de verdad con añil.
