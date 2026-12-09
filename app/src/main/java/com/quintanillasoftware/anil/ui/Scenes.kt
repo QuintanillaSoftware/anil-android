@@ -66,7 +66,7 @@ fun DrawScope.drawWorkshop(now: Long) {
         drawPath(p, Color(0x22000000), style = Stroke(1.5f))
     }
     // Vigas del techo.
-    drawRect(Color(0xFF3B2415), Size(w, h * 0.035f))
+    drawRect(Color(0xFF3B2415), size = Size(w, h * 0.035f))
     drawRect(Color(0xFF52331F), Offset(0f, h * 0.035f), Size(w, h * 0.012f))
     for (i in 0..5) {
         val x = w * (0.04f + i * 0.19f)
