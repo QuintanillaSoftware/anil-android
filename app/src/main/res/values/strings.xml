@@ -73,4 +73,51 @@
     <string name="hint_back">Back to the last correct step.</string>
     <string name="hint_none">No hints left on this level.</string>
     <string name="here">to here</string>
+    <string name="how_to_play">How to play</string>
+    <string name="tut_watch">Watch: the hand does every step for you.</string>
+    <string name="tut_count">%1$d of %2$d</string>
+    <string name="tut_try">My turn!</string>
+    <string name="page_range">Levels %1$d–%2$d</string>
+    <string name="page_locked">Beat level %1$d to open this page.</string>
+    <string name="no_rotate_nudge">This order\'s challenge: no turning.</string>
+    <string name="no_rotate_badge">Challenge: no turning</string>
+    <string-array name="tiers">
+        <item>Apprentice</item><item>Journeyman</item><item>Dyer</item><item>Master</item><item>Grand master</item>
+    </string-array>
+    <string-array name="tut_titles">
+        <item>Example 1 · Simple: fold and dye</item>
+        <item>Example 2 · Vertical fold and turn</item>
+        <item>Example 3 · Diagonal and two shades</item>
+        <item>Example 4 · Advanced: two folds, a cord and a turn</item>
+    </string-array>
+    <string-array name="tut_ex0">
+        <item>Swipe down: the top half falls onto the bottom half. That\'s a horizontal fold.</item>
+        <item>Drag the cloth into the vat. One row is enough: the dye soaks through both layers.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>Two matching stripes appear, top and bottom: the fold made them symmetric.</item>
+    </string-array>
+    <string-array name="tut_ex1">
+        <item>Swipe right: the left half falls onto the right half. That\'s a vertical fold.</item>
+        <item>Tap ↻ Turn: the cloth turns a quarter. Turning doesn\'t count as a move.</item>
+        <item>Now a different edge is at the bottom. Dip one row.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>Two vertical stripes, one on each side.</item>
+    </string-array>
+    <string-array name="tut_ex2">
+        <item>Swipe diagonally: the cloth folds into a triangle.</item>
+        <item>Dip three rows: light blue.</item>
+        <item>Dip one row again: every dip darkens the blue.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>A diagonal symmetric design with two shades of blue.</item>
+    </string-array>
+    <string-array name="tut_ex3">
+        <item>Vertical fold: swipe right.</item>
+        <item>Horizontal fold: swipe down. Now there are 4 layers.</item>
+        <item>Tie: swipe along the cloth to tie a cord. Where it squeezes, the dye can\'t get in.</item>
+        <item>Dip it all: everything takes the dye except under the cord.</item>
+        <item>Turn the cloth.</item>
+        <item>A short dip darkens just one edge.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>White stripes from the cord and two shades of blue, repeated on all four parts. Your turn!</item>
+    </string-array>
 </resources>

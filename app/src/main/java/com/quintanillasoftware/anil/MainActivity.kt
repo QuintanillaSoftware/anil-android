@@ -39,6 +39,11 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.DEBUG) return
         val data = intent?.data ?: return
         if (data.scheme != "anil" || data.host != "debug") return
+        when (data.getQueryParameter("pantalla")) {
+            "tutorial" -> { vm.screen = Screen.TUTORIAL; return }
+            "niveles" -> { vm.screen = Screen.LEVELS; return }
+            "inicio" -> { vm.screen = Screen.HOME; return }
+        }
         val nivel = data.getQueryParameter("nivel")?.toIntOrNull() ?: return
         val pasos = data.getQueryParameter("pasos")?.toIntOrNull() ?: 0
         val resolver = data.getQueryParameter("resolver") != null

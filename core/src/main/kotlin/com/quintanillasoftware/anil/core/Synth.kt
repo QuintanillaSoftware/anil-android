@@ -166,6 +166,13 @@ object Synth {
         return mixAll(parts)
     }
 
+    /** Cada estrella que aparece: marimba con brillo, más aguda en cada una. */
+    fun star(k: Int): FloatArray = mixAll(listOf(
+        marimba(note(7 + k * 2), 0.8, 0.42) to 0.0,
+        marimba(note(14 + k * 2), 0.5, 0.18) to 0.04,
+        roll(note(11 + k * 2), 0.25, 0.12) to 0.08,
+    ))
+
     fun miss(): FloatArray = mixAll(listOf(marimba(note(2), 0.7, 0.4) to 0.0, marimba(note(1), 0.7, 0.38) to 0.18, marimba(note(0), 0.9, 0.36) to 0.36))
 
     fun mixAll(parts: List<Pair<FloatArray, Double>>): FloatArray {

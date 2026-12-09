@@ -72,4 +72,51 @@
     <string name="hint_back">Volvimos al último paso correcto.</string>
     <string name="hint_none">Ya no te quedan pistas en este nivel.</string>
     <string name="here">hasta aquí</string>
+    <string name="how_to_play">Cómo jugar</string>
+    <string name="tut_watch">Mira: la mano hace cada paso por ti.</string>
+    <string name="tut_count">%1$d de %2$d</string>
+    <string name="tut_try">¡Ahora yo!</string>
+    <string name="page_range">Niveles %1$d–%2$d</string>
+    <string name="page_locked">Pasa el nivel %1$d para abrir esta página.</string>
+    <string name="no_rotate_nudge">Reto de este encargo: sin girar.</string>
+    <string name="no_rotate_badge">Reto: sin girar</string>
+    <string-array name="tiers">
+        <item>Aprendiz</item><item>Oficial</item><item>Tintorero</item><item>Maestro</item><item>Gran maestro</item>
+    </string-array>
+    <string-array name="tut_titles">
+        <item>Ejemplo 1 · Sencillo: doblar y teñir</item>
+        <item>Ejemplo 2 · Doblez vertical y girar</item>
+        <item>Ejemplo 3 · Diagonal y dos tonos</item>
+        <item>Ejemplo 4 · Complejo: dos dobleces, cordón y giro</item>
+    </string-array>
+    <string-array name="tut_ex0">
+        <item>Desliza hacia abajo: la mitad de arriba cae sobre la de abajo. Es un doblez horizontal.</item>
+        <item>Arrastra la tela a la tina. Basta una fila: el tinte atraviesa las dos capas.</item>
+        <item>Toca «Desatar y abrir».</item>
+        <item>Al abrir aparecen dos franjas iguales, arriba y abajo: el doblez las hizo simétricas.</item>
+    </string-array>
+    <string-array name="tut_ex1">
+        <item>Desliza hacia la derecha: la mitad izquierda cae sobre la derecha. Es un doblez vertical.</item>
+        <item>Toca ↻ Girar: la tela da un cuarto de vuelta. Girar no cuenta como movida.</item>
+        <item>Ahora el borde de abajo es otro. Húndela una fila.</item>
+        <item>Toca «Desatar y abrir».</item>
+        <item>Salen dos franjas verticales, una en cada lado.</item>
+    </string-array>
+    <string-array name="tut_ex2">
+        <item>Desliza en diagonal: la tela se dobla en triángulo.</item>
+        <item>Hunde tres filas: celeste.</item>
+        <item>Vuelve a hundir una fila: cada inmersión oscurece el azul.</item>
+        <item>Toca «Desatar y abrir».</item>
+        <item>Un diseño simétrico en diagonal, con dos tonos de azul.</item>
+    </string-array>
+    <string-array name="tut_ex3">
+        <item>Doblez vertical: desliza hacia la derecha.</item>
+        <item>Doblez horizontal: desliza hacia abajo. Ahora son 4 capas.</item>
+        <item>Amarrar: desliza a lo largo de la tela para atar un cordón. Donde aprieta, el tinte no entra.</item>
+        <item>Húndela entera: se tiñe todo menos lo que aprieta el cordón.</item>
+        <item>Gira la tela.</item>
+        <item>Una inmersión corta oscurece solo un borde.</item>
+        <item>Toca «Desatar y abrir».</item>
+        <item>Las franjas blancas del cordón y dos tonos de azul, repetidos en las cuatro partes de la tela. ¡Ahora tú!</item>
+    </string-array>
 </resources>

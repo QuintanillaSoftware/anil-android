@@ -2,6 +2,7 @@ package com.quintanillasoftware.anil
 
 import android.app.Application
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -20,7 +21,7 @@ import com.quintanillasoftware.anil.core.Orders
 import com.quintanillasoftware.anil.data.SaveStore
 import java.time.LocalDate
 
-enum class Screen { HOME, LEVELS, GAME }
+enum class Screen { HOME, LEVELS, GAME, TUTORIAL }
 enum class Mode { FOLD, TIE, DYE }
 
 /** Una animación de la tela. La pantalla la corre de 0 a 1 y avisa al terminar. */
@@ -67,6 +68,33 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     var revealAt by mutableStateOf(0L); private set
     /** Mensaje corto cuando una acción no se puede (id de texto), y cuándo. */
     var nudge by mutableStateOf<Pair<Int, Long>?>(null); private set
+
+    // ---------------------------------------------------------- Video tutorial
+    /** Esta instancia solo reproduce el video tutorial (no guarda nada). */
+    var demo = false; private set
+    /** En el video, la "mano" baja la tela sola: avance de 0 a 1 hasta [autoDepth] filas. */
+    var autoDipRows by mutableFloatStateOf(0f)
+    var autoDepth by mutableIntStateOf(0)
+
+    fun loadDemo(o: Order) {
+        demo = true
+        load(0, o)
+        guided = false; hintIntro = false; hintsLeft = 0; coachStep = null
+    }
+
+    /** Muestra la guía del paso [i] del ejemplo (o la de "abrir" si ya no hay pasos). */
+    fun showStep(i: Int?) { coachStep = i }
+
+    fun demoAct(op: Op): Boolean {
+        val g = guided; guided = false
+        val r = act(op)
+        guided = g
+        return r
+    }
+
+    fun markTutorialSeen() {
+        if (!data.tutorialSeen) { data = data.copy(tutorialSeen = true); store.save(data) }
+    }
 
     // ---------------------------------------------------------- Guía y pistas
     /** Estados de la tela a lo largo de la solución del maestro (0 = tela nueva). */
@@ -153,6 +181,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /** Intenta una acción del jugador. Devuelve false si no se puede (y avisa). */
     fun act(op: Op): Boolean {
         if (busy) return false
+        if (op == Op.Rotate && order?.noRotate == true) { nudge = R.string.no_rotate_nudge to nowMs(); return false }
         if (guided || hintIntro) {
             val want = coachOp
             if (op != want) { nudge = (if (hintIntro) R.string.hint_intro_wrong else R.string.coach_wrong) to nowMs(); return false }
@@ -248,6 +277,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun finish() {
+        if (demo) { opening = false; return }
         val o = order ?: return
         val mine = cloth.shade
         val ok = mine == o.target

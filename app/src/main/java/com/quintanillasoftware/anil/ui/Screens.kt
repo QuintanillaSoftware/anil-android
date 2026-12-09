@@ -40,6 +40,7 @@ import androidx.compose.runtime.State
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -64,6 +65,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.quintanillasoftware.anil.GameViewModel
+import com.quintanillasoftware.anil.audio.SoundPlayer
+import com.quintanillasoftware.anil.audio.Sfx
+import androidx.compose.runtime.mutableStateListOf
+import kotlinx.coroutines.launch
+import kotlin.math.PI
 import com.quintanillasoftware.anil.HINTS_PER_LEVEL
 import com.quintanillasoftware.anil.core.Op
 import com.quintanillasoftware.anil.Mode
@@ -75,11 +81,15 @@ import kotlin.math.sin
 
 @Composable
 fun AppRoot(vm: GameViewModel) {
-    Box(Modifier.fillMaxSize().background(Workshop.background).safeDrawingPadding()) {
+    Box(Modifier.fillMaxSize().background(Workshop.background)) {
+        if (vm.screen == Screen.GAME || vm.screen == Screen.TUTORIAL) WorkshopBackdrop(Modifier.fillMaxSize())
+    }
+    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         when (vm.screen) {
             Screen.HOME -> HomeScreen(vm)
             Screen.LEVELS -> LevelsScreen(vm)
             Screen.GAME -> GameScreen(vm)
+            Screen.TUTORIAL -> TutorialScreen(vm)
         }
     }
 }
@@ -90,7 +100,7 @@ fun Pill(
     text: String, modifier: Modifier = Modifier, primary: Boolean = false, on: Boolean = false,
     enabled: Boolean = true, glow: Boolean = false, onClick: () -> Unit,
 ) {
-    val bg = when { primary -> Workshop.Gold; on -> Workshop.Text; else -> Workshop.Surface }
+    val bg = when { primary -> Workshop.Gold; on -> Workshop.Text; else -> Workshop.Surface.copy(alpha = 0.88f) }
     val fg = if (primary || on) Workshop.BgBottom else Workshop.Text
     // "Destello": el botón que hay que tocar late y se rodea de dorado.
     val pulse = if (glow) {
@@ -103,7 +113,7 @@ fun Pill(
             .then(if (pulse != null) Modifier.border(3.dp, Workshop.Gold.copy(alpha = 0.55f + 0.45f * (pulse.value)), RoundedCornerShape(16.dp)).padding(3.dp) else Modifier)
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(bg.copy(alpha = if (enabled) 1f else 0.4f))
+            .background(bg.copy(alpha = if (enabled) bg.alpha else 0.4f))
             .border(1.5.dp, if (primary || on) bg else Workshop.Line, RoundedCornerShape(14.dp))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 10.dp),
@@ -128,88 +138,48 @@ fun PatternView(shades: List<Int>, n: Int, modifier: Modifier, compare: List<Int
     Canvas(modifier.aspectRatio(1f).clip(RoundedCornerShape(8.dp))) { drawPattern(shades, n, compare) }
 }
 
-/** Reloj por cuadro. Léelo dentro de un dibujo para no recomponer la pantalla entera. */
-@Composable
-private fun frameClock(): State<Long> {
-    val f = remember { mutableLongStateOf(nowMs()) }
-    LaunchedEffect(Unit) { while (true) withFrameMillis { f.longValue = nowMs() } }
-    return f
-}
-
 // ---------------------------------------------------------------- Portada
 @Composable
 fun HomeScreen(vm: GameViewModel) {
     val d = vm.data
     val showcase = remember { listOf(Orders.level(6), Orders.level(14), Orders.level(25)) }
     val doneToday = d.dailyBest[vm.today()]
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        DryingLine(showcase, Modifier.fillMaxWidth().height(250.dp))
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Workshop.Text, fontSize = 52.sp)
-        Text(stringResource(R.string.tagline), style = MaterialTheme.typography.titleMedium, color = Workshop.Gold)
-        Spacer(Modifier.height(4.dp))
-        Pill(if (d.nextLevel == 0) stringResource(R.string.play_first) else stringResource(R.string.play_path, d.nextLevel + 1), Modifier.fillMaxWidth(), primary = true) { vm.openLevel(d.nextLevel) }
-        Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Workshop.Surface).clickable { vm.openDaily() }.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(stringResource(R.string.daily_title), style = MaterialTheme.typography.titleMedium, color = Workshop.Text)
-            Text(
-                if (doneToday != null) stringResource(R.string.daily_done, doneToday) else stringResource(R.string.daily_play),
-                color = Workshop.Mist, fontSize = 15.sp,
-            )
-            if (d.streak > 0) Text(stringResource(R.string.streak, d.streak), color = Workshop.Gold, fontSize = 14.sp)
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill(stringResource(R.string.levels), Modifier.weight(1f)) { vm.screen = Screen.LEVELS }
-            Pill(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), Modifier.weight(1f)) { vm.toggleSound() }
-        }
-        Spacer(Modifier.height(4.dp))
-        Text(stringResource(R.string.fact), color = Workshop.Mist, fontSize = 14.sp, textAlign = TextAlign.Center)
-        Text(stringResource(R.string.studio), color = Workshop.Mist.copy(alpha = 0.7f), fontSize = 13.sp)
-    }
-}
-
-/** Telas teñidas secándose en un lazo, meciéndose con el viento, sobre la tina. */
-@Composable
-fun DryingLine(cloths: List<com.quintanillasoftware.anil.core.Order>, modifier: Modifier) {
-    val clock = frameClock()
-    Canvas(modifier) {
-        val now = clock.value
-        val w = size.width
-        val h = size.height
-        val lineY = h * 0.12f
-        val sag = Path().apply { moveTo(0f, lineY - 10f); quadraticTo(w / 2, lineY + 22f, w, lineY - 10f) }
-        drawPath(sag, Workshop.CordLight, style = Stroke(3f))
-        val cw = minOf(w * 0.27f, h * 0.56f)
-        cloths.forEachIndexed { i, o ->
-            val cx = w * (0.2f + 0.3f * i)
-            val top = lineY - 10f + 32f * (1 - ((cx - w / 2) / (w / 2)).let { it * it }) * 0.5f + 4f
-            val ang = sin(now / (900f + i * 170f) + i * 1.7f) * 4.5f
-            rotate(ang, Offset(cx, top)) {
-                val z = cw / o.n
-                // Ondulación: cada fila se desplaza un poco, como tela al viento.
-                for (y in 0 until o.n) {
-                    val wave = sin(now / 350f + y * 0.6f + i) * (y + 1) * 0.5f
-                    for (x in 0 until o.n) {
-                        drawRect(Indigo.shades[o.target[y * o.n + x]], Offset(cx - cw / 2 + x * z + wave, top + y * z), Size(z + 0.6f, z + 0.6f))
-                    }
-                }
-                drawRect(Color(0xFFB07A44), Offset(cx - cw * 0.3f, top - 8f), Size(7f, 18f))
-                drawRect(Color(0xFFB07A44), Offset(cx + cw * 0.3f - 7f, top - 8f), Size(7f, 18f))
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        Box(Modifier.fillMaxWidth().height(360.dp)) {
+            HomeScene(showcase, Modifier.fillMaxSize())
+            Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Color.White, fontSize = 56.sp,
+                    modifier = Modifier.graphicsLayer { shadowElevation = 0f })
             }
         }
-        // La tina con su flor cobriza.
-        val vy = h * 0.86f
-        drawRect(Workshop.Wood, Offset(w * 0.05f, vy - 4f), Size(w * 0.9f, 8f))
-        drawRect(Brush.verticalGradient(listOf(Color(0xFF1C2A6E), Color(0xFF0A1030)), vy, h), Offset(w * 0.07f, vy + 4f), Size(w * 0.86f, h - vy - 4f))
-        for (k in 0 until 18) {
-            val fx = w * 0.09f + ((k * 0.381f) % 1f) * w * 0.82f + sin(now / 1300f + k) * 5f
-            val r = 3f + ((k * 0.53f) % 1f) * 5f
-            drawOval(Color(0xFFB06834), Offset(fx - r, vy + 5f - r * 0.5f), Size(r * 2, r))
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.tagline), style = MaterialTheme.typography.titleMedium, color = Workshop.Gold)
+            Pill(
+                if (d.nextLevel == 0) stringResource(R.string.play_first) else stringResource(R.string.play_path, d.nextLevel + 1),
+                Modifier.fillMaxWidth(), primary = true, glow = d.nextLevel == 0,
+            ) { if (!d.tutorialSeen && d.nextLevel == 0) vm.screen = Screen.TUTORIAL else vm.openLevel(d.nextLevel) }
+            Column(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Workshop.Surface).clickable { vm.openDaily() }.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(stringResource(R.string.daily_title), style = MaterialTheme.typography.titleMedium, color = Workshop.Text)
+                Text(
+                    if (doneToday != null) stringResource(R.string.daily_done, doneToday) else stringResource(R.string.daily_play),
+                    color = Workshop.Mist, fontSize = 15.sp,
+                )
+                if (d.streak > 0) Text(stringResource(R.string.streak, d.streak), color = Workshop.Gold, fontSize = 14.sp)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pill(stringResource(R.string.how_to_play), Modifier.weight(1f)) { vm.screen = Screen.TUTORIAL }
+                Pill(stringResource(R.string.levels), Modifier.weight(1f)) { vm.screen = Screen.LEVELS }
+            }
+            Pill(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), Modifier.fillMaxWidth()) { vm.toggleSound() }
+            Text(stringResource(R.string.fact), color = Workshop.Mist, fontSize = 14.sp, textAlign = TextAlign.Center)
+            Text(stringResource(R.string.studio), color = Workshop.Mist.copy(alpha = 0.7f), fontSize = 13.sp)
         }
     }
 }
@@ -219,6 +189,10 @@ fun DryingLine(cloths: List<com.quintanillasoftware.anil.core.Order>, modifier: 
 fun LevelsScreen(vm: GameViewModel) {
     BackHandler { vm.screen = Screen.HOME }
     val d = vm.data
+    val P = Orders.PAGE
+    val maxPage = d.nextLevel / P
+    var page by remember { mutableIntStateOf(maxPage) }
+    val tiers = stringArrayResource(R.array.tiers)
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Pill(stringResource(R.string.back)) { vm.screen = Screen.HOME }
@@ -227,18 +201,34 @@ fun LevelsScreen(vm: GameViewModel) {
             Text(stringResource(R.string.stars_total, d.totalStars), color = Workshop.Gold, fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(12.dp))
+        // Páginas de 30: la siguiente se abre al pasar el último nivel de la actual.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Pill("‹", Modifier.width(52.dp), enabled = page > 0) { page-- }
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(R.string.page_range, page * P + 1, page * P + P), style = MaterialTheme.typography.titleMedium)
+                val tier = tiers[minOf(page, tiers.size - 1)] + if (page >= tiers.size) " ${page - tiers.size + 2}" else ""
+                Text(tier, color = Workshop.Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Pill("›", Modifier.width(52.dp), enabled = page < maxPage + 1) { page++ }
+        }
+        Spacer(Modifier.height(10.dp))
+        if (page > maxPage) {
+            Text(stringResource(R.string.page_locked, page * P), color = Workshop.Mist, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(24.dp))
+        }
         LazyVerticalGrid(GridCells.Fixed(5), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(maxOf(30, d.nextLevel + 10)) { i ->
+            items(P) { k ->
+                val i = page * P + k
                 val open = i <= d.nextLevel
                 val stars = d.stars[i] ?: 0
                 Column(
                     Modifier.aspectRatio(1f).clip(RoundedCornerShape(12.dp))
-                        .background(if (open) Workshop.Surface else Workshop.Surface.copy(alpha = 0.35f))
+                        .background(if (i == d.nextLevel) Workshop.Gold.copy(alpha = 0.25f) else if (open) Workshop.Surface else Workshop.Surface.copy(alpha = 0.35f))
                         .clickable(enabled = open) { vm.openLevel(i) },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                 ) {
                     Text("${i + 1}", color = if (open) Workshop.Text else Workshop.Mist.copy(alpha = 0.4f), fontWeight = FontWeight.SemiBold)
                     if (stars > 0) Text("★".repeat(stars), color = Workshop.Gold, fontSize = 11.sp)
+                    else if (Orders.isNoRotate(i)) Text("↻̸", color = Workshop.Mist.copy(alpha = if (open) 0.9f else 0.4f), fontSize = 11.sp)
                 }
             }
         }
@@ -259,7 +249,11 @@ fun GameScreen(vm: GameViewModel) {
     LaunchedEffect(vm.nudge) { if (vm.nudge != null) { nudgeOn = true; kotlinx.coroutines.delay(2600); nudgeOn = false } }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color(0xF0131A3A), Color(0xB3131A3A))))
+                    .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Pill("‹", Modifier.width(48.dp)) { if (!vm.opening) vm.screen = Screen.HOME }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
@@ -268,7 +262,13 @@ fun GameScreen(vm: GameViewModel) {
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(stringResource(R.string.order_from, who[o.who], what[o.what]), color = Workshop.Mist, fontSize = 13.sp, maxLines = 1)
-                    Text(stringResource(R.string.moves_par, vm.moves, o.par), color = Workshop.Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.moves_par, vm.moves, o.par), color = Workshop.Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                        if (o.noRotate) Text(
+                            "  " + stringResource(R.string.no_rotate_badge), color = Workshop.Text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(start = 6.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFFB5653A)).padding(horizontal = 6.dp, vertical = 2.dp),
+                        )
+                    }
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     // El encargo late suave para invitar a tocarlo.
@@ -314,17 +314,25 @@ fun GameScreen(vm: GameViewModel) {
                     ) { vm.hint() }
                 }
             }
-            ClothStage(vm, Modifier.weight(1f).fillMaxWidth())
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(Mode.FOLD to R.string.mode_fold, Mode.TIE to R.string.mode_tie, Mode.DYE to R.string.mode_dye).forEach { (m, r) ->
-                    Pill(stringResource(r), Modifier.weight(1f), on = vm.mode == m, glow = needMode == m && vm.mode != m) { vm.mode = m }
+            // La tina ocupa todo el fondo; los controles flotan sobre el depósito, como sobre vidrio.
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                ClothStage(vm, Modifier.fillMaxSize())
+                Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(Mode.FOLD to R.string.mode_fold, Mode.TIE to R.string.mode_tie, Mode.DYE to R.string.mode_dye).forEach { (m, r) ->
+                            Pill(stringResource(r), Modifier.weight(1f), on = vm.mode == m, glow = needMode == m && vm.mode != m) { vm.mode = m }
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy && !vm.guided) { vm.undo() }
+                        Pill("↺", Modifier.width(52.dp), enabled = !vm.opening) { vm.restart() }
+                        Pill(
+                            stringResource(R.string.rotate), Modifier.weight(1f), enabled = !vm.busy && !o.noRotate,
+                            glow = cOp == Op.Rotate && !vm.hintIntro,
+                        ) { vm.act(Op.Rotate) }
+                        Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy, glow = vm.coachOpen) { vm.open() }
+                    }
                 }
-            }
-            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy && !vm.guided) { vm.undo() }
-                Pill("↺", Modifier.width(52.dp), enabled = !vm.opening) { vm.restart() }
-                Pill(stringResource(R.string.rotate), Modifier.weight(1f), enabled = !vm.busy, glow = cOp == Op.Rotate && !vm.hintIntro) { vm.act(com.quintanillasoftware.anil.core.Op.Rotate) }
-                Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy, glow = vm.coachOpen) { vm.open() }
             }
         }
         if (big) {
@@ -346,13 +354,32 @@ fun GameScreen(vm: GameViewModel) {
 private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcome) {
     val o = vm.order ?: return
     val pops = remember(r) { List(3) { Animatable(0f) } }
+    val t0 = remember(r) { nowMs() }
+    val clock = rememberFrameClock()
+    // Cada estrella entra con rebote, su propio sonido de marimba y un estallido.
+    val starAt = remember(r) { mutableStateListOf(0L, 0L, 0L) }
     LaunchedEffect(r) {
-        pops.forEachIndexed { i, a ->
-            kotlinx.coroutines.delay(if (i == 0) 250L else 220L)
-            a.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
+        if (!r.ok) return@LaunchedEffect
+        for (i in 0 until r.stars) {
+            kotlinx.coroutines.delay(if (i == 0) 450L else 380L)
+            starAt[i] = nowMs()
+            SoundPlayer.play(listOf(Sfx.STAR1, Sfx.STAR2, Sfx.STAR3)[i])
+            launch { pops[i].animateTo(1f, spring(dampingRatio = 0.35f, stiffness = Spring.StiffnessLow)) }
         }
+        for (i in r.stars until 3) { kotlinx.coroutines.delay(200L); pops[i].animateTo(1f, spring()) }
     }
     Box(Modifier.fillMaxSize().background(Color(0xDB0A0E22)), contentAlignment = Alignment.Center) {
+        // Confeti de tela: cuadritos índigo y dorados que caen girando (3 estrellas).
+        if (r.ok && r.stars == 3) Canvas(Modifier.fillMaxSize()) {
+            val t = (clock.value - t0 - 1300) / 1000f
+            if (t > 0f) for (k in 0 until 70) {
+                val x = (k * 0.618f % 1f) * size.width + sin(t * 2f + k) * 30f
+                val y = -40f + (t * (180f + (k % 7) * 40f)) + (k % 5) * -60f
+                if (y > size.height || y < -50f) continue
+                val col = listOf(Workshop.Gold, Indigo.shades[1], Indigo.shades[2], Indigo.shades[3], Color.White)[k % 5]
+                rotate(t * 220f + k * 30f, Offset(x, y)) { drawRect(col, Offset(x - 6f, y - 4f), Size(12f, 8f)) }
+            }
+        }
         Column(
             Modifier.padding(20.dp).widthIn(max = 420.dp).clip(RoundedCornerShape(20.dp)).background(Workshop.Surface).padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -362,10 +389,36 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
                 style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
             )
             if (r.ok) Row {
-                for (i in 0 until 3) Text(
-                    if (i < r.stars) "★" else "☆", fontSize = 42.sp, color = Workshop.Gold,
-                    modifier = Modifier.padding(horizontal = 4.dp).scale(pops[i].value),
-                )
+                for (i in 0 until 3) Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
+                    val got = i < r.stars
+                    if (got) Canvas(Modifier.size(64.dp)) {
+                        val at = starAt[i]
+                        if (at == 0L) return@Canvas
+                        val e = ((clock.value - at) / 900f).coerceIn(0f, 1f)
+                        val c = center
+                        // Aura dorada que respira.
+                        val breathe = 0.8f + 0.2f * sin(clock.value / 300f)
+                        drawCircle(Brush.radialGradient(listOf(Workshop.Gold.copy(alpha = 0.55f * breathe), Color.Transparent), c, size.width * 0.75f), size.width * 0.75f, c)
+                        // Anillo que se expande y chispas que salen disparadas.
+                        if (e < 1f) {
+                            drawCircle(Color.White.copy(alpha = 0.8f * (1 - e)), size.width * (0.3f + e * 0.9f), c, style = Stroke(4f * (1 - e) + 1f))
+                            for (k in 0 until 12) {
+                                val a = k * (2 * PI / 12) + i
+                                val d = size.width * (0.25f + e * 1.1f)
+                                val p = c + Offset((kotlin.math.cos(a) * d).toFloat(), (sin(a) * d).toFloat())
+                                drawCircle((if (k % 2 == 0) Workshop.Gold else Indigo.shades[1]).copy(alpha = 1 - e), 5f * (1 - e) + 1.5f, p)
+                            }
+                        }
+                    }
+                    Text(
+                        if (got) "★" else "☆", fontSize = 46.sp, color = if (got) Workshop.Gold else Workshop.Mist.copy(alpha = 0.5f),
+                        modifier = Modifier.graphicsLayer {
+                            val v = pops[i].value
+                            scaleX = v; scaleY = v
+                            rotationZ = (1 - v) * -90f
+                        },
+                    )
+                }
             }
             Text(
                 if (r.ok) stringResource(R.string.res_moves, r.moves, r.par) + (if (r.stars < 3) " " + stringResource(R.string.res_par, r.par) else "")

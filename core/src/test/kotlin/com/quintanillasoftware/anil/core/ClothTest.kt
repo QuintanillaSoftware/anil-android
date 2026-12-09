@@ -97,6 +97,23 @@ class OrdersTest {
         }
     }
 
+    @Test fun deepLevelsStayValid() {
+        for (i in listOf(29, 39, 59, 60, 61, 89, 90, 91, 92, 149, 300, 999)) {
+            val o = Orders.level(i)
+            assertEquals("nivel $i", o.target, Cloth.simulate(o.n, o.solution)!!.shade)
+            if (Orders.isNoRotate(i)) assertTrue("nivel $i sin girar", o.solution.none { it == Op.Rotate } && o.noRotate)
+        }
+        assertEquals(10, Orders.level(90).n)
+        assertEquals(10, Orders.level(60).n)
+    }
+
+    @Test fun tutorialExamplesWork() {
+        for (i in Tutorial.EXAMPLES.indices) {
+            val o = Tutorial.order(i)
+            assertTrue("ejemplo $i", o.target.any { it > 0 } && o.target.any { it == 0 })
+        }
+    }
+
     @Test fun levelsAreDeterministicAndGrow() {
         assertEquals(Orders.level(33), Orders.level(33))
         assertEquals(6, Orders.level(10).n)

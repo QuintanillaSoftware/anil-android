@@ -6,7 +6,7 @@ import android.media.AudioTrack
 import com.quintanillasoftware.anil.core.Synth
 
 /** Efectos de sonido de Añil (todos generados por [Synth]). */
-enum class Sfx { FOLD, UNFOLD, TIE, SPLASH, AIR, TAP, WIN, MISS }
+enum class Sfx { FOLD, UNFOLD, TIE, SPLASH, AIR, TAP, WIN, MISS, STAR1, STAR2, STAR3 }
 
 /**
  * Reproductor de los sonidos generados por [Synth].
@@ -34,6 +34,9 @@ object SoundPlayer {
         Sfx.TAP -> Synth.tap()
         Sfx.WIN -> Synth.win()
         Sfx.MISS -> Synth.miss()
+        Sfx.STAR1 -> Synth.star(0)
+        Sfx.STAR2 -> Synth.star(1)
+        Sfx.STAR3 -> Synth.star(2)
     }
 
     private fun data(s: Sfx): FloatArray = synchronized(cache) { cache.getOrPut(s) { make(s) } }

@@ -17,6 +17,8 @@ data class SaveData(
     val lastDaily: Int = 0,
     val sound: Boolean = true,
     val patterns: Boolean = true,
+    /** ¿Ya vio el video tutorial "Cómo jugar"? */
+    val tutorialSeen: Boolean = false,
 ) {
     val totalStars: Int get() = stars.values.sum()
 }
@@ -44,6 +46,7 @@ class SaveStore(context: Context) {
             lastDaily = o.optInt("lastDaily", 0),
             sound = o.optBoolean("sound", true),
             patterns = o.optBoolean("patterns", true),
+            tutorialSeen = o.optBoolean("tutorialSeen", false),
         )
     }.getOrElse { SaveData() }
 
@@ -58,6 +61,7 @@ class SaveStore(context: Context) {
                 .put("lastDaily", d.lastDaily)
                 .put("sound", d.sound)
                 .put("patterns", d.patterns)
+                .put("tutorialSeen", d.tutorialSeen)
             val tmp = File(file.parentFile, "save.json.tmp")
             tmp.writeText(o.toString())
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }

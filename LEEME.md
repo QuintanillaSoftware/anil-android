@@ -5,6 +5,23 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.3.0 (taller, video tutorial y niveles sin fin)
+
+- **Video tutorial "Cómo jugar"** (botón en la portada; se abre solo la primera vez que tocas *Jugar*). Una mano invisible juega 4 ejemplos, de sencillo a complejo, con la misma guía de las pistas (dedo, flecha dorada y tela fantasma). La tela real se dobla, gira, amarra, hunde y abre, y cada paso lleva su explicación:
+  1. **Sencillo:** doblez horizontal y teñir (dos franjas simétricas).
+  2. **Doblez vertical y girar** (dos franjas a los lados).
+  3. **Diagonal y dos tonos** (triángulo y dos inmersiones).
+  4. **Complejo:** dos dobleces, cordón, inmersión completa, giro e inmersión corta.
+
+  Tiene botones para ir atrás, pausar, adelantar y **¡Ahora yo!**, que lleva a jugar.
+- **El taller de teñido:** el juego ya no está sobre un fondo azul. Detrás de la tina hay una pared de adobe con repello y grietas y vigas de madera en el techo. Por la ventana pasa una rama movida por el viento y entran **rayos de sol con polvo flotando**. Hay un cordel con telas teñidas que se mecen y un estante con **cántaros de barro** y un manojo de **jiquilite**.
+- **Tina honda con los controles encima:** el tinte empieza a media pantalla y llega hasta abajo. Los botones flotan sobre el depósito, que se ve a través de ellos. La tina tiene duelas de madera y aros de hierro. Si hundes la tela más de lo que cabe, **toca el fondo y se pliega hacia arriba** como tela real, con sombra en el pliegue. Antes atravesaba la tina.
+- **Portada viva:** es el patio del obraje en la mañana, con cielo, sol que respira, nubes y pájaros que cruzan, dos volcanes y una fumarola. Las **ráfagas de viento** se ven como rachas blancas y levantan hojas que vuelan girando. Las telas del lazo se sacuden más o menos según el viento, las matas de jiquilite se mecen y abajo está la tina con su flor cobriza.
+- **Niveles sin fin, en páginas de 30:** *1–30 Aprendiz*, *31–60 Oficial*, *61–90 Tintorero*, *91–120 Maestro*, *Gran maestro* y luego *Gran maestro 2, 3…*. La página siguiente se abre al pasar el último nivel de la actual. La dificultad sigue subiendo: telas de 10×10 desde el nivel 61, hasta 5 dobleces, 3 cordones y 4 inmersiones.
+- **Retos distintos:** el último nivel de cada decena desde el 40 es un **Reto: sin girar** (con su etiqueta; el botón Girar se apaga).
+- **Estrellas más llamativas:** cada estrella entra girando con rebote, suena su propia nota de marimba (más aguda cada vez), lanza un anillo y chispas, y queda con un aura dorada que respira. Con 3 estrellas cae **confeti de tela**, índigo y dorado.
+- Los textos sobre el lienzo ("2 filas", "hasta aquí") ya usan la letra del juego.
+
 ## Novedades de la v0.2.1 (tutorial interactivo y pistas)
 
 - **Empieza en el nivel 1.** El progreso guardado por la v0.1.0 era de la mecánica anterior (verter tintes) y hacía que el juego arrancara en el nivel 8 con 18 estrellas. Ahora el guardado tiene versión 2 y el progreso viejo se descarta; solo se conserva el ajuste de sonido. En la portada el botón dice **Jugar** la primera vez, y las estrellas se ven dentro de *Niveles*.

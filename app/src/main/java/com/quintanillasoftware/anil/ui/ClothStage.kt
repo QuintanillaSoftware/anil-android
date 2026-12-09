@@ -130,7 +130,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
         modifier.pointerInput(Unit) {
             awaitEachGesture {
                 val down = awaitFirstDown()
-                if (vm.busy || vm.outcome != null) return@awaitEachGesture
+                if (vm.demo || vm.busy || vm.outcome != null) return@awaitEachGesture
                 val start = down.position
                 var pos = start
                 val dyeing = vm.mode == Mode.DYE
@@ -187,16 +187,20 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
         val n = vm.cloth.n
         val w = size.width
         val h = size.height
-        val surf = h * 0.8f
+        // Tina honda: el tinte empieza al 58 % y llega hasta abajo (los botones flotan encima).
+        val surf = h * 0.58f
+        val floorY = h - 6.dp.toPx()
         val base = min(62.dp.toPx(), w * 0.86f / n)
         val gap = base * 0.35f
         val cs = min(base, (surf - gap - 14.dp.toPx()) / n)
         geo.w = w; geo.h = h; geo.cs = cs; geo.gap = gap; geo.surf = surf
 
-        drawRect(Brush.radialGradient(listOf(Color(0xFF243068), Workshop.BgBottom), Offset(w / 2, h * 0.4f), h * 0.85f))
         drawVatBack(surf)
 
-        fun scr(c: Cam, x: Float, y: Float) = Offset(w / 2 + (x - c.cx) * cs, surf - gap - (c.by - y) * cs + dragDy)
+        // En el video tutorial la "mano" baja la tela sola.
+        val autoDrag = vm.autoDipRows * (gap + vm.autoDepth * cs)
+        val drag = dragDy + autoDrag
+        fun scr(c: Cam, x: Float, y: Float) = Offset(w / 2 + (x - c.cx) * cs, surf - gap - (c.by - y) * cs + drag)
 
         fun colorOf(id: Int): Color {
             val s = vm.cloth.shade[id]
@@ -210,6 +214,17 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
         }
 
         fun cellAt(tl: Offset, color: Color) {
+            val bottom = tl.y + cs
+            if (bottom > floorY) {
+                // Toca el fondo de la tina: lo que sobra se pliega hacia arriba, como tela real.
+                if (tl.y < floorY) drawRect(color, tl, Size(cs, floorY - tl.y))
+                val from = maxOf(tl.y, floorY)
+                val y1 = floorY - (bottom - floorY) * 0.45f
+                val y2 = floorY - (from - floorY) * 0.45f
+                drawRect(lerp(color, Color.Black, 0.22f), Offset(tl.x, y1), Size(cs, y2 - y1))
+                drawLine(Color(0x55000000), Offset(tl.x, y1), Offset(tl.x + cs, y1), 2f)
+                return
+            }
             drawRect(color, tl, Size(cs, cs))
             val weave = Color(0x1A3C2814)
             var k = cs / 5
@@ -274,7 +289,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
 
         val an = vm.anim
         val e = ease(progress.value)
-        val sway = if (an == null && dragDy == 0f && !vm.opening) sin(now / 1300f) * 1.1f else 0f
+        val sway = if (an == null && drag == 0f && !vm.opening) sin(now / 1300f) * 1.1f else 0f
         val camNow = camOf(vm.cloth.stacks)
         val topPivot = scr(camNow, camNow.cx, camNow.by - camNow.h)
         rotate(sway, topPivot) {
@@ -313,7 +328,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
                     }
                     if (dipK > 0 && vm.mode == Mode.DYE) {
                         val label = if (dipK == 1) rowsOne else rowsMany.replace("99", dipK.toString())
-                        val lay = measurer.measure(label, TextStyle(color = Workshop.Gold, fontSize = 15.sp, fontWeight = FontWeight.Bold))
+                        val lay = measurer.measure(label, TextStyle(color = Workshop.Gold, fontSize = 15.sp, fontWeight = FontWeight.Bold, fontFamily = Lexend))
                         val y = scr(c, 0f, (b.y1 + 1 - dipK).toFloat()).y
                         drawText(lay, topLeft = Offset(minOf(br.x + 10f, w - lay.size.width - 6f), y))
                         drawLine(Workshop.Gold, Offset(tl.x - 6f, y), Offset(br.x + 6f, y), 2f)
@@ -379,9 +394,9 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
                     val y = scr(camNow, 0f, (b.y1 + 1 - cOp.depth).toFloat()).y
                     drawLine(gold, Offset(tl.x - 14f, y), Offset(br.x + 14f, y), 3.dp.toPx(), StrokeCap.Round,
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(18f, 12f), (now % 1000L) / 1000f * 30f))
-                    val lay = measurer.measure(hereText, TextStyle(color = gold, fontSize = 14.sp, fontWeight = FontWeight.Bold))
+                    val lay = measurer.measure(hereText, TextStyle(color = gold, fontSize = 14.sp, fontWeight = FontWeight.Bold, fontFamily = Lexend))
                     drawText(lay, topLeft = Offset(minOf(br.x + 16f, w - lay.size.width - 6f), y - lay.size.height / 2f))
-                    if (dragDy == 0f) {
+                    if (drag == 0f) {
                         val drop = gap + cOp.depth * cs
                         val a0 = Offset(center.x, center.y)
                         arrow(a0, a0 + Offset(0f, drop))
@@ -461,6 +476,16 @@ private fun DrawScope.drawVatFront(surf: Float, now: Long, splashes: MutableList
             if (y > surf) continue
             drawCircle(Color(0xFF4D72B9), d.r, Offset(d.x, y))
         }
+    }
+    // Duelas de madera a los lados y aros de hierro: la tina del taller.
+    for (k in 0..1) {
+        val x = if (k == 0) w * 0.03f else w * 0.945f
+        drawRect(Workshop.Wood, Offset(x, surf), Size(w * 0.025f, h - surf))
+    }
+    for (f in listOf(0.35f, 0.75f)) {
+        val y = surf + (h - surf) * f
+        drawRect(Color(0xFF2B2B33), Offset(w * 0.03f, y), Size(w * 0.025f, 5f))
+        drawRect(Color(0xFF2B2B33), Offset(w * 0.945f, y), Size(w * 0.025f, 5f))
     }
     drawRect(Workshop.Wood, Offset(w * 0.03f, surf - 6f), Size(w * 0.94f, 8f))
     drawRect(Workshop.WoodLight, Offset(w * 0.03f, surf - 6f), Size(w * 0.94f, 2.5f))
