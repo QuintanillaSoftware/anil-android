@@ -7,13 +7,15 @@ shot() { sleep "${2:-3}"; adb exec-out screencap -p > "capturas/$1.png"; echo "c
 link() { adb shell "am start -W -a android.intent.action.VIEW -d '$1' $PKG" >/dev/null; }
 SZ=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${SZ%x*}; H=${SZ#*x}
 CX=$((W / 2)); CY=$((H * 40 / 100))
-# Introducción: de la mata de jiquilite al azul.
+# Introducción: de la mata de jiquilite al azul (se vuelve a abrir la app para verla desde el principio).
+adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null
 shot 00a-intro-mata 1
-shot 00b-intro-pila 2
+shot 00b-intro-pila 1.3
 shot 00c-intro-batido 1.3
-shot 00d-intro-nombre 2.3
+shot 00d-intro-nombre 2.6
+shot 00e-intro-azul 1
 # Portada: el añil sube como refresco en la mitad de abajo.
-shot 01-portada-sube 2
+shot 01-portada-sube 2.5
 shot 02-portada-tina 3
 adb shell input tap $((W / 8)) $((H * 93 / 100)); sleep 0.4
 adb exec-out screencap -p > capturas/03-portada-toque.png
