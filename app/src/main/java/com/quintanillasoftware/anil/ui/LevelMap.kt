@@ -33,7 +33,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameMillis
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -137,7 +138,8 @@ fun LevelsScreen(vm: GameViewModel) {
     val orders = remember { HashMap<Int, Order>() }
     val labels = remember { HashMap<String, TextLayoutResult>() }
     // El añil sube desde donde lo dejaste la última vez hasta tu nivel actual.
-    val front = remember { Animatable(minOf(d.mapSeen, d.nextLevel).toFloat()) }
+    // Si no hubo avance, el añil corre igual desde la compuerta hasta tu pila (la "habilita").
+    val front = remember { Animatable(if (d.mapSeen < d.nextLevel) d.mapSeen.toFloat() else d.nextLevel - 0.75f) }
     var pressed by remember { mutableStateOf(-1 to 0L) }
     var shake by remember { mutableStateOf(-1 to 0L) }
     var toast by remember { mutableStateOf<Pair<String, Long>?>(null) }
@@ -152,20 +154,18 @@ fun LevelsScreen(vm: GameViewModel) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val viewPx = with(density) { maxHeight.toPx() }
         LaunchedEffect(Unit) {
-            // Espera un cuadro (para conocer el largo del mapa) y centra el nivel donde quedó el añil.
-            withFrameMillis { }
-            val target = nodeY(front.value) - viewPx * 0.55f
+            // Espera a que el mapa tenga su largo y centra la pila donde quedó el añil.
+            snapshotFlow { scroll.maxValue }.first { it in 1 until Int.MAX_VALUE }
+            val target = nodeY(front.value) - viewPx * 0.5f
             scroll.scrollTo(target.toInt().coerceIn(0, scroll.maxValue))
-            if (d.nextLevel > front.value) {
-                delay(500)
-                val dist = d.nextLevel - front.value
-                launch { front.animateTo(d.nextLevel.toFloat(), tween((1300 + 500 * minOf(dist, 4f)).toInt(), easing = FastOutSlowInEasing)) }
-                SoundPlayer.play(Sfx.SPLASH)
-                val goal = nodeY(d.nextLevel.toFloat()) - viewPx * 0.55f
-                scroll.animateScrollTo(goal.toInt().coerceIn(0, scroll.maxValue), tween(1500))
-                delay(900)
-                SoundPlayer.play(Sfx.AIR)
-            }
+            delay(450)
+            val dist = d.nextLevel - front.value
+            launch { front.animateTo(d.nextLevel.toFloat(), tween((900 + 650 * minOf(dist, 4f)).toInt(), easing = FastOutSlowInEasing)) }
+            SoundPlayer.play(Sfx.SPLASH)
+            val goal = nodeY(d.nextLevel.toFloat()) - viewPx * 0.5f
+            if (abs(goal - scroll.value) > 4f) scroll.animateScrollTo(goal.toInt().coerceIn(0, scroll.maxValue), tween(1400))
+            delay(700)
+            SoundPlayer.play(Sfx.AIR)
             vm.markMapSeen()
         }
 
@@ -220,7 +220,8 @@ fun LevelsScreen(vm: GameViewModel) {
                 val sLo = ((totalPx - botPx - yBot) / stepPx - 1f).coerceAtLeast(-2.5f)
                 drawMapBackground(now, sLo, sHi, ::nodeY, P)
                 drawSideScenery(now, sLo, sHi, ::nodeY, ::nodeXf, P)
-                drawRibbon(now, sLo, sHi, count, front.value, ::nodeY, ::nodeXf)
+                drawPeople(now, sLo, sHi, ::nodeY, ::nodeXf, P)
+                drawChannel(now, sLo, sHi, count, front.value, ::nodeY, ::nodeXf)
                 // Letreros de cada lugar, al empezar su página.
                 for (k in 0..count / P) {
                     val s = k * P - 0.5f
@@ -231,22 +232,23 @@ fun LevelsScreen(vm: GameViewModel) {
                 // Botones de los niveles.
                 for (k in maxOf(0, floor(sLo).toInt())..minOf(count - 1, ceil(sHi).toInt())) {
                     val c = Offset(size.width * nodeXf(k.toFloat()), nodeY(k.toFloat()))
-                    val dyed = k + 1 <= front.value
+                    // Cuánto se llenó la pila k con el añil que corre (0 seca, 1 llena).
+                    val fill = ((front.value - k + 0.3f) / 0.3f).coerceIn(0f, 1f)
                     val pr = if (pressed.first == k) ((now - pressed.second) / 260f).coerceIn(0f, 1f) else 1f
                     val press = 1f - 0.18f * sin(pr * PI.toFloat())
                     val sh = if (shake.first == k) ((now - shake.second) / 450f).coerceIn(0f, 1f) else 1f
                     val dx = if (sh < 1f) sin(sh * 6 * PI.toFloat()) * 8.dp.toPx() * (1 - sh) else 0f
-                    // Al llegar el añil, la tela "salta" y muestra su dibujo.
-                    val since = front.value - (k + 1)
-                    val pop = if (since in 0f..0.5f) sin(since / 0.5f * PI.toFloat()) else 0f
+                    // Al llenarse, la pila "salta".
+                    val since = front.value - k
+                    val pop = if (since in 0f..0.4f) sin(since / 0.4f * PI.toFloat()) * 0.5f else 0f
                     translate(dx, 0f) {
                         scale(press * (1f + 0.3f * pop), c) {
                             when {
-                                dyed && k < d.nextLevel -> {
+                                k < d.nextLevel && fill >= 1f -> {
                                     val o = orders.getOrPut(k) { Orders.level(k) }
                                     drawDoneNode(c, o, d.stars[k] ?: 0, k, measurer, labels, now)
                                 }
-                                k == d.nextLevel || (k < d.nextLevel && !dyed) -> drawCurrentNode(c, k, measurer, labels, now, k == d.nextLevel)
+                                k <= d.nextLevel -> drawCurrentNode(c, k, measurer, labels, now, fill, k == d.nextLevel)
                                 else -> drawLockedNode(c, k, measurer, labels)
                             }
                             if (Orders.isNoRotate(k)) drawNoRotateTag(c + Offset(30.dp.toPx(), -30.dp.toPx()))
@@ -457,60 +459,37 @@ private fun DrawScope.drawSideScenery(now: Long, sLo: Float, sHi: Float, nodeY: 
     }
 }
 
-/** La cinta de manta, cruda arriba y teñida de añil hasta [front]. */
-private fun DrawScope.drawRibbon(now: Long, sLo: Float, sHi: Float, count: Int, front: Float, nodeY: (Float) -> Float, nodeXf: (Float) -> Float) {
+/**
+ * Los campesinos del obraje, a los lados del canal: en el campo cortan y
+ * cargan jiquilite, en las pilas baten el añil y cargan cántaros, en el río
+ * enjuagan telas, en el tendedero las cuelgan y de noche caminan con farol.
+ */
+private fun DrawScope.drawPeople(now: Long, sLo: Float, sHi: Float, nodeY: (Float) -> Float, nodeXf: (Float) -> Float, P: Int) {
+    val t = now / 1000f
     val w = size.width
-    val wide = 24.dp.toPx()
-    val a = maxOf(sLo - 1f, -2.5f)
-    val b = minOf(sHi + 1f, count + 0.6f)
-    if (b <= a) return
-    fun pt(s: Float) = Offset(w * nodeXf(s), nodeY(s))
-    fun pathOf(from: Float, to: Float): Path {
-        val p = Path()
-        var s = from
-        p.moveTo(pt(s).x, pt(s).y)
-        while (s < to) { s = minOf(to, s + 0.05f); val q = pt(s); p.lineTo(q.x, q.y) }
-        return p
-    }
-    val all = pathOf(a, b)
-    drawPath(all, Color(0x33000000), style = Stroke(wide + 8.dp.toPx(), cap = StrokeCap.Round))
-    drawPath(all, Color(0xFFD9CCB0), style = Stroke(wide + 3.dp.toPx(), cap = StrokeCap.Round))
-    drawPath(all, Indigo.shades[0], style = Stroke(wide, cap = StrokeCap.Round))
-    // Lo teñido: el frente sube; la punta sale verde y en el aire se vuelve azul.
-    val dyeTo = front - 0.5f
-    if (dyeTo > a) {
-        val end = minOf(dyeTo, b)
-        drawPath(pathOf(a, end), Indigo.shades[3], style = Stroke(wide, cap = StrokeCap.Round))
-        drawPath(pathOf(a, end), Color(0x22FFFFFF), style = Stroke(wide * 0.25f, cap = StrokeCap.Round))
-        // Punta fresca: degradado de azul a verde.
-        val tipLen = 0.7f
-        var s = maxOf(a, end - tipLen)
-        while (s < end) {
-            val f = (s - (end - tipLen)) / tipLen
-            val col = lerp(Indigo.shades[3], lerp(Indigo.shades[1], Indigo.Green, 0.7f), f * f)
-            drawLine(col, pt(s), pt(minOf(end, s + 0.06f)), wide, cap = StrokeCap.Butt)
-            s += 0.05f
+    val u = 1.25f.dp.toPx()
+    for (k in floor(sLo).toInt()..ceil(sHi).toInt()) {
+        if (k < -1) continue
+        val tier = floor((k + 0.5f) / P).toInt().coerceAtLeast(0)
+        val y = nodeY(k + 0.5f)
+        val left = nodeXf(k + 0.5f) > 0.5f
+        val dir = if (left) 1f else -1f
+        val xDecor = if (left) w * (0.07f + hm(k, 1) * 0.08f) else w * (0.93f - hm(k, 1) * 0.08f)
+        val who = (k * 7 + 3) % 5
+        // El que trabaja junto a lo que hay en ese lugar (mata, pila, río, tendedero).
+        val work = when (tier) { 0 -> Task.CUT; 1 -> Task.STIR; 2 -> Task.RINSE; 3 -> Task.HANG; else -> null }
+        if (work != null && k % 2 == 0) {
+            val wx = xDecor + dir * (if (tier == 1) 40f else 26f) * u / 1.25f
+            val wy = y + (if (tier == 3) 30f else 22f) * u / 1.25f
+            drawCampesino(Offset(wx, wy), u, -dir, 0f, t * 2.6f + k, work, who, skirt = tier == 2 || (tier == 3 && k % 4 == 0))
         }
-        // Brillo que recorre la tela teñida (la oxidación).
-        val shine = ((now / 2600f) % 1f)
-        val ss = a + (end - a) * shine
-        drawCircle(Brush.radialGradient(listOf(Color(0x55FFFFFF), Color.Transparent), pt(ss), wide), wide, pt(ss))
-    }
-    // Puntadas de hilván a los dos lados (fijas a la cinta, no se mueven al deslizar).
-    var s = ceil(a / 0.14f) * 0.14f
-    val off = wide * 0.38f
-    while (s < b) {
-        val p0 = pt(s)
-        val p1 = pt(s + 0.07f)
-        val dx = p1.x - p0.x
-        val dy = p1.y - p0.y
-        val len = sqrt(dx * dx + dy * dy).coerceAtLeast(0.001f)
-        val nx = -dy / len * off
-        val ny = dx / len * off
-        val col = if (s < dyeTo) Color(0xCCF1E9D8) else Color(0xAA8A5A30)
-        drawLine(col, Offset(p0.x + nx, p0.y + ny), Offset(p1.x + nx, p1.y + ny), 1.6.dp.toPx(), cap = StrokeCap.Round)
-        drawLine(col, Offset(p0.x - nx, p0.y - ny), Offset(p1.x - nx, p1.y - ny), 1.6.dp.toPx(), cap = StrokeCap.Round)
-        s += 0.14f
+        // El que camina de ida y vuelta, con su carga.
+        if (k % 2 == 1 || work == null) {
+            val walkTask = when (tier) { 0 -> Task.CARRY_LEAVES; 1 -> Task.CARRY_JAR; 2, 3 -> Task.CARRY_CLOTH; else -> Task.LANTERN }
+            val x0 = if (left) w * 0.03f else w * 0.72f
+            val x1 = if (left) w * 0.28f else w * 0.97f
+            drawWalker(x0, x1, y + 46f * u / 1.25f, u, t, 22f * u, hm(k, 9), walkTask, who + 1, skirt = k % 3 == 0)
+        }
     }
 }
 
@@ -523,30 +502,171 @@ private fun DrawScope.drawCentered(l: TextLayoutResult, c: Offset) {
     drawText(l, topLeft = Offset(c.x - l.size.width / 2f, c.y - l.size.height / 2f))
 }
 
-/** Nivel ganado: la tela que teñiste, enmarcada, con sus estrellas. */
-private fun DrawScope.drawDoneNode(c: Offset, o: Order, stars: Int, k: Int, m: androidx.compose.ui.text.TextMeasurer, cache: HashMap<String, TextLayoutResult>, now: Long) {
-    val z = 54.dp.toPx()
-    val tl = Offset(c.x - z / 2, c.y - z / 2)
-    // Se mece un poquito, como tela colgada.
-    val ang = sin(now / 900f + k) * 2.5f
-    rotate(ang, Offset(c.x, tl.y)) {
-        drawRoundRect(Color(0x55000000), tl + Offset(3.dp.toPx(), 4.dp.toPx()), Size(z, z), CornerRadius(8.dp.toPx()))
-        drawRoundRect(Color(0xFFF7F1E3), tl - Offset(4.dp.toPx(), 4.dp.toPx()), Size(z + 8.dp.toPx(), z + 8.dp.toPx()), CornerRadius(9.dp.toPx()))
-        val cell = z / o.n
-        for (i in o.target.indices) {
-            drawRect(Indigo.shades[o.target[i]], Offset(tl.x + (i % o.n) * cell, tl.y + (i / o.n) * cell), Size(cell + 0.6f, cell + 0.6f))
-        }
-        // Alfiler de madera arriba.
-        drawRect(Color(0xFFB07A44), Offset(c.x - 3.dp.toPx(), tl.y - 9.dp.toPx()), Size(6.dp.toPx(), 12.dp.toPx()))
+private val StoneDark = Color(0xFF6E665A)
+private val Stone = Color(0xFF9A9080)
+private val StoneLight = Color(0xFFB9AE9A)
+private val DryBed = Color(0xFFCFC3AC)
+private val Liquid = Color(0xFF223A80)
+private val LiquidLight = Color(0xFF3A5BB0)
+
+/**
+ * El canal de piedra que une las pilas. El añil corre por él desde la pila
+ * madre (abajo) hasta [front]: corriente con brillos y espuma que avanzan, y
+ * la punta verde que en el aire se vuelve azul. Lo que falta está seco.
+ */
+private fun DrawScope.drawChannel(now: Long, sLo: Float, sHi: Float, count: Int, front: Float, nodeY: (Float) -> Float, nodeXf: (Float) -> Float) {
+    val w = size.width
+    val wide = 22.dp.toPx()
+    val a = maxOf(sLo - 1f, -1.6f)
+    val b = minOf(sHi + 1f, count + 0.6f)
+    if (b <= a) return
+    fun pt(s: Float) = Offset(w * nodeXf(s), nodeY(s))
+    fun pathOf(from: Float, to: Float): Path {
+        val p = Path()
+        var s = from
+        p.moveTo(pt(s).x, pt(s).y)
+        while (s < to) { s = minOf(to, s + 0.05f); val q = pt(s); p.lineTo(q.x, q.y) }
+        return p
     }
+    val all = pathOf(a, b)
+    // Muro de piedra con su sombra, borde claro y lecho seco.
+    drawPath(all, Color(0x40000000), style = Stroke(wide + 16.dp.toPx(), cap = StrokeCap.Round))
+    drawPath(all, StoneDark, style = Stroke(wide + 12.dp.toPx(), cap = StrokeCap.Round))
+    drawPath(all, Stone, style = Stroke(wide + 8.dp.toPx(), cap = StrokeCap.Round))
+    drawPath(all, DryBed, style = Stroke(wide, cap = StrokeCap.Round))
+    // Juntas de las piedras del muro (fijas al canal).
+    var s = ceil(a / 0.2f) * 0.2f
+    while (s < b) {
+        val p0 = pt(s); val p1 = pt(s + 0.03f)
+        val dx = p1.x - p0.x; val dy = p1.y - p0.y
+        val len = sqrt(dx * dx + dy * dy).coerceAtLeast(0.001f)
+        val nx = -dy / len; val ny = dx / len
+        val r0 = wide / 2; val r1 = wide / 2 + 6.dp.toPx()
+        drawLine(StoneDark, Offset(p0.x + nx * r0, p0.y + ny * r0), Offset(p0.x + nx * r1, p0.y + ny * r1), 1.2.dp.toPx())
+        drawLine(StoneDark, Offset(p0.x - nx * r0, p0.y - ny * r0), Offset(p0.x - nx * r1, p0.y - ny * r1), 1.2.dp.toPx())
+        s += 0.2f
+    }
+    // El añil que corre.
+    val end = minOf(front, b)
+    if (end > a) {
+        drawPath(pathOf(a, end), Liquid, style = Stroke(wide - 2.dp.toPx(), cap = StrokeCap.Round))
+        // Corriente: rayitas claras que avanzan hacia arriba del mapa.
+        val flow = (now / 1000f) * 0.7f
+        var q = floor((a - flow) / 0.18f) * 0.18f + flow
+        while (q < end) {
+            if (q > a) {
+                val p0 = pt(q); val p1 = pt(minOf(end, q + 0.06f))
+                val k = (q * 37f).toInt()
+                val off = ((k % 3) - 1) * wide * 0.22f
+                val dx = p1.x - p0.x; val dy = p1.y - p0.y
+                val len = sqrt(dx * dx + dy * dy).coerceAtLeast(0.001f)
+                val nx = -dy / len * off; val ny = dx / len * off
+                drawLine(LiquidLight.copy(alpha = 0.9f), Offset(p0.x + nx, p0.y + ny), Offset(p1.x + nx, p1.y + ny), 2.dp.toPx(), cap = StrokeCap.Round)
+            }
+            q += 0.18f
+        }
+        // Burbujitas y flor cobriza que viajan con la corriente.
+        var r = floor((a - flow * 0.8f) / 0.45f) * 0.45f + flow * 0.8f
+        while (r < end) {
+            if (r > a) drawCircle(Color(0xFFB06834).copy(alpha = 0.8f), 2.4.dp.toPx(), pt(r) + Offset(sin(r * 9f) * wide * 0.2f, 0f))
+            r += 0.45f
+        }
+        // Punta fresca: verde amarillento que se oxida a azul.
+        val tipLen = 0.45f
+        var t = maxOf(a, end - tipLen)
+        while (t < end) {
+            val f = (t - (end - tipLen)) / tipLen
+            drawLine(lerp(Liquid, lerp(Indigo.shades[1], Indigo.Green, 0.75f), f * f), pt(t), pt(minOf(end, t + 0.06f)), wide - 2.dp.toPx(), cap = StrokeCap.Butt)
+            t += 0.05f
+        }
+        // Espuma en el frente.
+        val fp = pt(end)
+        for (k in 0 until 5) {
+            val ang = k * 1.3f + now / 300f
+            drawCircle(Color(0xFFF0BE78).copy(alpha = 0.85f), (3f + (k % 2) * 1.5f).dp.toPx(), fp + Offset(cos(ang) * wide * 0.3f, sin(ang) * wide * 0.15f))
+        }
+    }
+    // La pila madre, abajo de todo, de donde sale el añil.
+    val src = pt(-1.6f)
+    if (-1.6f in sLo - 1..sHi + 1) {
+        val rw = 70.dp.toPx(); val rh = 34.dp.toPx()
+        drawOval(Color(0x40000000), Offset(src.x - rw - 4.dp.toPx(), src.y - rh + 6.dp.toPx()), Size(rw * 2 + 8.dp.toPx(), rh * 2))
+        drawOval(StoneDark, Offset(src.x - rw, src.y - rh), Size(rw * 2, rh * 2))
+        drawOval(Stone, Offset(src.x - rw + 4.dp.toPx(), src.y - rh + 3.dp.toPx()), Size(rw * 2 - 8.dp.toPx(), rh * 2 - 6.dp.toPx()))
+        drawOval(Liquid, Offset(src.x - rw + 12.dp.toPx(), src.y - rh + 9.dp.toPx()), Size(rw * 2 - 24.dp.toPx(), rh * 2 - 18.dp.toPx()))
+        for (k in 0 until 8) {
+            val p = ((now / 1000f * 0.6f + k * 0.125f) % 1f)
+            drawCircle(Color(0xFFC8D7FF).copy(alpha = 0.6f * (1 - p)), (2 + p * 5).dp.toPx(), src + Offset(sin(k * 2.1f) * rw * 0.6f, cos(k * 1.7f) * rh * 0.4f), style = Stroke(1.2.dp.toPx()))
+        }
+        for (k in 0 until 7) drawCircle(Color(0xFFB06834), (4 + k % 3).dp.toPx(), src + Offset(-rw * 0.5f + k * rw * 0.17f + sin(now / 900f + k) * 3f, -rh * 0.35f + (k % 2) * 6f))
+    }
+    // Compuertas de madera antes de cada pila: se levantan cuando llega el añil.
+    for (k in maxOf(1, floor(a).toInt())..minOf(count - 1, ceil(b).toInt())) {
+        val gs = k - 0.42f
+        val p0 = pt(gs); val p1 = pt(gs + 0.03f)
+        val dx = p1.x - p0.x; val dy = p1.y - p0.y
+        val len = sqrt(dx * dx + dy * dy).coerceAtLeast(0.001f)
+        val nx = -dy / len; val ny = dx / len
+        val half = wide / 2 + 7.dp.toPx()
+        val open = ((front - (k - 0.62f)) / 0.22f).coerceIn(0f, 1f)
+        // Postes.
+        drawCircle(Color(0xFF5C3A24), 3.5.dp.toPx(), Offset(p0.x + nx * half, p0.y + ny * half))
+        drawCircle(Color(0xFF5C3A24), 3.5.dp.toPx(), Offset(p0.x - nx * half, p0.y - ny * half))
+        // La tabla: cerrada cruza el canal; abierta queda levantada (más angosta y corrida).
+        val lift = open * 9.dp.toPx()
+        val col = Color(0xFF8A5A30).copy(alpha = 1f - open * 0.55f)
+        drawLine(col, Offset(p0.x + nx * half - dx / len * lift, p0.y + ny * half - dy / len * lift), Offset(p0.x - nx * half - dx / len * lift, p0.y - ny * half - dy / len * lift), (5f - open * 2f).dp.toPx(), cap = StrokeCap.Round)
+    }
+}
+
+/** Una pila de piedra cuadrada (vista desde arriba). Devuelve el rectángulo interior. */
+private fun DrawScope.basin(c: Offset, z: Float): Pair<Offset, Float> {
+    val rim = 7.dp.toPx()
+    val outer = z + rim * 2
+    drawRoundRect(Color(0x55000000), Offset(c.x - outer / 2 + 3.dp.toPx(), c.y - outer / 2 + 5.dp.toPx()), Size(outer, outer), CornerRadius(12.dp.toPx()))
+    drawRoundRect(StoneDark, Offset(c.x - outer / 2, c.y - outer / 2), Size(outer, outer), CornerRadius(12.dp.toPx()))
+    drawRoundRect(StoneLight, Offset(c.x - outer / 2 + 2.dp.toPx(), c.y - outer / 2 + 2.dp.toPx()), Size(outer - 4.dp.toPx(), outer - 4.dp.toPx()), CornerRadius(10.dp.toPx()))
+    // Juntas de las piedras.
+    drawLine(Stone, Offset(c.x, c.y - outer / 2 + 2.dp.toPx()), Offset(c.x, c.y - z / 2), 1.dp.toPx())
+    drawLine(Stone, Offset(c.x, c.y + z / 2), Offset(c.x, c.y + outer / 2 - 2.dp.toPx()), 1.dp.toPx())
+    drawLine(Stone, Offset(c.x - outer / 2 + 2.dp.toPx(), c.y), Offset(c.x - z / 2, c.y), 1.dp.toPx())
+    drawLine(Stone, Offset(c.x + z / 2, c.y), Offset(c.x + outer / 2 - 2.dp.toPx(), c.y), 1.dp.toPx())
+    val tl = Offset(c.x - z / 2, c.y - z / 2)
+    drawRoundRect(DryBed, tl, Size(z, z), CornerRadius(6.dp.toPx()))
+    return tl to z
+}
+
+private fun DrawScope.ripples(c: Offset, z: Float, now: Long, k: Int) {
+    for (j in 0 until 2) {
+        val p = ((now / 2200f + j * 0.5f + k * 0.13f) % 1f)
+        drawCircle(Color.White.copy(alpha = 0.22f * (1 - p)), z * (0.12f + 0.4f * p), c + Offset(sin(k * 1.7f) * z * 0.15f, cos(k * 2.3f) * z * 0.15f), style = Stroke(1.5.dp.toPx()))
+    }
+}
+
+/** Nivel ganado: pila llena de añil con la tela que teñiste remojando, y sus estrellas. */
+private fun DrawScope.drawDoneNode(c: Offset, o: Order, stars: Int, k: Int, m: androidx.compose.ui.text.TextMeasurer, cache: HashMap<String, TextLayoutResult>, now: Long) {
+    val z = 56.dp.toPx()
+    val (tl, _) = basin(c, z)
+    drawRoundRect(Liquid, tl, Size(z, z), CornerRadius(6.dp.toPx()))
+    // La tela flota y se mece un poquito en el añil.
+    val cz = z * 0.78f
+    val ang = sin(now / 1100f + k) * 4f
+    val cc = c + Offset(sin(now / 1500f + k) * 1.5.dp.toPx(), cos(now / 1300f + k) * 1.5.dp.toPx())
+    rotate(ang, cc) {
+        val ctl = Offset(cc.x - cz / 2, cc.y - cz / 2)
+        val cell = cz / o.n
+        for (i in o.target.indices) drawRect(Indigo.shades[o.target[i]], Offset(ctl.x + (i % o.n) * cell, ctl.y + (i / o.n) * cell), Size(cell + 0.6f, cell + 0.6f))
+        drawRect(Color(0x33223A80), ctl, Size(cz, cz))
+    }
+    ripples(c, z, now, k)
     // Número.
     val num = label(m, cache, "n$k", "${k + 1}", 12, Workshop.BgBottom)
-    val bc = Offset(tl.x - 2.dp.toPx(), tl.y - 2.dp.toPx())
+    val bc = Offset(tl.x - 5.dp.toPx(), tl.y - 5.dp.toPx())
     drawCircle(Workshop.Gold, 11.dp.toPx(), bc)
     drawCentered(num, bc)
     // Estrellas debajo.
     for (j in 0 until 3) {
-        val sc = Offset(c.x + (j - 1) * 17.dp.toPx(), c.y + z / 2 + 14.dp.toPx() - (if (j == 1) 3.dp.toPx() else 0f))
+        val sc = Offset(c.x + (j - 1) * 17.dp.toPx(), c.y + z / 2 + 19.dp.toPx() - (if (j == 1) 3.dp.toPx() else 0f))
         if (j < stars) {
             drawStar(sc + Offset(1.dp.toPx(), 1.5.dp.toPx()), 8.dp.toPx(), Color(0x66000000))
             drawStar(sc, 8.dp.toPx(), Workshop.Gold)
@@ -554,47 +674,36 @@ private fun DrawScope.drawDoneNode(c: Offset, o: Order, stars: Int, k: Int, m: a
     }
 }
 
-/** El nivel que toca: tela cruda con aguja e hilo, latiendo en dorado. */
-private fun DrawScope.drawCurrentNode(c: Offset, k: Int, m: androidx.compose.ui.text.TextMeasurer, cache: HashMap<String, TextLayoutResult>, now: Long, current: Boolean) {
-    val z = 60.dp.toPx()
+/** La pila que toca: se llena con el añil que corre ([fill]) y queda latiendo en dorado. */
+private fun DrawScope.drawCurrentNode(c: Offset, k: Int, m: androidx.compose.ui.text.TextMeasurer, cache: HashMap<String, TextLayoutResult>, now: Long, fill: Float, current: Boolean) {
+    val z = 62.dp.toPx()
     val beat = 0.5f + 0.5f * sin(now / 260f)
-    if (current) drawCircle(Brush.radialGradient(listOf(Workshop.Gold.copy(alpha = 0.55f * (0.6f + 0.4f * beat)), Color.Transparent), c, z * 1.2f), z * 1.2f, c)
-    val tl = Offset(c.x - z / 2, c.y - z / 2)
-    drawRoundRect(Indigo.shades[0], tl, Size(z, z), CornerRadius(10.dp.toPx()))
-    var y = tl.y + 5.dp.toPx()
-    while (y < tl.y + z) { drawLine(Color(0x1A3C2814), Offset(tl.x, y), Offset(tl.x + z, y), 1f); y += 5.dp.toPx() }
-    drawRoundRect(
-        Workshop.Gold, tl, Size(z, z), CornerRadius(10.dp.toPx()),
+    if (fill >= 1f && current) drawCircle(Brush.radialGradient(listOf(Workshop.Gold.copy(alpha = 0.6f * (0.6f + 0.4f * beat)), Color.Transparent), c, z * 1.25f), z * 1.25f, c)
+    val (tl, _) = basin(c, z)
+    if (fill > 0f) {
+        // El añil entra por abajo y sube hasta llenarla; la punta llega verde.
+        val h = z * fill
+        val col = lerp(lerp(Indigo.shades[1], Indigo.Green, 0.6f), Liquid, fill)
+        drawRoundRect(col, Offset(tl.x, tl.y + z - h), Size(z, h), CornerRadius(6.dp.toPx()))
+        for (j in 0 until 6) drawCircle(Color(0xFFF0BE78).copy(alpha = 0.8f * (1 - fill * 0.6f)), 3.dp.toPx(), Offset(tl.x + z * (j + 0.5f) / 6, tl.y + z - h + sin(now / 200f + j) * 2f))
+        if (fill >= 1f) ripples(c, z, now, k)
+    }
+    if (current) drawRoundRect(
+        Workshop.Gold, tl - Offset(3.dp.toPx(), 3.dp.toPx()), Size(z + 6.dp.toPx(), z + 6.dp.toPx()), CornerRadius(8.dp.toPx()),
         style = Stroke(3.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8.dp.toPx(), 5.dp.toPx()), (now / 30f) % 13f)),
     )
-    drawCentered(label(m, cache, "c$k", "${k + 1}", 22, Workshop.BgBottom), c)
-    if (current) {
-        // Aguja que sube y baja cosiendo, con su hilo de añil.
-        val bob = sin(now / 320f) * 6.dp.toPx()
-        val nTop = Offset(c.x + 24.dp.toPx(), c.y - 58.dp.toPx() + bob)
-        val nTip = Offset(c.x + 12.dp.toPx(), c.y - 22.dp.toPx() + bob)
-        val thread = Path().apply {
-            moveTo(nTop.x, nTop.y)
-            cubicTo(nTop.x + 30.dp.toPx(), nTop.y - 10.dp.toPx(), c.x + 46.dp.toPx(), c.y, c.x + z / 2, c.y + 8.dp.toPx())
-        }
-        drawPath(thread, Indigo.shades[2], style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
-        drawLine(Color(0xFFD8DDE6), nTop, nTip, 3.dp.toPx(), cap = StrokeCap.Round)
-        drawCircle(Color(0xFF8A93A6), 2.5.dp.toPx(), nTop, style = Stroke(1.2.dp.toPx()))
-    }
+    drawCentered(label(m, cache, if (fill >= 1f) "cw$k" else "cd$k", "${k + 1}", 22, if (fill >= 0.6f) Workshop.Text else Workshop.BgBottom), c)
 }
 
-/** Nivel cerrado: un botón de madera cosido a la cinta. */
+/** Pila cerrada: seca, con su número tallado en la piedra. */
 private fun DrawScope.drawLockedNode(c: Offset, k: Int, m: androidx.compose.ui.text.TextMeasurer, cache: HashMap<String, TextLayoutResult>) {
-    val r = 20.dp.toPx()
-    drawCircle(Color(0x44000000), r, c + Offset(2.dp.toPx(), 3.dp.toPx()))
-    drawCircle(Color(0xFF8A5A30), r, c)
-    drawCircle(Color(0xFF6B4423), r * 0.78f, c, style = Stroke(2.dp.toPx()))
-    val hole = 3.dp.toPx()
-    for ((dx, dy) in listOf(-1 to -1, 1 to -1, -1 to 1, 1 to 1)) drawCircle(Color(0xFF3A2214), hole, c + Offset(dx * 5.dp.toPx(), dy * 5.dp.toPx()))
-    // Hilo cruzado en los agujeros.
-    drawLine(Color(0xFFF1E9D8), c + Offset(-5.dp.toPx(), -5.dp.toPx()), c + Offset(5.dp.toPx(), 5.dp.toPx()), 1.5.dp.toPx())
-    drawLine(Color(0xFFF1E9D8), c + Offset(5.dp.toPx(), -5.dp.toPx()), c + Offset(-5.dp.toPx(), 5.dp.toPx()), 1.5.dp.toPx())
-    drawCentered(label(m, cache, "l$k", "${k + 1}", 12, Color(0xE6F3ECDC)), c + Offset(0f, r + 11.dp.toPx()))
+    val z = 40.dp.toPx()
+    val (tl, _) = basin(c, z)
+    // Grietas del lecho seco.
+    drawLine(Color(0x33604A30), tl + Offset(z * 0.2f, z * 0.3f), tl + Offset(z * 0.45f, z * 0.5f), 1.dp.toPx())
+    drawLine(Color(0x33604A30), tl + Offset(z * 0.45f, z * 0.5f), tl + Offset(z * 0.4f, z * 0.8f), 1.dp.toPx())
+    drawLine(Color(0x33604A30), tl + Offset(z * 0.45f, z * 0.5f), tl + Offset(z * 0.8f, z * 0.6f), 1.dp.toPx())
+    drawCentered(label(m, cache, "l$k", "${k + 1}", 14, Color(0xCC5C4A36)), c)
 }
 
 /** Etiqueta de barro de los retos "sin girar". */

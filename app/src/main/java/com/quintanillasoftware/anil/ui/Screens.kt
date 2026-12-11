@@ -91,6 +91,7 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
     }
     Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         when (vm.screen) {
+            Screen.INTRO -> IntroScreen(vm)
             Screen.HOME -> HomeScreen(vm)
             Screen.LEVELS -> LevelsScreen(vm)
             Screen.GAME -> GameScreen(vm)

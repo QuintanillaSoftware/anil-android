@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.clipRect
 import com.quintanillasoftware.anil.core.Order
 import com.quintanillasoftware.anil.nowMs
 import kotlin.math.PI
@@ -79,6 +80,22 @@ fun DrawScope.drawWorkshop(now: Long, decor: Set<Int> = emptySet()) {
     for (k in 0 until 7) {
         drawOval(Color(0xFF5E8A3E), Offset(wx + ww * 0.55f + k * 9f + sway * (k / 7f), wy + 6f + k * 7f), Size(16f, 8f))
     }
+    // Afuera: nubes que pasan y, cada tanto, un campesino con su carga de jiquilite.
+    val tt = now / 1000f
+    clipRect(wx, wy, wx + ww, wy + wh) {
+        for (k in 0 until 3) {
+            val cx = wx + ((tt * (6f + k * 3f) + k * 70f) % (ww + 80f)) - 40f
+            val cy = wy + wh * (0.18f + k * 0.15f)
+            drawCircle(Color(0xCCFFFFFF), wh * 0.07f, Offset(cx, cy))
+            drawCircle(Color(0xCCFFFFFF), wh * 0.09f, Offset(cx + wh * 0.08f, cy - wh * 0.02f))
+            drawCircle(Color(0xCCFFFFFF), wh * 0.06f, Offset(cx + wh * 0.17f, cy))
+        }
+        val pass = (tt % 17f) / 17f
+        if (pass < 0.6f) {
+            val px = wx - ww * 0.3f + (ww * 1.6f) * (pass / 0.6f)
+            drawCampesino(Offset(px, wy + wh * 1.05f), wh * 0.028f, 1f, tt * 8f, tt * 3f, Task.CARRY_LEAVES, 1)
+        }
+    }
     drawRect(Color(0xFF4A2D1B), Offset(wx, wy), Size(ww, wh), style = Stroke(8f))
     drawLine(Color(0xFF4A2D1B), Offset(wx + ww / 2, wy), Offset(wx + ww / 2, wy + wh), 6f)
     drawLine(Color(0xFF4A2D1B), Offset(wx, wy + wh / 2), Offset(wx + ww, wy + wh / 2), 6f)
@@ -135,6 +152,67 @@ fun DrawScope.drawWorkshop(now: Long, decor: Set<Int> = emptySet()) {
     }
     if (2 in decor) drawIzote(Offset(w * 0.70f, sy - w * 0.05f * 1.15f), w * 0.05f, now)
     if (3 in decor) drawMarimba(Offset(w * 0.83f, h * 0.56f), w * 0.05f, now)
+    drawWorkshopLife(now, w, h, wx, wy, ww, wh, sy)
+}
+
+/**
+ * La vida del taller mientras juegas: vapor de los cántaros, un gato en la
+ * ventana que mueve la cola, una golondrina que cruza bajo las vigas y un
+ * ayudante que pasa detrás de la tina con telas o cántaros. Todo se dibuja en
+ * el fondo (no toca el juego) y son pocas figuras, así no lo hace lento.
+ */
+private fun DrawScope.drawWorkshopLife(now: Long, w: Float, h: Float, wx: Float, wy: Float, ww: Float, wh: Float, sy: Float) {
+    val t = now / 1000f
+    // Vapor que sube de los cántaros del estante.
+    for (k in 0 until 6) {
+        val p = ((t * 0.25f + k / 6f) % 1f)
+        val x = w * 0.845f + sin(t * 1.2f + k) * w * 0.012f + p * w * 0.02f
+        val y = sy - h * 0.06f - p * h * 0.12f
+        drawCircle(Color.White.copy(alpha = 0.13f * (1 - p)), w * (0.012f + p * 0.03f), Offset(x, y))
+    }
+    // El gato del taller en el borde de la ventana: cola que se mece y parpadeo.
+    val cx = wx + ww * 0.16f
+    val cy = wy + wh + 2f
+    val cu = w * 0.012f
+    val tail = sin(t * 1.6f) * 30f
+    rotate(tail, Offset(cx + 3 * cu, cy - 1.5f * cu)) {
+        drawLine(Color(0xFF3A2C24), Offset(cx + 3 * cu, cy - 1.5f * cu), Offset(cx + 6.5f * cu, cy - 4.5f * cu), 1.3f * cu, cap = StrokeCap.Round)
+    }
+    drawOval(Color(0xFF3A2C24), Offset(cx - 3 * cu, cy - 5.5f * cu), Size(6 * cu, 5.5f * cu))
+    drawCircle(Color(0xFF3A2C24), 2.2f * cu, Offset(cx - 1.2f * cu, cy - 6.8f * cu))
+    val ear = Path().apply {
+        moveTo(cx - 3 * cu, cy - 7.6f * cu); lineTo(cx - 2.6f * cu, cy - 9.8f * cu); lineTo(cx - 1.6f * cu, cy - 8.4f * cu)
+        moveTo(cx - 0.8f * cu, cy - 8.4f * cu); lineTo(cx + 0.2f * cu, cy - 9.8f * cu); lineTo(cx + 0.6f * cu, cy - 7.6f * cu)
+    }
+    drawPath(ear, Color(0xFF3A2C24))
+    val blink = (t % 4.3f) > 4.15f
+    if (!blink) {
+        drawCircle(Color(0xFFE8C24A), 0.45f * cu, Offset(cx - 2f * cu, cy - 7f * cu))
+        drawCircle(Color(0xFFE8C24A), 0.45f * cu, Offset(cx - 0.4f * cu, cy - 7f * cu))
+    }
+    // Una golondrina cruza bajo las vigas cada tanto.
+    val bp = (t % 11f) / 11f
+    if (bp < 0.35f) {
+        val f = bp / 0.35f
+        val bx = -w * 0.1f + w * 1.2f * f
+        val by = h * (0.36f + 0.05f * sin(f * PI.toFloat() * 2))
+        val flap = sin(t * 18f) * 0.9f * w * 0.015f
+        val b = Path().apply {
+            moveTo(bx - w * 0.03f, by - flap); quadraticTo(bx - w * 0.012f, by - w * 0.004f, bx, by)
+            quadraticTo(bx + w * 0.012f, by - w * 0.004f, bx + w * 0.03f, by - flap)
+        }
+        drawPath(b, Color(0xFF1E2238), style = Stroke(w * 0.006f, cap = StrokeCap.Round))
+        drawLine(Color(0xFF1E2238), Offset(bx, by), Offset(bx - w * 0.02f, by + w * 0.008f), w * 0.004f)
+    }
+    // Un ayudante pasa detrás de la tina (se le ve de la cintura para arriba).
+    val wp = (t % 19f) / 19f
+    if (wp < 0.55f) {
+        val f = wp / 0.55f
+        val right = ((t / 19f).toInt() % 2) == 0
+        val x = if (right) -w * 0.1f + w * 1.2f * f else w * 1.1f - w * 1.2f * f
+        val task = if (right) Task.CARRY_CLOTH else Task.CARRY_JAR
+        drawCampesino(Offset(x, h * 0.78f), w * 0.012f, if (right) 1f else -1f, t * 7f, t * 3f, task, (t / 19f).toInt() % 3, skirt = !right)
+    }
 }
 
 // ====================================================================== Portada

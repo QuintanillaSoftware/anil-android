@@ -24,7 +24,7 @@ import com.quintanillasoftware.anil.core.Tutorial
 import com.quintanillasoftware.anil.data.SaveStore
 import java.time.LocalDate
 
-enum class Screen { HOME, LEVELS, GAME, TUTORIAL, GUIDE }
+enum class Screen { INTRO, HOME, LEVELS, GAME, TUTORIAL, GUIDE }
 enum class Mode { FOLD, TIE, DYE }
 
 /** Una animación de la tela. La pantalla la corre de 0 a 1 y avisa al terminar. */
@@ -56,7 +56,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     private val store = SaveStore(app)
     var data by mutableStateOf(store.load()); private set
 
-    var screen by mutableStateOf(Screen.HOME)
+    var screen by mutableStateOf(Screen.INTRO)
     var order by mutableStateOf<Order?>(null); private set
     /** Índice del nivel del camino, o -1 en el Encargo del día. */
     var levelIndex by mutableIntStateOf(0); private set

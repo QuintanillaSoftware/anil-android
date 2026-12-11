@@ -236,4 +236,5 @@
         <item>Los encargos grandes combinan todo: doblar, amarrar, teñir, girar y volver a teñir. Piensa al revés: imagina cómo se verá la tela al abrirla.</item>
         <item>En algunos encargos el botón ↻ Girar se apaga. Tendrás que doblar de otra forma para llevar cada borde a la tina.</item>
     </string-array>
+    <string name="intro_skip">Toca para saltar</string>
 </resources>

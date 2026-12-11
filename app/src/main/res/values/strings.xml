@@ -237,4 +237,5 @@
         <item>Big orders combine everything: fold, tie, dye, turn and dye again. Think backwards: picture the cloth when it\'s opened.</item>
         <item>On some orders the ↻ Turn button is off. You\'ll have to fold differently to bring each edge to the vat.</item>
     </string-array>
+    <string name="intro_skip">Tap to skip</string>
 </resources>
