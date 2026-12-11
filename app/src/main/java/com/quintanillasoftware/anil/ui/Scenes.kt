@@ -44,12 +44,12 @@ private fun h01(i: Int, salt: Int = 0): Float {
  * se mecen y un estante con cántaros y un manojo de jiquilite.
  */
 @Composable
-fun WorkshopBackdrop(modifier: Modifier) {
+fun WorkshopBackdrop(modifier: Modifier, decor: Set<Int> = emptySet()) {
     val clock = rememberFrameClock()
-    Canvas(modifier) { drawWorkshop(clock.value) }
+    Canvas(modifier) { drawWorkshop(clock.value, decor) }
 }
 
-fun DrawScope.drawWorkshop(now: Long) {
+fun DrawScope.drawWorkshop(now: Long, decor: Set<Int> = emptySet()) {
     val w = size.width
     val h = size.height
     // Pared de adobe encalado, cálida.
@@ -113,6 +113,9 @@ fun DrawScope.drawWorkshop(now: Long) {
             drawRect(Color(0xFFB07A44), Offset(x - 4f, cy - 6f), Size(8f, 14f))
         }
     }
+    // Adornos ganados con estrellas.
+    if (1 in decor) drawTelar(Offset(w * 0.19f, h * 0.19f), w * 0.08f, now)
+    if (0 in decor) drawTorogoz(Offset(w * 0.40f, h * 0.115f - w * 0.035f * 0.85f), w * 0.035f, now)
     // Estante con cántaros de barro y un manojo de jiquilite.
     val sy = h * 0.47f
     drawRect(Color(0xFF4A2D1B), Offset(w * 0.7f, sy), Size(w * 0.3f, 10f))
@@ -130,6 +133,8 @@ fun DrawScope.drawWorkshop(now: Long) {
             drawOval(Color(0xFF4F8A3A), Offset(w * 0.96f - 5f, sy - h * 0.06f), Size(10f, h * 0.05f))
         }
     }
+    if (2 in decor) drawIzote(Offset(w * 0.70f, sy - w * 0.05f * 1.15f), w * 0.05f, now)
+    if (3 in decor) drawMarimba(Offset(w * 0.83f, h * 0.56f), w * 0.05f, now)
 }
 
 // ====================================================================== Portada
@@ -240,13 +245,5 @@ private fun DrawScope.drawHome(now: Long, cloths: List<Order>) {
         rotate(t * 180f + k * 40f, Offset(x, y)) {
             drawOval(Color(0xFF4F8A3A), Offset(x - 7f, y - 3f), Size(14f, 6f))
         }
-    }
-    // La tina del patio con su flor cobriza.
-    val vy = h * 0.9f
-    drawRect(Color(0xFF6B4423), Offset(w * 0.3f, vy - 4f), Size(w * 0.4f, 8f))
-    drawRect(Brush.verticalGradient(listOf(Color(0xFF1C2A6E), Color(0xFF0A1030)), vy, h), Offset(w * 0.32f, vy + 4f), Size(w * 0.36f, h - vy - 4f))
-    for (k in 0 until 9) {
-        val fx = w * 0.34f + ((k * 0.381f) % 1f) * w * 0.32f + sin(t * 0.8f + k) * 4f
-        drawOval(Color(0xFFB06834), Offset(fx - 5f, vy + 3f), Size(10f, 5f))
     }
 }

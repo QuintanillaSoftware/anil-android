@@ -83,33 +83,27 @@
     <string-array name="tiers">
         <item>Aprendiz</item><item>Oficial</item><item>Tintorero</item><item>Maestro</item><item>Gran maestro</item>
     </string-array>
-    <string-array name="tut_titles">
-        <item>Ejemplo 1 · Sencillo: doblar y teñir</item>
-        <item>Ejemplo 2 · Doblez vertical y girar</item>
-        <item>Ejemplo 3 · Diagonal y dos tonos</item>
-        <item>Ejemplo 4 · Complejo: dos dobleces, cordón y giro</item>
-    </string-array>
-    <string-array name="tut_ex0">
+    <string-array name="tut_d1">
         <item>Desliza hacia abajo: la mitad de arriba cae sobre la de abajo. Es un doblez horizontal.</item>
         <item>Arrastra la tela a la tina. Basta una fila: el tinte atraviesa las dos capas.</item>
         <item>Toca «Desatar y abrir».</item>
         <item>Al abrir aparecen dos franjas iguales, arriba y abajo: el doblez las hizo simétricas.</item>
     </string-array>
-    <string-array name="tut_ex1">
+    <string-array name="tut_d2">
         <item>Desliza hacia la derecha: la mitad izquierda cae sobre la derecha. Es un doblez vertical.</item>
         <item>Toca ↻ Girar: la tela da un cuarto de vuelta. Girar no cuenta como movida.</item>
         <item>Ahora el borde de abajo es otro. Húndela una fila.</item>
         <item>Toca «Desatar y abrir».</item>
         <item>Salen dos franjas verticales, una en cada lado.</item>
     </string-array>
-    <string-array name="tut_ex2">
+    <string-array name="tut_d5">
         <item>Desliza en diagonal: la tela se dobla en triángulo.</item>
         <item>Hunde tres filas: celeste.</item>
         <item>Vuelve a hundir una fila: cada inmersión oscurece el azul.</item>
         <item>Toca «Desatar y abrir».</item>
         <item>Un diseño simétrico en diagonal, con dos tonos de azul.</item>
     </string-array>
-    <string-array name="tut_ex3">
+    <string-array name="tut_d7">
         <item>Doblez vertical: desliza hacia la derecha.</item>
         <item>Doblez horizontal: desliza hacia abajo. Ahora son 4 capas.</item>
         <item>Amarrar: desliza a lo largo de la tela para atar un cordón. Donde aprieta, el tinte no entra.</item>
@@ -118,5 +112,128 @@
         <item>Una inmersión corta oscurece solo un borde.</item>
         <item>Toca «Desatar y abrir».</item>
         <item>Las franjas blancas del cordón y dos tonos de azul, repetidos en las cuatro partes de la tela. ¡Ahora tú!</item>
+    </string-array>
+    <string name="reward_ready_home">¡Tienes una recompensa! Ábrela</string>
+    <string name="how_to_play_new">Cómo jugar (%1$d nuevos)</string>
+    <string name="map_locked">Primero termina el nivel %1$d.</string>
+    <string name="map_bundle_ready">¡Ábrelo!</string>
+    <string name="map_bundle_done">Abierto</string>
+    <string name="reward_ready_bar">¡Tienes una recompensa lista! Toca para abrirla.</string>
+    <string name="reward_next_bar">★ %1$d de %2$d para la siguiente recompensa.</string>
+    <string name="guide_sub">La guía del taller: una herramienta a la vez.</string>
+    <string name="guide_new">Nuevo</string>
+    <string name="guide_locked">Se abre al llegar al nivel %1$d.</string>
+    <string name="guide_watch">▶ Ver cómo se hace</string>
+    <string name="guide_banner">Nuevo en la guía: %1$s</string>
+    <string name="guide_banner_go">Ver cómo</string>
+    <string name="rewards_title">Recompensas del taller</string>
+    <string name="rewards_sub">Junta estrellas: cada fardo se abre con un video corto.</string>
+    <string name="reward_hints">Manojo de jiquilite: %1$d pistas</string>
+    <string name="reward_hints_desc">Pistas de reserva: se usan cuando se acaban las del nivel.</string>
+    <string name="reward_claimed">Recibida ✓</string>
+    <string name="reward_watch">▶ Mira un video y recíbela</string>
+    <string name="reward_loading">Cargando el video…</string>
+    <string name="reward_after_prev">Abre primero la anterior.</string>
+    <string name="reward_missing">Faltan %1$d ★ (se abre con %2$d)</string>
+    <string name="reward_no_video">No hay video disponible ahora. Revisa tu internet e intenta otra vez: la recompensa te espera.</string>
+    <string name="reward_closed">Para recibirla hay que ver el video completo. Puedes intentarlo otra vez.</string>
+    <string name="reward_test_ads">Versión de prueba: los videos son anuncios de prueba de Google.</string>
+    <string name="close_big_rewards">Cerrar</string>
+    <string name="reward_got">¡Recompensa recibida!</string>
+    <string name="reward_got_hints">+%1$d pistas de reserva. Ahora tienes %2$d.</string>
+    <string name="reward_got_decor">%1$s ya está en tu taller. Búscalo cuando juegues.</string>
+    <string name="reward_great">¡Qué bien!</string>
+    <string name="hint_btn_reserve">Pista · reserva %1$d</string>
+    <string name="res_reward_ready">¡Juntaste las estrellas de una recompensa!</string>
+    <string name="res_reward_open">Abrir la recompensa</string>
+    <string name="res_stars_gained">+%1$d ★.</string>
+    <string name="res_go_three">Con 3 estrellas en cada encargo llegas antes a la siguiente.</string>
+    <string-array name="places">
+        <item>El campo de jiquilite</item>
+        <item>Las pilas de fermento</item>
+        <item>El río del enjuague</item>
+        <item>El tendedero del obraje</item>
+        <item>La noche de los volcanes</item>
+    </string-array>
+    <string-array name="decor_names">
+        <item>El torogoz</item>
+        <item>El telar de cintura</item>
+        <item>La flor de izote</item>
+        <item>La marimba</item>
+    </string-array>
+    <string-array name="decor_desc">
+        <item>El ave nacional llega a tu taller y mueve la cola como péndulo.</item>
+        <item>Una tela a medio tejer, rayada de añil, cuelga en la pared.</item>
+        <item>La flor nacional, en un cántaro sobre el estante.</item>
+        <item>Una marimba de tecla de madera; sus teclas se encienden al sonar.</item>
+    </string-array>
+    <string-array name="tut_titles">
+        <item>Teñir</item>
+        <item>Doblar</item>
+        <item>Girar</item>
+        <item>Tonos de azul</item>
+        <item>Amarrar</item>
+        <item>Doblez en diagonal</item>
+        <item>Teñir entre dobleces</item>
+        <item>Todo junto</item>
+    </string-array>
+    <string-array name="tut_d0">
+        <item>Toca «Teñir» y arrastra la tela hacia la tina, hasta la línea dorada: dos filas.</item>
+        <item>Toca «Desatar y abrir».</item>
+        <item>Lo que se mojó salió verde y en el aire se volvió azul. ¡Así se oxida el añil!</item>
+    </string-array>
+    <string-array name="tut_d3">
+        <item>Hunde cuatro filas: quedan celestes.</item>
+        <item>Vuelve a hundir, ahora solo dos filas: esas se oscurecen.</item>
+        <item>Toca «Desatar y abrir».</item>
+        <item>Un degradado: cada inmersión oscurece el azul.</item>
+    </string-array>
+    <string-array name="tut_d4">
+        <item>Toca «Amarrar» y desliza a lo largo de la tela: el cordón aprieta una columna.</item>
+        <item>Húndela entera en la tina.</item>
+        <item>Toca «Desatar y abrir»: el cordón se suelta.</item>
+        <item>Donde apretó el cordón, el tinte no entró: queda una franja blanca.</item>
+    </string-array>
+    <string-array name="tut_d6">
+        <item>Dobla hacia abajo: dos capas.</item>
+        <item>Tiñe una fila: se tiñen las dos capas.</item>
+        <item>Dobla otra vez, ahora hacia la derecha: cuatro capas.</item>
+        <item>Tiñe una fila más: el azul se suma donde ya había.</item>
+        <item>Toca «Desatar y abrir».</item>
+        <item>Dos tonos repartidos por la tela: teñir entre dobleces da dibujos más finos.</item>
+    </string-array>
+    <string-array name="guide_titles">
+        <item>Teñir</item>
+        <item>Desatar y abrir</item>
+        <item>Doblar</item>
+        <item>Girar</item>
+        <item>Pistas</item>
+        <item>Estrellas y par</item>
+        <item>Deshacer y reiniciar</item>
+        <item>Tonos de azul</item>
+        <item>Amarrar</item>
+        <item>Doblez en diagonal</item>
+        <item>Recompensas de estrellas</item>
+        <item>Encargo del día</item>
+        <item>Teñir entre dobleces</item>
+        <item>Todo junto</item>
+        <item>Reto: sin girar</item>
+    </string-array>
+    <string-array name="guide_bodies">
+        <item>Toca «Teñir» y arrastra la tela hacia la tina. Entre más la hundes, más filas se tiñen; la línea dorada marca hasta dónde. Sale verde y en el aire se vuelve azul, como el añil de verdad.</item>
+        <item>Cuando creas que está lista, toca «Desatar y abrir». Los cordones se sueltan y la tela se desdobla al revés de como la doblaste. Si coincide con el encargo, ¡lo lograste!</item>
+        <item>Toca «Doblar» y desliza sobre la tela: a un lado, arriba o abajo la doblas por la mitad. El tinte atraviesa todas las capas, así un solo chapuzón tiñe varias partes a la vez.</item>
+        <item>↻ Girar le da un cuarto de vuelta a la tela y no cuenta como movida. Sirve para hundir otro borde.</item>
+        <item>Cada nivel trae 2 pistas. Al tocar «Pista», una mano te muestra el siguiente paso del maestro; si te desviaste, te regresa al último paso correcto. Las pistas de reserva que ganas con estrellas se usan cuando se acaban las del nivel.</item>
+        <item>El par son las movidas del maestro. Con el par o menos ganas 3 estrellas; con hasta 2 movidas de más, 2; con más, 1. Girar es gratis. Las estrellas abren recompensas.</item>
+        <item>↶ deshace la última acción, también un cordón. ↺ empieza el encargo otra vez con la tela nueva.</item>
+        <item>Cada inmersión oscurece el azul: celeste, azul y añil profundo. Hunde una vez hondo y otra corto para hacer degradados.</item>
+        <item>Toca «Amarrar» y desliza a lo largo de la tela para atar un cordón en esa fila o columna. Donde aprieta, el tinte no entra y queda una franja blanca. Amarrada ya no se dobla: dobla primero.</item>
+        <item>Desliza en diagonal para doblar la tela en triángulo. Al abrirla, el dibujo queda simétrico en diagonal.</item>
+        <item>Cada estrella cuenta. Al juntar las que pide cada fardo del mapa, abres una recompensa: pistas de reserva o adornos para tu taller, como el torogoz, un telar de cintura, la flor de izote y una marimba. Se recibe al ver un video corto.</item>
+        <item>Cada día hay un encargo nuevo, el mismo para todos. Resuélvelo varios días seguidos para hacer racha.</item>
+        <item>Puedes teñir, doblar otra vez y volver a teñir. Lo que tiñes antes de doblar queda en menos capas: así salen dibujos más finos.</item>
+        <item>Los encargos grandes combinan todo: doblar, amarrar, teñir, girar y volver a teñir. Piensa al revés: imagina cómo se verá la tela al abrirla.</item>
+        <item>En algunos encargos el botón ↻ Girar se apaga. Tendrás que doblar de otra forma para llevar cada borde a la tina.</item>
     </string-array>
 </resources>

@@ -19,6 +19,14 @@ data class SaveData(
     val patterns: Boolean = true,
     /** ¿Ya vio el video tutorial "Cómo jugar"? */
     val tutorialSeen: Boolean = false,
+    /** Recompensas de estrellas ya reclamadas (se reclaman en orden). */
+    val rewardsClaimed: Int = 0,
+    /** Pistas de reserva (de las recompensas): se usan cuando se acaban las del nivel. */
+    val reserveHints: Int = 0,
+    /** Capítulos de la guía ya vistos (para la marca "nuevo"). */
+    val guideSeen: Set<Int> = emptySet(),
+    /** Hasta qué nivel llegaba el añil del mapa la última vez (para animar la subida). */
+    val mapSeen: Int = 0,
 ) {
     val totalStars: Int get() = stars.values.sum()
 }
@@ -47,6 +55,10 @@ class SaveStore(context: Context) {
             sound = o.optBoolean("sound", true),
             patterns = o.optBoolean("patterns", true),
             tutorialSeen = o.optBoolean("tutorialSeen", false),
+            rewardsClaimed = o.optInt("rewardsClaimed", 0),
+            reserveHints = o.optInt("reserveHints", 0),
+            guideSeen = o.optString("guideSeen", "").split(',').mapNotNull { it.toIntOrNull() }.toSet(),
+            mapSeen = o.optInt("mapSeen", o.optInt("nextLevel", 0)),
         )
     }.getOrElse { SaveData() }
 
@@ -62,6 +74,10 @@ class SaveStore(context: Context) {
                 .put("sound", d.sound)
                 .put("patterns", d.patterns)
                 .put("tutorialSeen", d.tutorialSeen)
+                .put("rewardsClaimed", d.rewardsClaimed)
+                .put("reserveHints", d.reserveHints)
+                .put("guideSeen", d.guideSeen.joinToString(","))
+                .put("mapSeen", d.mapSeen)
             val tmp = File(file.parentFile, "save.json.tmp")
             tmp.writeText(o.toString())
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }

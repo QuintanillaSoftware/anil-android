@@ -4,7 +4,7 @@ name: Compilar APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
   workflow_dispatch:
 
 permissions:
@@ -85,7 +85,10 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add .
           git commit -qm "anil-v${VN} (${GITHUB_SHA::7}, build ${GITHUB_RUN_NUMBER})"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" apk
+          # Desde main se publica en "apk"; desde ramas de trabajo, en "apk-pruebas".
+          DEST=apk; [ "${GITHUB_REF_NAME}" = "main" ] || DEST=apk-pruebas
+          git branch -m "$DEST"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$DEST"
       # Si algo falla, los registros quedan en la rama "ci-log" (para revisarlos sin entrar a Actions).
       - name: Guardar registros del fallo
         if: failure()

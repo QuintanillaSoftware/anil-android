@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -63,8 +64,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.sp
 import com.quintanillasoftware.anil.GameViewModel
+import com.quintanillasoftware.anil.ads.AdService
+import com.quintanillasoftware.anil.core.Guide
+import com.quintanillasoftware.anil.core.Rewards
 import com.quintanillasoftware.anil.audio.SoundPlayer
 import com.quintanillasoftware.anil.audio.Sfx
 import androidx.compose.runtime.mutableStateListOf
@@ -80,9 +85,9 @@ import com.quintanillasoftware.anil.nowMs
 import kotlin.math.sin
 
 @Composable
-fun AppRoot(vm: GameViewModel) {
+fun AppRoot(vm: GameViewModel, ads: AdService) {
     Box(Modifier.fillMaxSize().background(Workshop.background)) {
-        if (vm.screen == Screen.GAME || vm.screen == Screen.TUTORIAL) WorkshopBackdrop(Modifier.fillMaxSize())
+        if (vm.screen == Screen.GAME || vm.screen == Screen.TUTORIAL) WorkshopBackdrop(Modifier.fillMaxSize(), vm.decor)
     }
     Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         when (vm.screen) {
@@ -90,7 +95,9 @@ fun AppRoot(vm: GameViewModel) {
             Screen.LEVELS -> LevelsScreen(vm)
             Screen.GAME -> GameScreen(vm)
             Screen.TUTORIAL -> TutorialScreen(vm)
+            Screen.GUIDE -> GuideScreen(vm)
         }
+        if (vm.showRewards || vm.justClaimed != null) RewardsSheet(vm, ads)
     }
 }
 
@@ -98,9 +105,9 @@ fun AppRoot(vm: GameViewModel) {
 @Composable
 fun Pill(
     text: String, modifier: Modifier = Modifier, primary: Boolean = false, on: Boolean = false,
-    enabled: Boolean = true, glow: Boolean = false, onClick: () -> Unit,
+    enabled: Boolean = true, glow: Boolean = false, solid: Boolean = false, onClick: () -> Unit,
 ) {
-    val bg = when { primary -> Workshop.Gold; on -> Workshop.Text; else -> Workshop.Surface.copy(alpha = 0.88f) }
+    val bg = when { primary -> Workshop.Gold; on -> Workshop.Text; solid -> Workshop.Surface; else -> Workshop.Surface.copy(alpha = 0.88f) }
     val fg = if (primary || on) Workshop.BgBottom else Workshop.Text
     // "Destello": el botón que hay que tocar late y se rodea de dorado.
     val pulse = if (glow) {
@@ -139,96 +146,69 @@ fun PatternView(shades: List<Int>, n: Int, modifier: Modifier, compare: List<Int
 }
 
 // ---------------------------------------------------------------- Portada
+/** Texto pequeño sobre la tina animada: lleva un fondo suave para leerse siempre. */
+@Composable
+private fun Readable(text: String, color: Color, size: Int, weight: FontWeight = FontWeight.Normal) {
+    Text(
+        text, color = color, fontSize = size.sp, fontWeight = weight, textAlign = TextAlign.Center,
+        modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xB3131A3A)).padding(horizontal = 10.dp, vertical = 4.dp),
+    )
+}
+
 @Composable
 fun HomeScreen(vm: GameViewModel) {
     val d = vm.data
     val showcase = remember { listOf(Orders.level(6), Orders.level(14), Orders.level(25)) }
     val doneToday = d.dailyBest[vm.today()]
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Box(Modifier.fillMaxWidth().height(360.dp)) {
-            HomeScene(showcase, Modifier.fillMaxSize())
-            Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Color.White, fontSize = 56.sp,
-                    modifier = Modifier.graphicsLayer { shadowElevation = 0f })
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val sceneH = 360.dp
+        val minBottom = (maxHeight - sceneH).coerceAtLeast(0.dp)
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            Box(Modifier.fillMaxWidth().height(sceneH)) {
+                HomeScene(showcase, Modifier.fillMaxSize())
+                Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Color.White, fontSize = 56.sp)
+                }
             }
-        }
-        Column(
-            Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(stringResource(R.string.tagline), style = MaterialTheme.typography.titleMedium, color = Workshop.Gold)
-            Pill(
-                if (d.nextLevel == 0) stringResource(R.string.play_first) else stringResource(R.string.play_path, d.nextLevel + 1),
-                Modifier.fillMaxWidth(), primary = true, glow = d.nextLevel == 0,
-            ) { if (!d.tutorialSeen && d.nextLevel == 0) vm.screen = Screen.TUTORIAL else vm.openLevel(d.nextLevel) }
-            Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Workshop.Surface).clickable { vm.openDaily() }.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(stringResource(R.string.daily_title), style = MaterialTheme.typography.titleMedium, color = Workshop.Text)
-                Text(
-                    if (doneToday != null) stringResource(R.string.daily_done, doneToday) else stringResource(R.string.daily_play),
-                    color = Workshop.Mist, fontSize = 15.sp,
-                )
-                if (d.streak > 0) Text(stringResource(R.string.streak, d.streak), color = Workshop.Gold, fontSize = 14.sp)
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pill(stringResource(R.string.how_to_play), Modifier.weight(1f)) { vm.screen = Screen.TUTORIAL }
-                Pill(stringResource(R.string.levels), Modifier.weight(1f)) { vm.screen = Screen.LEVELS }
-            }
-            Pill(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), Modifier.fillMaxWidth()) { vm.toggleSound() }
-            Text(stringResource(R.string.fact), color = Workshop.Mist, fontSize = 14.sp, textAlign = TextAlign.Center)
-            Text(stringResource(R.string.studio), color = Workshop.Mist.copy(alpha = 0.7f), fontSize = 13.sp)
-        }
-    }
-}
-
-// ---------------------------------------------------------------- Niveles
-@Composable
-fun LevelsScreen(vm: GameViewModel) {
-    BackHandler { vm.screen = Screen.HOME }
-    val d = vm.data
-    val P = Orders.PAGE
-    val maxPage = d.nextLevel / P
-    var page by remember { mutableIntStateOf(maxPage) }
-    val tiers = stringArrayResource(R.array.tiers)
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Pill(stringResource(R.string.back)) { vm.screen = Screen.HOME }
-            Spacer(Modifier.width(12.dp))
-            Text(stringResource(R.string.levels), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.stars_total, d.totalStars), color = Workshop.Gold, fontWeight = FontWeight.SemiBold)
-        }
-        Spacer(Modifier.height(12.dp))
-        // Páginas de 30: la siguiente se abre al pasar el último nivel de la actual.
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Pill("‹", Modifier.width(52.dp), enabled = page > 0) { page-- }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(R.string.page_range, page * P + 1, page * P + P), style = MaterialTheme.typography.titleMedium)
-                val tier = tiers[minOf(page, tiers.size - 1)] + if (page >= tiers.size) " ${page - tiers.size + 2}" else ""
-                Text(tier, color = Workshop.Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            }
-            Pill("›", Modifier.width(52.dp), enabled = page < maxPage + 1) { page++ }
-        }
-        Spacer(Modifier.height(10.dp))
-        if (page > maxPage) {
-            Text(stringResource(R.string.page_locked, page * P), color = Workshop.Mist, fontSize = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(24.dp))
-        }
-        LazyVerticalGrid(GridCells.Fixed(5), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(P) { k ->
-                val i = page * P + k
-                val open = i <= d.nextLevel
-                val stars = d.stars[i] ?: 0
+            // La mitad de abajo es la tina por dentro: el añil sube, burbujea y fermenta.
+            Box(Modifier.fillMaxWidth().heightIn(min = minBottom)) {
+                HomeVat(Modifier.matchParentSize())
                 Column(
-                    Modifier.aspectRatio(1f).clip(RoundedCornerShape(12.dp))
-                        .background(if (i == d.nextLevel) Workshop.Gold.copy(alpha = 0.25f) else if (open) Workshop.Surface else Workshop.Surface.copy(alpha = 0.35f))
-                        .clickable(enabled = open) { vm.openLevel(i) },
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                    Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 24.dp, bottom = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text("${i + 1}", color = if (open) Workshop.Text else Workshop.Mist.copy(alpha = 0.4f), fontWeight = FontWeight.SemiBold)
-                    if (stars > 0) Text("★".repeat(stars), color = Workshop.Gold, fontSize = 11.sp)
-                    else if (Orders.isNoRotate(i)) Text("↻̸", color = Workshop.Mist.copy(alpha = if (open) 0.9f else 0.4f), fontSize = 11.sp)
+                    Readable(stringResource(R.string.tagline), Workshop.Gold, 19, FontWeight.Medium)
+                    Pill(
+                        if (d.nextLevel == 0) stringResource(R.string.play_first) else stringResource(R.string.play_path, d.nextLevel + 1),
+                        Modifier.fillMaxWidth(), primary = true, glow = d.nextLevel == 0,
+                    ) { if (!d.tutorialSeen && d.nextLevel == 0) vm.openIntro() else vm.openLevel(d.nextLevel) }
+                    if (vm.rewardsReady > 0) {
+                        Pill(stringResource(R.string.reward_ready_home), Modifier.fillMaxWidth(), primary = true, glow = true) { vm.showRewards = true }
+                    }
+                    Column(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Workshop.Surface).border(1.5.dp, Workshop.Line, RoundedCornerShape(16.dp))
+                            .clickable { vm.openDaily() }.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(stringResource(R.string.daily_title), style = MaterialTheme.typography.titleMedium, color = Workshop.Text)
+                        Text(
+                            if (doneToday != null) stringResource(R.string.daily_done, doneToday) else stringResource(R.string.daily_play),
+                            color = Workshop.Mist, fontSize = 15.sp,
+                        )
+                        if (d.streak > 0) Text(stringResource(R.string.streak, d.streak), color = Workshop.Gold, fontSize = 14.sp)
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val nw = vm.guideNew
+                        Pill(
+                            if (nw > 0 && d.nextLevel > 0) stringResource(R.string.how_to_play_new, nw) else stringResource(R.string.how_to_play),
+                            Modifier.weight(1f), solid = true,
+                        ) { vm.screen = Screen.GUIDE }
+                        Pill(stringResource(R.string.levels), Modifier.weight(1f), solid = true) { vm.screen = Screen.LEVELS }
+                    }
+                    Pill(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), Modifier.fillMaxWidth(), solid = true) { vm.toggleSound() }
+                    Readable(stringResource(R.string.fact), Workshop.Mist, 14)
+                    Readable(stringResource(R.string.studio), Workshop.Mist, 13)
                 }
             }
         }
@@ -308,10 +288,26 @@ fun GameScreen(vm: GameViewModel) {
                 }
                 if (!vm.guided) {
                     Spacer(Modifier.width(8.dp))
+                    val reserve = vm.data.reserveHints
                     Pill(
-                        stringResource(R.string.hint_btn, if (vm.hintIntro) HINTS_PER_LEVEL else vm.hintsLeft),
-                        primary = vm.hintIntro, glow = vm.hintIntro, enabled = vm.hintIntro || vm.hintsLeft > 0,
+                        if (!vm.hintIntro && vm.hintsLeft == 0 && reserve > 0) stringResource(R.string.hint_btn_reserve, reserve)
+                        else stringResource(R.string.hint_btn, if (vm.hintIntro) HINTS_PER_LEVEL else vm.hintsLeft),
+                        primary = vm.hintIntro, glow = vm.hintIntro, enabled = vm.hintIntro || vm.hintsLeft > 0 || reserve > 0,
                     ) { vm.hint() }
+                }
+            }
+            // Herramienta nueva en este nivel: invita a verla en la guía.
+            vm.guideBanner?.let { ch ->
+                val gt = stringArrayResource(R.array.guide_titles)
+                Row(
+                    Modifier.padding(horizontal = 12.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                        .background(Workshop.Surface).border(1.5.dp, Workshop.Gold, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.guide_banner, gt[ch]), color = Workshop.Text, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                    if (Guide.CHAPTERS[ch].demo >= 0) Pill(stringResource(R.string.guide_banner_go), primary = true) { vm.openChapterDemo(ch, fromGame = true) }
+                    Spacer(Modifier.width(6.dp))
+                    Pill("✕", Modifier.width(44.dp)) { vm.markChapterSeen(ch); vm.guideBannerOff = true }
                 }
             }
             // La tina ocupa todo el fondo; los controles flotan sobre el depósito, como sobre vidrio.
@@ -435,12 +431,48 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
                     PatternView(r.mine, o.n, Modifier.fillMaxWidth(), compare = if (r.ok) null else o.target)
                 }
             }
+            if (r.ok && vm.levelIndex >= 0) ResultRewardLine(vm, r)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Pill(stringResource(if (r.ok) R.string.again else R.string.try_again), Modifier.weight(1f)) { vm.dismissOutcome(false) }
                 if (r.ok) Pill(
                     stringResource(if (vm.levelIndex >= 0) R.string.next_level else R.string.home), Modifier.weight(1f), primary = true,
                 ) { vm.dismissOutcome(true) }
             }
+        }
+    }
+}
+
+/**
+ * Debajo de las estrellas: cuánto falta para la siguiente recompensa. Si este
+ * encargo la alcanzó, lo celebra y lleva a abrirla. Así las 3 estrellas importan.
+ */
+@Composable
+private fun ResultRewardLine(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcome) {
+    val d = vm.data
+    val crossed = Rewards.reached(r.totalAfter) > Rewards.reached(r.totalBefore) && vm.rewardsReady > 0
+    val nextIdx = d.rewardsClaimed + vm.rewardsReady
+    val next = Rewards.at(nextIdx)
+    val prev = if (nextIdx == 0) 0 else Rewards.at(nextIdx - 1).stars
+    val f = ((d.totalStars - prev).toFloat() / (next.stars - prev)).coerceIn(0f, 1f)
+    val gained = r.totalAfter - r.totalBefore
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFF16204A))
+            .border(1.5.dp, if (crossed) Workshop.Gold else Color.Transparent, RoundedCornerShape(12.dp)).padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (crossed) {
+            Text(stringResource(R.string.res_reward_ready), color = Workshop.Gold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Pill(stringResource(R.string.res_reward_open), Modifier.fillMaxWidth(), primary = true, glow = true) { vm.showRewards = true }
+        } else {
+            Text(
+                (if (gained > 0) stringResource(R.string.res_stars_gained, gained) + " " else "") +
+                    stringResource(R.string.reward_next_bar, d.totalStars, next.stars),
+                color = Workshop.Text, fontSize = 14.sp,
+            )
+            Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Workshop.Line)) {
+                Box(Modifier.fillMaxWidth(f).height(8.dp).clip(RoundedCornerShape(4.dp)).background(Workshop.Gold))
+            }
+            if (r.stars < 3) Text(stringResource(R.string.res_go_three), color = Workshop.Mist, fontSize = 12.sp)
         }
     }
 }

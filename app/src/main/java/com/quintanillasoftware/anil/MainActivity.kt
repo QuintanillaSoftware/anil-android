@@ -1,14 +1,21 @@
 package com.quintanillasoftware.anil
 
+import android.app.Application
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import com.quintanillasoftware.anil.ads.AdService
 import com.quintanillasoftware.anil.audio.SoundPlayer
 import com.quintanillasoftware.anil.ui.AnilTheme
 import com.quintanillasoftware.anil.ui.AppRoot
+
+/** La aplicación: guarda un único AdService para toda la vida del proceso. */
+class AnilApp : Application() {
+    val ads: AdService by lazy { AdService(this) }
+}
 
 class MainActivity : ComponentActivity() {
     private val vm: GameViewModel by viewModels()
@@ -18,7 +25,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         SoundPlayer.enabled = vm.data.sound
         SoundPlayer.warmUp()
-        setContent { AnilTheme { AppRoot(vm) } }
+        val ads = (application as AnilApp).ads
+        // Nunca se muestra un anuncio al abrir. Si ya hay recompensas alcanzadas,
+        // el video se precarga en silencio (sin aviso de consentimiento: ese solo
+        // aparece cuando el jugador toca "Mira un video").
+        if (vm.data.totalStars >= com.quintanillasoftware.anil.core.Rewards.at(0).stars) {
+            ads.prepare(this, allowConsentForm = false, mutedAds = !vm.data.sound)
+        }
+        setContent { AnilTheme { AppRoot(vm, ads) } }
         if (savedInstanceState == null) handleDebugLink(intent)
     }
 
@@ -39,8 +53,14 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.DEBUG) return
         val data = intent?.data ?: return
         if (data.scheme != "anil" || data.host != "debug") return
+        data.getQueryParameter("progreso")?.toIntOrNull()?.let { n ->
+            vm.debugProgress(n, data.getQueryParameter("reclamadas")?.toIntOrNull() ?: 0, data.getQueryParameter("visto")?.toIntOrNull() ?: n)
+        }
         when (data.getQueryParameter("pantalla")) {
-            "tutorial" -> { vm.screen = Screen.TUTORIAL; return }
+            "tutorial" -> { vm.openIntro(); return }
+            "guia" -> { vm.screen = Screen.GUIDE; return }
+            "recompensas" -> { vm.showRewards = true; vm.screen = Screen.LEVELS; return }
+            "demo" -> { vm.openChapterDemo(data.getQueryParameter("cap")?.toIntOrNull() ?: 0); return }
             "niveles" -> { vm.screen = Screen.LEVELS; return }
             "inicio" -> { vm.screen = Screen.HOME; return }
         }

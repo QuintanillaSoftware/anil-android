@@ -18,10 +18,13 @@ import com.quintanillasoftware.anil.core.FoldLine
 import com.quintanillasoftware.anil.core.Op
 import com.quintanillasoftware.anil.core.Order
 import com.quintanillasoftware.anil.core.Orders
+import com.quintanillasoftware.anil.core.Guide
+import com.quintanillasoftware.anil.core.Rewards
+import com.quintanillasoftware.anil.core.Tutorial
 import com.quintanillasoftware.anil.data.SaveStore
 import java.time.LocalDate
 
-enum class Screen { HOME, LEVELS, GAME, TUTORIAL }
+enum class Screen { HOME, LEVELS, GAME, TUTORIAL, GUIDE }
 enum class Mode { FOLD, TIE, DYE }
 
 /** Una animación de la tela. La pantalla la corre de 0 a 1 y avisa al terminar. */
@@ -38,7 +41,11 @@ sealed interface Anim {
     data class Pause(override val durationMs: Int) : Anim
 }
 
-data class Outcome(val ok: Boolean, val stars: Int, val moves: Int, val par: Int, val mine: List<Int>)
+data class Outcome(
+    val ok: Boolean, val stars: Int, val moves: Int, val par: Int, val mine: List<Int>,
+    /** Estrellas totales antes y después de este encargo (para la barra de recompensas). */
+    val totalBefore: Int = 0, val totalAfter: Int = 0,
+)
 
 const val HINTS_PER_LEVEL = 2
 
@@ -77,6 +84,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     var autoDepth by mutableIntStateOf(0)
 
     fun loadDemo(o: Order) {
+        guideBannerOff = true
         demo = true
         load(0, o)
         guided = false; hintIntro = false; hintsLeft = 0; coachStep = null
@@ -90,6 +98,75 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val r = act(op)
         guided = g
         return r
+    }
+
+    // ---------------------------------------------------------- Guía "Cómo jugar"
+    /** Demostraciones que reproduce el video (índices de Tutorial.EXAMPLES). */
+    var tutorialList by mutableStateOf(Tutorial.INTRO); private set
+    var tutorialStart by mutableIntStateOf(0); private set
+    /** A dónde vuelve el video al salir (portada, guía o el juego). */
+    var tutorialReturn by mutableStateOf(Screen.HOME); private set
+
+    fun chapterOpen(ch: Int) = Guide.CHAPTERS[ch].level <= data.nextLevel
+    val guideNew: Int get() = Guide.CHAPTERS.indices.count { chapterOpen(it) && it !in data.guideSeen }
+
+    fun markChapterSeen(ch: Int) {
+        if (ch !in data.guideSeen) { data = data.copy(guideSeen = data.guideSeen + ch); store.save(data) }
+    }
+
+    /** El primer "Jugar": el video de 4 ejemplos, y luego al nivel 1. */
+    fun openIntro() {
+        tutorialList = Tutorial.INTRO; tutorialStart = 0; tutorialReturn = Screen.HOME
+        screen = Screen.TUTORIAL
+    }
+
+    /** Desde la guía: todas las demostraciones abiertas, empezando por la del capítulo [ch]. */
+    fun openChapterDemo(ch: Int, fromGame: Boolean = false) {
+        val demoIdx = Guide.CHAPTERS[ch].demo
+        markChapterSeen(ch)
+        if (demoIdx < 0) return
+        if (fromGame) {
+            tutorialList = listOf(demoIdx); tutorialStart = 0; tutorialReturn = Screen.GAME
+        } else {
+            val list = Guide.CHAPTERS.indices.filter { chapterOpen(it) && Guide.CHAPTERS[it].demo >= 0 }.map { Guide.CHAPTERS[it].demo }
+            tutorialList = list; tutorialStart = list.indexOf(demoIdx).coerceAtLeast(0); tutorialReturn = Screen.GUIDE
+        }
+        screen = Screen.TUTORIAL
+    }
+
+    /** Capítulo de la guía que se estrena en el nivel que se está jugando (aviso en el juego). */
+    var guideBannerOff by mutableStateOf(false)
+    val guideBanner: Int?
+        get() {
+            if (demo || levelIndex < 0 || guided || guideBannerOff) return null
+            val ch = Guide.newAt(levelIndex)
+            return if (ch >= 0 && ch !in data.guideSeen) ch else null
+        }
+
+    // ---------------------------------------------------------- Recompensas de estrellas
+    var showRewards by mutableStateOf(false)
+    /** Recompensa recién recibida (índice), para la celebración. */
+    var justClaimed by mutableStateOf<Int?>(null)
+    val rewardsReady: Int get() = (Rewards.reached(data.totalStars) - data.rewardsClaimed).coerceAtLeast(0)
+    val decor: Set<Int> get() = Rewards.decorOwned(data.rewardsClaimed)
+
+    /** El jugador vio el video completo: recibe la siguiente recompensa. */
+    fun claimNextReward() {
+        if (rewardsReady <= 0) return
+        val i = data.rewardsClaimed
+        val r = Rewards.at(i)
+        data = data.copy(
+            rewardsClaimed = i + 1,
+            reserveHints = data.reserveHints + if (r.kind == Rewards.Kind.HINTS) r.amount else 0,
+        )
+        store.save(data)
+        justClaimed = i
+        SoundPlayer.play(Sfx.WIN)
+    }
+
+    // ---------------------------------------------------------- Mapa
+    fun markMapSeen() {
+        if (data.mapSeen != data.nextLevel) { data = data.copy(mapSeen = data.nextLevel); store.save(data) }
     }
 
     fun markTutorialSeen() {
@@ -120,7 +197,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /** Usa una pista: muestra con animación el siguiente movimiento del maestro. */
     fun hint() {
         if (busy || outcome != null) return
-        if (!hintIntro && hintsLeft <= 0) { nudge = R.string.hint_none to nowMs(); return }
+        if (!hintIntro && hintsLeft <= 0 && data.reserveHints <= 0) { nudge = R.string.hint_none to nowMs(); return }
         var step = stepOf(cloth)
         if (step == null) {
             // Te desviaste: vuelve al último estado que sí iba por el camino del maestro.
@@ -135,7 +212,11 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         if (step == null) return
-        if (hintIntro) hintIntro = false else hintsLeft--
+        when {
+            hintIntro -> hintIntro = false
+            hintsLeft > 0 -> hintsLeft--
+            else -> { data = data.copy(reserveHints = data.reserveHints - 1); store.save(data) }
+        }
         coachStep = step
         SoundPlayer.play(Sfx.TAP)
     }
@@ -170,6 +251,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             for (op in o.solution) { c = Cloth.apply(c, op)?.first ?: break; add(c) }
         }
         guided = i in 0..1
+        guideBannerOff = false
         hintIntro = i == 2
         hintsLeft = if (i in 0..1) 0 else HINTS_PER_LEVEL
         coachStep = if (guided) 0 else null
@@ -282,7 +364,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         val mine = cloth.shade
         val ok = mine == o.target
         val stars = if (ok) Orders.stars(moves, o.par) else 0
-        outcome = Outcome(ok, stars, moves, o.par, mine)
+        val before = data.totalStars
         if (ok) {
             SoundPlayer.play(Sfx.WIN)
             data = if (levelIndex >= 0) {
@@ -301,6 +383,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             }
             store.save(data)
         } else SoundPlayer.play(Sfx.MISS)
+        outcome = Outcome(ok, stars, moves, o.par, mine, before, data.totalStars)
         opening = false
     }
 
@@ -323,6 +406,17 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     fun onPause() { store.save(data); SoundPlayer.stopAmbient() }
     fun onResume() { if (data.sound) SoundPlayer.startAmbient() }
+
+    /**
+     * Solo en debug (capturas de la CI): progreso de prueba hasta el nivel [n]
+     * (estrellas variadas) con [claimed] recompensas reclamadas y el añil del
+     * mapa en [seen] (para ver la subida).
+     */
+    fun debugProgress(n: Int, claimed: Int, seen: Int) {
+        val st = (0 until n).associateWith { if (it % 7 == 3) 2 else 3 }
+        data = data.copy(nextLevel = n, stars = st, rewardsClaimed = claimed, mapSeen = seen, tutorialSeen = true)
+        store.save(data)
+    }
 
     /**
      * Solo en debug (capturas de la CI): abre el nivel [i] con los primeros

@@ -84,33 +84,27 @@
     <string-array name="tiers">
         <item>Apprentice</item><item>Journeyman</item><item>Dyer</item><item>Master</item><item>Grand master</item>
     </string-array>
-    <string-array name="tut_titles">
-        <item>Example 1 · Simple: fold and dye</item>
-        <item>Example 2 · Vertical fold and turn</item>
-        <item>Example 3 · Diagonal and two shades</item>
-        <item>Example 4 · Advanced: two folds, a cord and a turn</item>
-    </string-array>
-    <string-array name="tut_ex0">
+    <string-array name="tut_d1">
         <item>Swipe down: the top half falls onto the bottom half. That\'s a horizontal fold.</item>
         <item>Drag the cloth into the vat. One row is enough: the dye soaks through both layers.</item>
         <item>Tap “Untie and open”.</item>
         <item>Two matching stripes appear, top and bottom: the fold made them symmetric.</item>
     </string-array>
-    <string-array name="tut_ex1">
+    <string-array name="tut_d2">
         <item>Swipe right: the left half falls onto the right half. That\'s a vertical fold.</item>
         <item>Tap ↻ Turn: the cloth turns a quarter. Turning doesn\'t count as a move.</item>
         <item>Now a different edge is at the bottom. Dip one row.</item>
         <item>Tap “Untie and open”.</item>
         <item>Two vertical stripes, one on each side.</item>
     </string-array>
-    <string-array name="tut_ex2">
+    <string-array name="tut_d5">
         <item>Swipe diagonally: the cloth folds into a triangle.</item>
         <item>Dip three rows: light blue.</item>
         <item>Dip one row again: every dip darkens the blue.</item>
         <item>Tap “Untie and open”.</item>
         <item>A diagonal symmetric design with two shades of blue.</item>
     </string-array>
-    <string-array name="tut_ex3">
+    <string-array name="tut_d7">
         <item>Vertical fold: swipe right.</item>
         <item>Horizontal fold: swipe down. Now there are 4 layers.</item>
         <item>Tie: swipe along the cloth to tie a cord. Where it squeezes, the dye can\'t get in.</item>
@@ -119,5 +113,128 @@
         <item>A short dip darkens just one edge.</item>
         <item>Tap “Untie and open”.</item>
         <item>White stripes from the cord and two shades of blue, repeated on all four parts. Your turn!</item>
+    </string-array>
+    <string name="reward_ready_home">You have a reward! Open it</string>
+    <string name="how_to_play_new">How to play (%1$d new)</string>
+    <string name="map_locked">Finish level %1$d first.</string>
+    <string name="map_bundle_ready">Open it!</string>
+    <string name="map_bundle_done">Opened</string>
+    <string name="reward_ready_bar">A reward is ready! Tap to open it.</string>
+    <string name="reward_next_bar">★ %1$d of %2$d for the next reward.</string>
+    <string name="guide_sub">The workshop guide: one tool at a time.</string>
+    <string name="guide_new">New</string>
+    <string name="guide_locked">Opens when you reach level %1$d.</string>
+    <string name="guide_watch">▶ See how it\'s done</string>
+    <string name="guide_banner">New in the guide: %1$s</string>
+    <string name="guide_banner_go">Show me</string>
+    <string name="rewards_title">Workshop rewards</string>
+    <string name="rewards_sub">Collect stars: each bundle opens with a short video.</string>
+    <string name="reward_hints">Bunch of jiquilite: %1$d hints</string>
+    <string name="reward_hints_desc">Spare hints: used when the level\'s hints run out.</string>
+    <string name="reward_claimed">Received ✓</string>
+    <string name="reward_watch">▶ Watch a video to get it</string>
+    <string name="reward_loading">Loading the video…</string>
+    <string name="reward_after_prev">Open the previous one first.</string>
+    <string name="reward_missing">%1$d ★ to go (opens at %2$d)</string>
+    <string name="reward_no_video">No video available right now. Check your internet and try again: the reward will wait.</string>
+    <string name="reward_closed">You need to watch the whole video to get it. You can try again.</string>
+    <string name="reward_test_ads">Test build: the videos are Google test ads.</string>
+    <string name="close_big_rewards">Close</string>
+    <string name="reward_got">Reward received!</string>
+    <string name="reward_got_hints">+%1$d spare hints. You now have %2$d.</string>
+    <string name="reward_got_decor">%1$s is now in your workshop. Look for it while you play.</string>
+    <string name="reward_great">Great!</string>
+    <string name="hint_btn_reserve">Hint · spare %1$d</string>
+    <string name="res_reward_ready">You collected the stars for a reward!</string>
+    <string name="res_reward_open">Open the reward</string>
+    <string name="res_stars_gained">+%1$d ★.</string>
+    <string name="res_go_three">With 3 stars on every order you reach the next one sooner.</string>
+    <string-array name="places">
+        <item>The jiquilite field</item>
+        <item>The fermenting vats</item>
+        <item>The rinsing river</item>
+        <item>The drying lines</item>
+        <item>The night of the volcanoes</item>
+    </string-array>
+    <string-array name="decor_names">
+        <item>The torogoz</item>
+        <item>The backstrap loom</item>
+        <item>The izote flower</item>
+        <item>The marimba</item>
+    </string-array>
+    <string-array name="decor_desc">
+        <item>El Salvador\'s national bird visits your workshop and swings its tail like a pendulum.</item>
+        <item>A half-woven cloth with indigo stripes hangs on the wall.</item>
+        <item>The national flower, in a clay jar on the shelf.</item>
+        <item>A wooden-key marimba; its keys light up as they play.</item>
+    </string-array>
+    <string-array name="tut_titles">
+        <item>Dye</item>
+        <item>Fold</item>
+        <item>Turn</item>
+        <item>Shades of blue</item>
+        <item>Tie</item>
+        <item>Diagonal fold</item>
+        <item>Dye between folds</item>
+        <item>All together</item>
+    </string-array>
+    <string-array name="tut_d0">
+        <item>Tap “Dye” and drag the cloth into the vat, down to the golden line: two rows.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>What got wet came out green and turned blue in the air. That\'s how indigo oxidizes!</item>
+    </string-array>
+    <string-array name="tut_d3">
+        <item>Dip four rows: they turn light blue.</item>
+        <item>Dip again, just two rows this time: those get darker.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>A gradient: every dip darkens the blue.</item>
+    </string-array>
+    <string-array name="tut_d4">
+        <item>Tap “Tie” and swipe along the cloth: the cord squeezes a column.</item>
+        <item>Dip it all into the vat.</item>
+        <item>Tap “Untie and open”: the cord comes off.</item>
+        <item>Where the cord squeezed, the dye couldn\'t get in: a white stripe.</item>
+    </string-array>
+    <string-array name="tut_d6">
+        <item>Fold down: two layers.</item>
+        <item>Dye one row: both layers take the dye.</item>
+        <item>Fold again, to the right this time: four layers.</item>
+        <item>Dye one more row: the blue adds up where there was some already.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>Two shades spread across the cloth: dyeing between folds makes finer designs.</item>
+    </string-array>
+    <string-array name="guide_titles">
+        <item>Dye</item>
+        <item>Untie and open</item>
+        <item>Fold</item>
+        <item>Turn</item>
+        <item>Hints</item>
+        <item>Stars and par</item>
+        <item>Undo and restart</item>
+        <item>Shades of blue</item>
+        <item>Tie</item>
+        <item>Diagonal fold</item>
+        <item>Star rewards</item>
+        <item>Order of the day</item>
+        <item>Dye between folds</item>
+        <item>All together</item>
+        <item>Challenge: no turning</item>
+    </string-array>
+    <string-array name="guide_bodies">
+        <item>Tap “Dye” and drag the cloth into the vat. The deeper you dip, the more rows take the dye; the golden line shows how far. It comes out green and turns blue in the air, like real indigo.</item>
+        <item>When you think it\'s ready, tap “Untie and open”. The cords come off and the cloth unfolds in reverse. If it matches the order, you did it!</item>
+        <item>Tap “Fold” and swipe over the cloth: sideways, up or down folds it in half. The dye soaks through every layer, so one dip dyes several parts at once.</item>
+        <item>↻ Turn gives the cloth a quarter turn and doesn\'t count as a move. Use it to dip another edge.</item>
+        <item>Each level has 2 hints. Tap “Hint” and a hand shows you the master\'s next step; if you went off track, it takes you back to the last right step. Spare hints you earn with stars are used when the level\'s run out.</item>
+        <item>Par is the master\'s number of moves. Par or less earns 3 stars; up to 2 extra moves, 2; more, 1. Turning is free. Stars open rewards.</item>
+        <item>↶ undoes the last action, a cord too. ↺ starts the order again with fresh cloth.</item>
+        <item>Every dip darkens the blue: light, medium and deep indigo. Dip once deep and once short to make gradients.</item>
+        <item>Tap “Tie” and swipe along the cloth to tie a cord on that row or column. Where it squeezes, the dye can\'t get in and a white stripe stays. Once tied it can\'t be folded: fold first.</item>
+        <item>Swipe diagonally to fold the cloth into a triangle. When opened, the design is diagonally symmetric.</item>
+        <item>Every star counts. Collect the stars each bundle on the map asks for and you open a reward: spare hints or decorations for your workshop, like the torogoz, a backstrap loom, the izote flower and a marimba. You get it by watching a short video.</item>
+        <item>There\'s a new order every day, the same for everyone. Solve it several days in a row to build a streak.</item>
+        <item>You can dye, fold again and dye again. What you dye before folding has fewer layers, which makes finer designs.</item>
+        <item>Big orders combine everything: fold, tie, dye, turn and dye again. Think backwards: picture the cloth when it\'s opened.</item>
+        <item>On some orders the ↻ Turn button is off. You\'ll have to fold differently to bring each edge to the vat.</item>
     </string-array>
 </resources>

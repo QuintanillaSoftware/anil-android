@@ -23,7 +23,7 @@ android {
         // En GitHub cada compilación sube el número solo, para instalar ENCIMA del anterior.
         versionCode = System.getenv("VERSION_CODE")?.toIntOrNull()
             ?: System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()?.plus(100) ?: 2
-        versionName = "0.3.0"   // súbelo en cada entrega
+        versionName = "0.4.0"   // súbelo en cada entrega
     }
 
     // Llave de DEPURACIÓN fija (app/debug.keystore): todos los APK de prueba se
@@ -74,6 +74,9 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    // Videos con recompensa (AdMob Next-Gen, igual que Constelia) y aviso de consentimiento.
+    implementation(libs.ads.mobile.sdk)
+    implementation(libs.ump)
     debugImplementation(libs.androidx.ui.tooling)
 
     testImplementation(libs.junit)

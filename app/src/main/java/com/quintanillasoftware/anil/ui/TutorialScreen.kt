@@ -52,20 +52,25 @@ import kotlinx.coroutines.delay
 fun TutorialScreen(vm: GameViewModel) {
     val app = LocalContext.current.applicationContext as Application
     val demo = remember { GameViewModel(app) }
-    var ex by remember { mutableIntStateOf(0) }
+    val list = vm.tutorialList
+    var ex by remember { mutableIntStateOf(vm.tutorialStart.coerceIn(0, list.size - 1)) }
     var step by remember { mutableIntStateOf(-1) }
     var playing by remember { mutableStateOf(true) }
     var run by remember { mutableIntStateOf(0) }
-    val last = Tutorial.EXAMPLES.size - 1
+    val last = list.size - 1
     fun leave(play: Boolean) {
         vm.markTutorialSeen()
-        if (play) vm.openLevel(vm.data.nextLevel) else vm.screen = Screen.HOME
+        when {
+            vm.tutorialReturn == Screen.GAME -> vm.screen = Screen.GAME
+            play -> vm.openLevel(vm.data.nextLevel)
+            else -> vm.screen = vm.tutorialReturn
+        }
     }
     BackHandler { leave(false) }
 
     LaunchedEffect(ex, run, playing) {
-        val e = Tutorial.EXAMPLES[ex]
-        demo.loadDemo(Tutorial.order(ex))
+        val e = Tutorial.EXAMPLES[list[ex]]
+        demo.loadDemo(Tutorial.order(list[ex]))
         step = -1
         if (!playing) return@LaunchedEffect
         delay(1000)
@@ -106,7 +111,9 @@ fun TutorialScreen(vm: GameViewModel) {
     }
 
     val titles = stringArrayResource(R.array.tut_titles)
-    val captions = stringArrayResource(listOf(R.array.tut_ex0, R.array.tut_ex1, R.array.tut_ex2, R.array.tut_ex3)[ex])
+    val captions = stringArrayResource(
+        listOf(R.array.tut_d0, R.array.tut_d1, R.array.tut_d2, R.array.tut_d3, R.array.tut_d4, R.array.tut_d5, R.array.tut_d6, R.array.tut_d7)[list[ex]],
+    )
     val caption = when {
         step < 0 -> stringResource(R.string.tut_watch)
         else -> captions.getOrElse(step) { "" }
@@ -120,7 +127,7 @@ fun TutorialScreen(vm: GameViewModel) {
                 Pill("‹", Modifier.width(48.dp)) { leave(false) }
                 Column(Modifier.weight(1f).padding(start = 10.dp)) {
                     Text(stringResource(R.string.how_to_play), style = MaterialTheme.typography.titleMedium)
-                    Text(titles[ex], color = Workshop.Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(titles[list[ex]], color = Workshop.Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
                 Text(stringResource(R.string.tut_count, ex + 1, last + 1), color = Workshop.Mist, fontSize = 13.sp)
             }
