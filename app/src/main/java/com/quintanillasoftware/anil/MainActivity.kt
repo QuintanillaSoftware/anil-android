@@ -53,6 +53,7 @@ class MainActivity : ComponentActivity() {
         if (!BuildConfig.DEBUG) return
         val data = intent?.data ?: return
         if (data.scheme != "anil" || data.host != "debug") return
+        vm.showRewards = false; vm.justClaimed = null
         data.getQueryParameter("progreso")?.toIntOrNull()?.let { n ->
             vm.debugProgress(n, data.getQueryParameter("reclamadas")?.toIntOrNull() ?: 0, data.getQueryParameter("visto")?.toIntOrNull() ?: n)
         }
