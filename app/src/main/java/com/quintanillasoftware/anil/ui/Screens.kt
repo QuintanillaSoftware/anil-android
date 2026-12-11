@@ -165,7 +165,7 @@ fun HomeScreen(vm: GameViewModel) {
         val minBottom = (maxHeight - sceneH).coerceAtLeast(0.dp)
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Box(Modifier.fillMaxWidth().height(sceneH)) {
-                HomeScene(showcase, Modifier.fillMaxSize())
+                HomeScene(showcase, Modifier.fillMaxSize(), vm.decor)
                 Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Color.White, fontSize = 56.sp)
                 }

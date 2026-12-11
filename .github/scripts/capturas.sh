@@ -27,8 +27,9 @@ link "anil://debug?progreso=40&reclamadas=3&pantalla=guia"; shot 10-guia 3
 adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 20 / 100)) 400; shot 11-guia-abajo 2
 link "anil://debug?pantalla=demo&cap=8"; shot 12-guia-amarrar 4
 shot 13-guia-amarrar-abierta 6
-# Taller con todos los adornos ganados.
-link "anil://debug?progreso=60&reclamadas=8&nivel=61&modo=doblar"; shot 14-taller-adornos 3
+# Patio y taller con todos los adornos ganados.
+link "anil://debug?progreso=60&reclamadas=8&pantalla=inicio"; shot 14-patio-adornos 3
+link "anil://debug?progreso=60&reclamadas=8&nivel=61&modo=doblar"; shot 14b-taller-adornos 3
 # Aviso de herramienta nueva en el nivel 5.
 link "anil://debug?progreso=4&nivel=5"; shot 15-aviso-guia 2
 # Resultado que alcanza la primera recompensa.

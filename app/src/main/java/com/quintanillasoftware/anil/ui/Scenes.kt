@@ -144,12 +144,12 @@ fun DrawScope.drawWorkshop(now: Long, decor: Set<Int> = emptySet()) {
  * recién teñidas en el lazo, y la tina con su flor cobriza.
  */
 @Composable
-fun HomeScene(cloths: List<Order>, modifier: Modifier) {
+fun HomeScene(cloths: List<Order>, modifier: Modifier, decor: Set<Int> = emptySet()) {
     val clock = rememberFrameClock()
-    Canvas(modifier) { drawHome(clock.value, cloths) }
+    Canvas(modifier) { drawHome(clock.value, cloths, decor) }
 }
 
-private fun DrawScope.drawHome(now: Long, cloths: List<Order>) {
+private fun DrawScope.drawHome(now: Long, cloths: List<Order>, decor: Set<Int> = emptySet()) {
     val w = size.width
     val h = size.height
     val t = now / 1000f
@@ -246,4 +246,9 @@ private fun DrawScope.drawHome(now: Long, cloths: List<Order>) {
             drawOval(Color(0xFF4F8A3A), Offset(x - 7f, y - 3f), Size(14f, 6f))
         }
     }
+    // Adornos ganados con estrellas: el patio del obraje se va llenando.
+    if (3 in decor) drawMarimba(Offset(w * 0.16f, h * 0.80f), minOf(w, h) * 0.07f, now)
+    if (2 in decor) drawIzote(Offset(w * 0.86f, h * 0.80f), minOf(w, h) * 0.07f, now)
+    if (1 in decor) drawTelar(Offset(w * 0.09f, h * 0.62f), minOf(w, h) * 0.06f, now)
+    if (0 in decor) drawTorogoz(Offset(w * 0.954f, ly - 10f - minOf(w, h) * 0.045f * 0.85f), minOf(w, h) * 0.045f, now)
 }

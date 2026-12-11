@@ -141,7 +141,7 @@
     <string name="close_big_rewards">Cerrar</string>
     <string name="reward_got">¡Recompensa recibida!</string>
     <string name="reward_got_hints">+%1$d pistas de reserva. Ahora tienes %2$d.</string>
-    <string name="reward_got_decor">%1$s ya está en tu taller. Búscalo cuando juegues.</string>
+    <string name="reward_got_decor">%1$s ya está en tu obraje: búscalo en el patio de la portada y en el taller.</string>
     <string name="reward_great">¡Qué bien!</string>
     <string name="hint_btn_reserve">Pista · reserva %1$d</string>
     <string name="res_reward_ready">¡Juntaste las estrellas de una recompensa!</string>
