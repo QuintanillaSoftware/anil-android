@@ -1,9 +1,25 @@
 # Añil: Doblar, amarrar y teñir
 
-Puzle de teñido con añil para Android de **Quintanilla Software** (El Salvador).
+Puzzle de teñido con añil para Android de **Quintanilla Software** (El Salvador).
 Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
+
+## Novedades de la v0.4.0 (portada viva, mapa de la cinta, guía completa y recompensas)
+
+- **La tina por dentro, en la mitad de abajo de la portada.** Al abrir el juego el añil **sube como un refresco servido**: burbujas en hilera y una corona de espuma cobriza (la "flor" del añil) que se infla y luego se asienta. Después la tina respira: el nivel sube y baja, cada 11 segundos **fermenta** (más burbujas y la flor se esponja), nubes de tinte giran despacio, rayos de luz entran por la superficie, **hojas de jiquilite se hunden soltando su azul** y una **tira de manta baja, se hunde, sale verde y se oxida a azul** con sus gotas. Si tocas el líquido hace onda y suelta burbujas. Los botones son sólidos y los textos pequeños llevan un fondo suave, así todo se lee siempre.
+- **El mapa de niveles es "la cinta del tintorero".** Los niveles están cosidos sobre una cinta de manta que sube serpenteando por los lugares del oficio, cada página con su luz del día: **el campo de jiquilite** (mañana, matas y mariposas), **las pilas de fermento** (tanques que burbujean), **el río del enjuague** (corriente y piedras), **el tendedero del obraje** (atardecer, telas al viento) y **la noche de los volcanes** (estrellas, fumarolas y luciérnagas). Cada lugar empieza con su letrero de madera.
+  - **El añil sube por la cinta conforme avanzas:** al volver de un nivel ganado, el tinte trepa hasta el siguiente botón, la punta sale verde y se vuelve azul, y un brillo recorre lo ya teñido.
+  - Cada nivel ganado muestra **la tela que teñiste** (un muestrario de tus encargos) con sus estrellas. El nivel que toca es tela cruda con borde dorado y **una aguja que cose**. Los cerrados son **botones de madera** cosidos a la cinta. Los retos "sin girar" llevan una etiqueta de barro.
+  - Al tocar un nivel, la tela se hunde y se abre; si está cerrado, el botón tiembla y te dice cuál terminar. Arriba, la página siguiente espera **envuelta y amarrada**.
+- **"Cómo jugar" es ahora la guía del taller:** 15 capítulos, uno por herramienta, cada uno con su dibujo animado: teñir, desatar y abrir, doblar, girar, pistas, estrellas y par, deshacer y reiniciar, tonos de azul, amarrar, doblez en diagonal, recompensas, encargo del día, teñir entre dobleces, todo junto y reto sin girar. **Se van abriendo** al llegar al nivel donde la herramienta empieza a importar, los nuevos se marcan, y 8 de ellos tienen **video** (la mano lo hace por ti; el video recorre todos los que tengas abiertos). Cuando un nivel estrena herramienta, arriba aparece "Nuevo en la guía: amarrar · Ver cómo", y al terminar el video vuelves al mismo nivel.
+- **Las estrellas sirven para algo: recompensas del taller.** Cada cierta cantidad de estrellas se abre un **fardo** (en el mapa, a un lado de la cinta). Se recibe al **ver un video corto**:
+  - 9 ★ manojo de jiquilite (2 pistas de reserva) · 21 ★ **el torogoz** · 36 ★ 3 pistas · 54 ★ **telar de cintura** · 75 ★ 3 pistas · 99 ★ **flor de izote** · 126 ★ 4 pistas · 156 ★ **marimba** · 189 ★ 4 pistas · y luego 5 pistas cada 45 ★.
+  - Los adornos aparecen en el patio de la portada y en el taller, y se mueven: el torogoz mueve la cola como péndulo, la lanzadera del telar va y viene, el izote se mece y las teclas de la marimba se encienden.
+  - Las **pistas de reserva** se usan cuando se acaban las 2 del nivel ("Pista · reserva 3").
+  - Para motivar las 3 estrellas: al ganar, la tarjeta muestra cuánto falta para la siguiente recompensa, y si la alcanzaste te lleva a abrirla. El mapa tiene abajo la barra de estrellas, y la portada avisa "¡Tienes una recompensa!".
+- **Anuncios:** Añil no tenía anuncios. Se agregó el mismo SDK de Constelia (AdMob Next-Gen y aviso de consentimiento UMP), **solo con videos con recompensa** y solo cuando el jugador toca "Mira un video". Usa los **IDs de prueba de Google** (en `ads/AdService.kt` y en `AndroidManifest.xml`): hay que cambiarlos por los de la cuenta de AdMob antes de publicar. Sin internet no hay video y la recompensa espera.
+- La CI también compila las ramas de trabajo (`claude/...`) y deja el APK en la rama `apk-pruebas`; `apk` sigue siendo solo de `main`.
 
 ## Novedades de la v0.3.0 (taller, video tutorial y niveles sin fin)
 
