@@ -21,6 +21,7 @@ import com.quintanillasoftware.anil.core.Orders
 import com.quintanillasoftware.anil.core.Guide
 import com.quintanillasoftware.anil.core.Rewards
 import com.quintanillasoftware.anil.core.Tutorial
+import com.quintanillasoftware.anil.core.TieLine
 import com.quintanillasoftware.anil.data.SaveStore
 import java.time.LocalDate
 
@@ -48,6 +49,8 @@ data class Outcome(
 )
 
 const val HINTS_PER_LEVEL = 2
+/** Hasta qué nivel se ve la línea punteada de dónde va cada cordón. */
+const val TIE_GUIDE_LEVELS = 15
 
 /** Reloj de las animaciones (el mismo que usa Compose para cada cuadro). */
 fun nowMs(): Long = System.nanoTime() / 1_000_000
@@ -189,6 +192,20 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     val coachOpen: Boolean get() = coachStep != null && coachOp == null
 
     private fun stepOf(c: ClothState): Int? = path.indices.lastOrNull { path[it] == c }
+
+    /**
+     * Primeros niveles: dónde van los cordones que faltan (o que quedaron en otro hilo).
+     * Se busca el paso de la solución con la misma tela doblada y teñida, sin mirar los cordones.
+     */
+    val tieGuides: List<TieLine>
+        get() {
+            if (levelIndex !in 0 until TIE_GUIDE_LEVELS || guided || hintIntro || mode != Mode.TIE || opening || outcome != null || demo) return emptyList()
+            val c = cloth
+            val j = path.indices.lastOrNull { path[it].stacks == c.stacks && path[it].shade == c.shade } ?: return emptyList()
+            val want = path[j].ties.toMutableSet()
+            (order?.solution?.getOrNull(j) as? Op.Tie)?.let { want += it.line }
+            return want.filter { it !in c.ties }
+        }
 
     private fun refreshCoach() {
         coachStep = if (guided) stepOf(cloth) ?: coachStep else null

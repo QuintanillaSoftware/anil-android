@@ -5,6 +5,17 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.6.2 (amarre preciso, segunda vuelta)
+
+- **La tela ya no se mece en el modo Amarrar.** Ese vaivén torcía un poco la tela y hacía que el cordón cayera un hilo más arriba o más abajo de donde ponías el dedo. Ahora, con Amarrar elegido, la tela queda quieta y derecha.
+- **Se ven las líneas gruesas de cada fila y columna** mientras amarras, así sabes exactamente entre qué líneas cae el cordón.
+- **Primeros niveles (1 al 15): línea punteada dorada donde va cada cordón.** Si pusiste uno en otro hilo, la línea sigue marcando el lugar correcto para que lo arrastres ahí.
+- **Mover un cordón es más fácil y exacto:**
+  - Se agarra tocando **cualquier parte de su fila** (o columna), no solo la cuerda.
+  - Si mueves el dedo de lado a lado del cordón, lo corres; si deslizas a lo largo, haces un cordón nuevo (así puedes cruzar uno sobre otro).
+  - El cordón **va siempre al hilo que queda bajo el dedo**, sin quedar a medias entre dos hilos y sin saltarse ninguno: vibra en cada hilo que pasa.
+  - **Flechas doradas a los dos lados** de la tela marcan el hilo donde caerá, aunque el dedo tape el cordón.
+
 ## Novedades de la v0.6.1 (fondo vivo en Acerca de)
 
 - **Acerca de tiene un fondo animado del añil**, elegante y en voz baja para que todo se lea: nubes de tinte que giran despacio en el agua índigo; franjas diagonales que ondulan como el **arashi** (tela amarrada en palo); **gotas de añil que caen y florecen** en anillos y rayos blancos como el amarrado **kumo**, y se apagan; **dos hilos dorados** que se tejen de lado a lado con un brillo que los recorre; **hojas de jiquilite** que bajan girando y pasan de verde a azul; y abajo la **superficie de la tina** con ondas, la flor cobriza y burbujas que suben. El fondo se corre un poco al desplazar la página (paralaje). No cambia nada más del juego.

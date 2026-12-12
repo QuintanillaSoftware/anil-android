@@ -35,6 +35,8 @@ adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 15 / 100)) 300; shot 05-a
 link "anil://debug?pantalla=privacidad"; shot 06-privacidad 3
 adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 20 / 100)) 400; shot 07-privacidad-abajo 2
 
+# Amarre, primeros niveles: línea punteada donde va el cordón.
+link "anil://debug?progreso=4&nivel=5&modo=amarrar"; shot 07b-amarre-guia 3
 # Amarre: nivel 5 con su cordón puesto en la columna 2.
 adb logcat -c
 link "anil://debug?progreso=4&nivel=5&pasos=1&modo=amarrar"; shot 08-amarre-puesto 3

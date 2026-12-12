@@ -144,77 +144,59 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
                 val start = down.position
                 var pos = start
                 if (vm.mode == Mode.TIE) {
-                    // ---- Amarrar: el hilo lo decide donde se apoya el dedo, no el centro del gesto.
+                    // ---- Amarrar. La tela está quieta en este modo (no se mece), así el hilo bajo el dedo es exacto.
                     val c = camOf(vm.cloth.stacks)
                     val b = vm.cloth.box
                     val fx = c.cx + (start.x - geo.w / 2) / geo.cs
                     val fy = c.by - (geo.surf - geo.gap - start.y) / geo.cs
-                    val grabR = (16.dp.toPx() / geo.cs).coerceIn(0.36f, 0.5f)
+                    // ¿Tocó la fila (o columna) de un cordón? Toda su franja sirve para agarrarlo.
                     val grab = if (vm.guided || vm.hintIntro) null else vm.cloth.ties.mapNotNull { t ->
                         val along = if (t.axis == Axis.ROW) fx else fy
-                        val lo = (if (t.axis == Axis.ROW) b.x0 else b.y0) - 0.9f
-                        val hi = (if (t.axis == Axis.ROW) b.x1 else b.y1) + 1.9f
+                        val lo = (if (t.axis == Axis.ROW) b.x0 else b.y0) - 1f
+                        val hi = (if (t.axis == Axis.ROW) b.x1 else b.y1) + 2f
                         val across = if (t.axis == Axis.ROW) fy else fx
                         val d = abs(across - (t.v + 0.5f))
-                        if (along in lo..hi && d < grabR) t to d else null
+                        if (along in lo..hi && d < 0.5f) t to d else null
                     }.minByOrNull { it.second }?.first
-                    if (grab != null) {
-                        // Agarró un cordón: lo sigue al dedo, a la velocidad del dedo, y cae hilo por hilo.
-                        val row = grab.axis == Axis.ROW
-                        val lo = if (row) b.y0 else b.x0
-                        val hi = if (row) b.y1 else b.x1
-                        val others = vm.cloth.ties.filter { it != grab && it.axis == grab.axis }.map { it.v }.toSet()
-                        var target = grab.v
-                        var off = 0f
-                        tieDrag = TieDrag(grab, 0f, target)
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        while (true) {
-                            val ev = awaitPointerEvent()
-                            val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
-                            pos = ch.position
-                            val raw = (if (row) pos.y - start.y else pos.x - start.x) / geo.cs
-                            off = raw.coerceIn((lo - grab.v).toFloat(), (hi - grab.v).toFloat())
-                            val snap = (grab.v + off).roundToInt().coerceIn(lo, hi)
-                            if (snap != target && snap !in others) {
-                                target = snap
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            }
-                            tieDrag = TieDrag(grab, off, target)
-                            ch.consume()
-                            if (!ch.pressed) break
-                        }
-                        val to = TieLine(grab.axis, target)
-                        if (to != grab && vm.act(Op.MoveTie(grab, to))) {
-                            // Se acomoda suave en su hilo.
-                            val rest = grab.v + off - target
-                            tieDrag = TieDrag(to, rest, target)
-                            scope.launch {
-                                animate(rest, 0f, animationSpec = tween(140)) { v, _ -> tieDrag = TieDrag(to, v, target) }
-                                tieDrag = null
-                            }
-                        } else {
-                            scope.launch {
-                                animate(off, 0f, animationSpec = tween(180)) { v, _ -> tieDrag = TieDrag(grab, v, grab.v) }
-                                tieDrag = null
-                            }
-                        }
-                        return@awaitEachGesture
-                    }
-                    // Cordón nuevo: se ve antes de soltar, en el hilo exacto bajo el dedo.
+                    if (grab != null) tieDrag = TieDrag(grab, 0f, grab.v)
                     fun clampIn(f: Float, a: Int, z: Int) = when {
-                        f < a && f > a - 0.6f -> a + 0.01f
-                        f >= z + 1 && f < z + 1.6f -> z + 0.99f
+                        f < a && f > a - 0.7f -> a + 0.01f
+                        f >= z + 1 && f < z + 1.7f -> z + 0.99f
                         else -> f
                     }
                     val rowV = floor(clampIn(fy, b.y0, b.y1)).toInt()
                     val colV = floor(clampIn(fx, b.x0, b.x1)).toInt()
+                    val decide = 7.dp.toPx()
+                    var dragging = false
+                    var placing = false
+                    var target = grab?.v ?: 0
                     var line: TieLine? = null
+                    val others = grab?.let { g -> vm.cloth.ties.filter { it != g && it.axis == g.axis }.map { it.v }.toSet() } ?: emptySet()
                     while (true) {
                         val ev = awaitPointerEvent()
                         val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
                         pos = ch.position
                         val dx = abs(pos.x - start.x); val dy = abs(pos.y - start.y)
-                        if (maxOf(dx, dy) >= 10.dp.toPx()) {
+                        if (!dragging && !placing && maxOf(dx, dy) >= decide) {
+                            // Mover de lado a lado del cordón lo corre; deslizar a lo largo es un cordón nuevo.
+                            val perp = grab != null && (if (grab.axis == Axis.ROW) dy > dx else dx > dy)
+                            if (perp) { dragging = true; haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
+                            else { placing = true; tieDrag = null }
+                        }
+                        if (dragging && grab != null) {
+                            // El cordón va al hilo que queda bajo el dedo, uno por uno y sin saltos.
+                            val row = grab.axis == Axis.ROW
+                            val lo = if (row) b.y0 else b.x0
+                            val hi = if (row) b.y1 else b.x1
+                            val raw = (if (row) pos.y - start.y else pos.x - start.x) / geo.cs
+                            val want = floor(grab.v + 0.5f + raw).toInt().coerceIn(lo, hi)
+                            if (want != target && want !in others) {
+                                val step = if (want > target) 1 else -1
+                                var v = target
+                                while (v != want) { v += step; if (v !in others) { target = v; haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) } }
+                            }
+                            tieDrag = TieDrag(grab, (target - grab.v).toFloat(), target)
+                        } else if (placing) {
                             val l = if (dx >= dy) TieLine(Axis.ROW, rowV) else TieLine(Axis.COL, colV)
                             if (l != line) { line = l; haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
                             tiePreview = line
@@ -223,9 +205,15 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
                         if (!ch.pressed) break
                     }
                     tiePreview = null
+                    tieDrag = null
+                    if (dragging && grab != null) {
+                        val to = TieLine(grab.axis, target)
+                        if (to != grab && vm.act(Op.MoveTie(grab, to))) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        return@awaitEachGesture
+                    }
                     val far = maxOf(abs(pos.x - start.x), abs(pos.y - start.y)) >= 22.dp.toPx()
                     val l = line
-                    if (l != null && far && vm.act(Op.Tie(l))) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    if (placing && l != null && far && vm.act(Op.Tie(l))) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     return@awaitEachGesture
                 }
                 val dyeing = vm.mode == Mode.DYE
@@ -409,14 +397,40 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
 
         fun drawTies(c: Cam, alpha: Float) {
             val td = tieDrag
+            if (vm.mode == Mode.TIE && vm.anim == null && !vm.opening) {
+                val b = vm.cloth.box
+                // Las líneas gruesas de la tela: el borde de cada fila y columna, para saber dónde cae el cordón.
+                val grid = Color(0x59503A22)
+                for (y in b.y0..b.y1 + 1) drawLine(grid, scr(c, b.x0.toFloat(), y.toFloat()), scr(c, b.x1 + 1f, y.toFloat()), 2f)
+                for (x in b.x0..b.x1 + 1) drawLine(grid, scr(c, x.toFloat(), b.y0.toFloat()), scr(c, x.toFloat(), b.y1 + 1f), 2f)
+                // Primeros niveles: línea punteada donde va el cordón.
+                for (g in vm.tieGuides) {
+                    val (p, q) = if (g.axis == Axis.ROW) scr(c, b.x0 - 0.25f, g.v + 0.5f) to scr(c, b.x1 + 1.25f, g.v + 0.5f)
+                    else scr(c, g.v + 0.5f, b.y0 - 0.25f) to scr(c, g.v + 0.5f, b.y1 + 1.25f)
+                    drawLine(Workshop.Gold.copy(alpha = 0.55f + 0.35f * sin(now / 260f)), p, q, maxOf(3f, cs * 0.1f), StrokeCap.Round,
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(16f, 12f), (now % 1200L) / 1200f * 28f))
+                }
+            }
             for (t in vm.cloth.ties) {
                 if (td != null && t == td.from) continue
                 drawCord(c, t.axis, t.v + 0.5f, alpha)
             }
             if (td != null && (td.from in vm.cloth.ties)) {
-                val moving = td.from.v != td.to || td.off != 0f
-                if (moving) drawLineMark(c, TieLine(td.from.axis, td.to), true)
+                drawLineMark(c, TieLine(td.from.axis, td.to), true)
                 drawCord(c, td.from.axis, td.from.v + td.off + 0.5f, alpha, lifted = true)
+                // Flechas a los dos lados: se ven aunque el dedo tape el cordón.
+                val b = vm.cloth.box
+                val k = cs * 0.32f
+                val ends = if (td.from.axis == Axis.ROW) listOf(scr(c, b.x0 - 0.55f, td.to + 0.5f) to 1f, scr(c, b.x1 + 1.55f, td.to + 0.5f) to -1f)
+                else listOf(scr(c, td.to + 0.5f, b.y0 - 0.55f) to 1f, scr(c, td.to + 0.5f, b.y1 + 1.55f) to -1f)
+                for ((pt, sg) in ends) {
+                    val tri = Path().apply {
+                        if (td.from.axis == Axis.ROW) { moveTo(pt.x + sg * k, pt.y); lineTo(pt.x - sg * k * 0.4f, pt.y - k); lineTo(pt.x - sg * k * 0.4f, pt.y + k) }
+                        else { moveTo(pt.x, pt.y + sg * k); lineTo(pt.x - k, pt.y - sg * k * 0.4f); lineTo(pt.x + k, pt.y - sg * k * 0.4f) }
+                        close()
+                    }
+                    drawPath(tri, Workshop.Gold)
+                }
             }
             tiePreview?.let { l ->
                 val b = vm.cloth.box
@@ -427,7 +441,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
 
         val an = vm.anim
         val e = ease(progress.value)
-        val sway = if (an == null && drag == 0f && !vm.opening) sin(now / 1300f) * 1.1f else 0f
+        val sway = if (an == null && drag == 0f && !vm.opening && vm.mode != Mode.TIE) sin(now / 1300f) * 1.1f else 0f
         val camNow = camOf(vm.cloth.stacks)
         val topPivot = scr(camNow, camNow.cx, camNow.by - camNow.h)
         rotate(sway, topPivot) {
