@@ -24,7 +24,7 @@
     <string name="tut_1">Doblar: desliza el dedo hacia abajo sobre la tela. El tinte atraviesa todas las capas.</string>
     <string name="tut_2">↻ Girar no cuenta como movida: sirve para teñir otro borde.</string>
     <string name="tut_3">Cada inmersión oscurece el azul. Hunde más o menos para lograr degradados.</string>
-    <string name="tut_4">Amarrar: desliza a lo largo de la tela para atar un cordón. Donde aprieta, el tinte no entra. Amarrada ya no se puede doblar.</string>
+    <string name="tut_4">Amarrar: apoya el dedo en la fila o columna y desliza a lo largo para atar un cordón; arrástralo para moverlo. Donde aprieta, el tinte no entra. Amarrada ya no se puede doblar.</string>
     <string name="tut_5">Desliza en diagonal para doblar la tela en triángulo.</string>
     <string name="nudge_tied">Ya está amarrada: no se puede doblar. Tiñe, o deshaz el cordón con ↶.</string>
     <string name="nudge_fold">Ese doblez no se puede ahora.</string>

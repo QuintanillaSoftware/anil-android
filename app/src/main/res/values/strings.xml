@@ -25,7 +25,7 @@
     <string name="tut_1">Fold: swipe down over the cloth. The dye soaks through every layer.</string>
     <string name="tut_2">↻ Turn is free: use it to dye another edge.</string>
     <string name="tut_3">Every dip darkens the blue. Dip deeper or shallower to make gradients.</string>
-    <string name="tut_4">Tie: swipe along the cloth to tie a cord. Where it squeezes, the dye can\'t get in. Once tied, it can\'t be folded.</string>
+    <string name="tut_4">Tie: put your finger on the row or column and swipe along it to tie a cord; drag it to move it. Where it squeezes, the dye can\'t get in. Once tied, it can\'t be folded.</string>
     <string name="tut_5">Swipe diagonally to fold the cloth into a triangle.</string>
     <string name="nudge_tied">It\'s already tied, so it can\'t be folded. Dye it, or undo the cord with ↶.</string>
     <string name="nudge_fold">That fold isn\'t possible right now.</string>

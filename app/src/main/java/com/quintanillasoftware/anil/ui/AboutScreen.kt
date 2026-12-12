@@ -245,8 +245,8 @@ private fun BrandText(text: String, modifier: Modifier = Modifier, alpha: Float 
 @Composable
 private fun BrandLink(text: String, onClick: () -> Unit) {
     Text(
-        text, fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, color = Studio.LimaVector, maxLines = 1,
-        modifier = Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 12.dp),
+        text, fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Studio.LimaVector, textAlign = TextAlign.Center,
+        modifier = Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(horizontal = 4.dp, vertical = 12.dp),
     )
 }
 
