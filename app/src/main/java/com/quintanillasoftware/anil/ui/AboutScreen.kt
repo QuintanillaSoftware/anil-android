@@ -3,7 +3,6 @@ package com.quintanillasoftware.anil.ui
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -36,9 +35,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -96,19 +94,13 @@ fun AboutScreen(vm: GameViewModel, ads: AdService, scroll: ScrollState) {
             Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // --- El juego: un paño que se mece con un cordón y su franja blanca.
-            Canvas(Modifier.size(84.dp)) {
-                val t = clock.value / 1000f
-                val s = size.width * 0.62f
-                val tl = Offset((size.width - s) / 2 + sin(t * 1.3f) * 2f, (size.height - s) / 2)
-                for (i in 0 until 4) for (j in 0 until 4) {
-                    val shade = if (j == 1) 0 else if ((i + j) % 2 == 0) 3 else 2
-                    drawRect(Indigo.shades[shade], tl + Offset(i * s / 4, j * s / 4), Size(s / 4 + 0.5f, s / 4 + 0.5f))
-                }
-                drawLine(Workshop.Cord, tl + Offset(-6f, s * 0.375f), tl + Offset(s + 6f, s * 0.375f), 7f)
-                drawLine(Workshop.CordLight, tl + Offset(-6f, s * 0.375f), tl + Offset(s + 6f, s * 0.375f), 2f)
-            }
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Color.White, fontSize = 44.sp)
+            // --- El juego: su logo «Tela en la tina» y el nombre teñido a medias.
+            Image(
+                painterResource(R.drawable.logo_anil), contentDescription = null,
+                modifier = Modifier.size(92.dp).graphicsLayer { rotationZ = sin(clock.value / 1000f * 1.3f) * 2f },
+            )
+            Spacer(Modifier.height(6.dp))
+            AnilWordmark(46.sp)
             Text(stringResource(R.string.tagline), color = Workshop.Gold, fontSize = 16.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(6.dp))
             Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), color = Workshop.Mist, fontSize = 14.sp)

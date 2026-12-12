@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icono: tela de algodón teñida de añil por dobleces, con la franja blanca de un amarre y el cordón. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#F1E9D8" android:pathData="M34,32 L74,32 L74,76 L34,76 Z"/>
-    <path android:fillColor="#223A80" android:pathData="M34,32 L74,32 L74,41 L34,41 Z"/>
-    <path android:fillColor="#4D72B9" android:pathData="M34,41 L74,41 L74,48 L34,48 Z"/>
-    <path android:fillColor="#4D72B9" android:pathData="M34,60 L74,60 L74,67 L34,67 Z"/>
-    <path android:fillColor="#223A80" android:pathData="M34,67 L74,67 L74,76 L34,76 Z"/>
-    <path android:fillColor="#93B6DE" android:pathData="M34,48 L50,48 L50,60 L34,60 Z M58,48 L74,48 L74,60 L58,60 Z"/>
-    <path android:strokeColor="#C8955A" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M54,28 L54,80"/>
-    <path android:strokeColor="#C8955A" android:strokeWidth="2.2" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M54,80 Q50,86 52,90 M54,80 Q58,86 57,91"/>
-    <path android:fillColor="#F0B43C" android:pathData="M51,26 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+<!-- Logo «Tela en la tina»: la tela colgada, teñida a medias en la tina, con la franja blanca del amarre y su moño. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.84" android:scaleY="0.84" android:translateX="12" android:translateY="7">
+        <path android:strokeColor="#8A5A2E" android:strokeWidth="1.6" android:fillColor="#00000000"
+            android:pathData="M-40,16 Q50,30 140,16"/>
+        <group>
+            <clip-path android:pathData="M24,24 L76,24 L77,86 Q50,90 23,86 Z"/>
+            <path android:fillColor="#FFF6E6" android:pathData="M20,20 L80,20 L80,92 L20,92 Z"/>
+            <path android:pathData="M20,47 Q30,43 40,47 T60,47 T80,46 L80,95 L20,95 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="47" android:endX="0" android:endY="90"><item android:offset="0" android:color="#FF3F63B0"/><item android:offset="1" android:color="#FF16215A"/></gradient></aapt:attr></path>
+            <path android:fillColor="#C9DBF0" android:pathData="M20,64 Q50,61 80,64 L80,72 Q50,69 20,72 Z"/>
+            <path android:fillColor="#FFF6E6" android:pathData="M20,66.5 Q50,63.5 80,66.5 L80,69.5 Q50,66.5 20,69.5 Z"/>
+        </group>
+        <path android:strokeColor="#B9814A" android:strokeWidth="3.2" android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M18,67.5 Q50,63.2 82,67.5"/>
+        <path android:fillColor="#B9814A" android:strokeColor="#8A5A2E" android:strokeWidth="0.8"
+            android:pathData="M50,65.3 q-9,-8 -11,-1 q2,6 11,1z M50,65.3 q9,-8 11,-1 q-2,6 -11,1z"/>
+        <path android:strokeColor="#B9814A" android:strokeWidth="2.4" android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M49,66 q-3,7 -6,11 M51,66 q3,7 7,10"/>
+        <path android:fillColor="#8A5A2E" android:pathData="M47.4,65.6 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"/>
+        <path android:fillColor="#F2B33D" android:strokeColor="#C98A1E" android:strokeWidth="0.8"
+            android:pathData="M32,18 L34,18 Q36,18 36,20 L36,28 Q36,30 34,30 L32,30 Q30,30 30,28 L30,20 Q30,18 32,18 Z M66,18 L68,18 Q70,18 70,20 L70,28 Q70,30 68,30 L66,30 Q64,30 64,28 L64,20 Q64,18 66,18 Z"/>
+    </group>
 </vector>

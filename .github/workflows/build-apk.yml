@@ -64,6 +64,7 @@ jobs:
             adb shell pidof com.quintanillasoftware.anil || (echo "LA APP SE CERRÓ AL ABRIR" && adb logcat -d | grep -iE "anil|AndroidRuntime" | tail -60 && exit 1)
             test ! -s crash.txt || (echo "HUBO UN CIERRE INESPERADO" && exit 1)
             bash .github/scripts/capturas.sh || true
+            if git log -1 --format=%B | grep -q "\[video\]"; then bash .github/scripts/video.sh || true; fi
             adb logcat -d -b crash > crash2.txt || true
             cat crash2.txt
             adb shell pidof com.quintanillasoftware.anil || (echo "LA APP SE CERRÓ DURANTE EL RECORRIDO" && adb logcat -d | grep -iE "anil|AndroidRuntime" | tail -60 && exit 1)
@@ -89,6 +90,16 @@ jobs:
           DEST=apk; [ "${GITHUB_REF_NAME}" = "main" ] || DEST=apk-pruebas
           git branch -m "$DEST"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$DEST"
+      # Clips para el video promocional (solo si el commit dice [video]).
+      - name: Publicar los clips en la rama "clips-anil"
+        if: hashFiles('clips/*.mp4') != ''
+        run: |
+          mkdir /tmp/clips && cp clips/*.mp4 /tmp/clips/ && cd /tmp/clips
+          git init -q -b clips-anil
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add . && git commit -qm "Clips de Añil v${VN} (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" clips-anil
       # Si algo falla, los registros quedan en la rama "ci-log" (para revisarlos sin entrar a Actions).
       - name: Guardar registros del fallo
         if: failure()

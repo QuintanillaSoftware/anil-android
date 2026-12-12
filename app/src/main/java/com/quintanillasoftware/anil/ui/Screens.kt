@@ -177,7 +177,7 @@ fun HomeScreen(vm: GameViewModel) {
             Box(Modifier.fillMaxWidth().height(sceneH)) {
                 HomeScene(showcase, Modifier.fillMaxSize(), vm.decor)
                 Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Color.White, fontSize = 56.sp)
+                    AnilWordmark(60.sp)
                 }
             }
             // La mitad de abajo es la tina por dentro: el añil sube, burbujea y fermenta.
