@@ -1,0 +1,58 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+
+> Task :core:test
+
+ClothTest > everyDirectionKeepsAllCells PASSED
+
+ClothTest > tieResistsDye PASSED
+
+ClothTest > shadeCapsAtThree PASSED
+
+ClothTest > foldStacksAllLayersAndUnfoldKeepsCells PASSED
+
+ClothTest > oddWidthFoldsSmallerHalfOnTop PASSED
+
+ClothTest > foldDownThenDipDyesBothEdges PASSED
+
+ClothTest > tiedClothCannotFold PASSED
+
+ClothTest > diagonalFoldIsSymmetric PASSED
+
+ClothTest > dipFromBottom PASSED
+
+ClothTest > rotateThenDipDyesASide PASSED
+
+OrdersTest > tutorialExamplesWork PASSED
+
+OrdersTest > levelsAreDeterministicAndGrow PASSED
+
+OrdersTest > guideChaptersPointToDemos PASSED
+
+OrdersTest > deepLevelsStayValid PASSED
+
+OrdersTest > generatedLevelsAreSolvableAndTight PASSED
+
+OrdersTest > rewardsLadder PASSED
+
+OrdersTest > tieCanBeMovedLineByLine PASSED
+
+OrdersTest > tutorialTargetsAreFixed PASSED
+
+OrdersTest > starRule PASSED
+
+SynthTest > soundsAreAudibleAndNotClipped PASSED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797094990946.json
+
+BUILD SUCCESSFUL in 24s
+4 actionable tasks: 4 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
