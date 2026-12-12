@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -80,7 +81,7 @@ private fun android.content.Context.openUrl(url: String) =
 
 /** "Acerca de": el juego, el estudio, soporte, privacidad y licencias. */
 @Composable
-fun AboutScreen(vm: GameViewModel, ads: AdService) {
+fun AboutScreen(vm: GameViewModel, ads: AdService, scroll: ScrollState) {
     BackHandler { vm.screen = Screen.HOME }
     val ctx = LocalContext.current
     val activity = ctx.findActivity()
@@ -92,7 +93,7 @@ fun AboutScreen(vm: GameViewModel, ads: AdService) {
     Column(Modifier.fillMaxSize()) {
         Header(stringResource(R.string.about_title)) { vm.screen = Screen.HOME }
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp),
+            Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // --- El juego: un paño que se mece con un cordón y su franja blanca.

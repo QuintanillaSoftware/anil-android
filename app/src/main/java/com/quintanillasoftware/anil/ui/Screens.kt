@@ -88,8 +88,10 @@ import kotlin.math.sin
 
 @Composable
 fun AppRoot(vm: GameViewModel, ads: AdService) {
+    val aboutScroll = rememberScrollState()
     Box(Modifier.fillMaxSize().background(Workshop.background)) {
         if (vm.screen == Screen.GAME || vm.screen == Screen.TUTORIAL) WorkshopBackdrop(Modifier.fillMaxSize(), vm.decor)
+        if (vm.screen == Screen.ABOUT) AboutBackdrop(Modifier.fillMaxSize(), aboutScroll)
     }
     Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         when (vm.screen) {
@@ -99,7 +101,7 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
             Screen.GAME -> GameScreen(vm)
             Screen.TUTORIAL -> TutorialScreen(vm)
             Screen.GUIDE -> GuideScreen(vm)
-            Screen.ABOUT -> AboutScreen(vm, ads)
+            Screen.ABOUT -> AboutScreen(vm, ads, aboutScroll)
             Screen.PRIVACY -> PrivacyScreen(vm)
         }
         if (vm.showRewards || vm.justClaimed != null) RewardsSheet(vm, ads)

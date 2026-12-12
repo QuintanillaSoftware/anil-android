@@ -5,6 +5,10 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.6.1 (fondo vivo en Acerca de)
+
+- **Acerca de tiene un fondo animado del añil**, elegante y en voz baja para que todo se lea: nubes de tinte que giran despacio en el agua índigo; franjas diagonales que ondulan como el **arashi** (tela amarrada en palo); **gotas de añil que caen y florecen** en anillos y rayos blancos como el amarrado **kumo**, y se apagan; **dos hilos dorados** que se tejen de lado a lado con un brillo que los recorre; **hojas de jiquilite** que bajan girando y pasan de verde a azul; y abajo la **superficie de la tina** con ondas, la flor cobriza y burbujas que suben. El fondo se corre un poco al desplazar la página (paralaje). No cambia nada más del juego.
+
 ## Novedades de la v0.6.0 (acerca de y amarre preciso)
 
 - **"Un juego de Quintanilla Software" ahora es un enlace** (abajo en la portada, subrayado y con ›) que abre **Acerca de**:

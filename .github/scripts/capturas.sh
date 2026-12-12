@@ -28,6 +28,8 @@ link "anil://debug?pantalla=inicio"; shot 01-portada 3
 adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 15 / 100)) 300; shot 02-portada-enlace 2
 # Acerca de y política de privacidad.
 link "anil://debug?pantalla=acerca"; shot 03-acerca 3
+shot 03b-acerca-vivo 2.5
+shot 03c-acerca-vivo 3.5
 adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 25 / 100)) 500; shot 04-acerca-privacidad 2
 adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 15 / 100)) 300; shot 05-acerca-creditos 2
 link "anil://debug?pantalla=privacidad"; shot 06-privacidad 3
