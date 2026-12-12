@@ -5,6 +5,12 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.6.3 (logo nuevo)
+
+- **Logo «Tela en la tina»:** la tela colgada de su tendedero, teñida a medias en la tina, con la franja blanca del amarre y su moño. Es el ícono de la app (con versión monocroma para Android 13+) y aparece en Acerca de.
+- **El nombre «Añil» sale teñido a medias** en la portada y en Acerca de: arriba crudo, abajo añil, con el borde del tinte ondeando, y la tilde de la ñ es el cordón.
+- La CI graba clips del juego para el video promocional cuando el commit lleva `[video]` (rama `clips-anil`).
+
 ## Novedades de la v0.6.2 (amarre preciso, segunda vuelta)
 
 - **La tela ya no se mece en el modo Amarrar.** Ese vaivén torcía un poco la tela y hacía que el cordón cayera un hilo más arriba o más abajo de donde ponías el dedo. Ahora, con Amarrar elegido, la tela queda quieta y derecha.
