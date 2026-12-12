@@ -61,7 +61,7 @@ private fun DrawScope.inkClouds(t: Float, par: Float) {
         val cx = w * (0.2f + 0.6f * hh(i, 2)) + sin(t * sp * TAU + i) * w * 0.22f
         val cy = h * (0.12f + 0.76f * hh(i, 3)) + cos(t * sp * 0.8f * TAU + i * 2) * h * 0.1f - par * 0.08f
         val r = w * (0.45f + 0.3f * hh(i, 4)) * (1f + 0.08f * sin(t * 0.3f + i))
-        drawCircle(Brush.radialGradient(listOf(cols[i].copy(alpha = 0.32f), Color.Transparent), Offset(cx, cy), r), r, Offset(cx, cy))
+        drawCircle(Brush.radialGradient(listOf(cols[i].copy(alpha = 0.4f), Color.Transparent), Offset(cx, cy), r), r, Offset(cx, cy))
     }
 }
 
@@ -81,7 +81,7 @@ private fun DrawScope.arashi(t: Float, par: Float) {
             p.lineTo(x, y)
             y += 16f
         }
-        val a = 0.035f + 0.02f * sin(t * 0.4f + k * 0.9f)
+        val a = 0.05f + 0.025f * sin(t * 0.4f + k * 0.9f)
         drawPath(p, Color.White.copy(alpha = a), style = Stroke(if (k % 3 == 0) 3f else 1.4f))
     }
 }
@@ -127,7 +127,7 @@ private fun DrawScope.goldThreads(t: Float, par: Float) {
         fun yAt(x: Float) = y0 + sin(x / (110f + 40f * k) + t * (0.35f + 0.15f * k) + k * 2f) * amp
         p.moveTo(x, yAt(x))
         while (x <= w + 10f) { x += 12f; p.lineTo(x, yAt(x)) }
-        drawPath(p, Workshop.Gold.copy(alpha = 0.16f), style = Stroke(2f, cap = StrokeCap.Round))
+        drawPath(p, Workshop.Gold.copy(alpha = 0.22f), style = Stroke(2f, cap = StrokeCap.Round))
         // Puntadas: donde el hilo pasa por debajo de la tela se esconde.
         var sx = 0f
         while (sx < w) {
@@ -172,7 +172,7 @@ private fun DrawScope.leaves(t: Float) {
 /** La superficie de la tina abajo: ondas, la flor cobriza del añil y burbujas que suben. */
 private fun DrawScope.vatSurface(t: Float) {
     val w = size.width; val h = size.height
-    val top = h * 0.9f
+    val top = h * 0.955f
     fun wave(x: Float, k: Int) = top + k * 9f + sin(x / 60f + t * (1.1f - k * 0.3f) + k) * 5f + sin(x / 23f - t * 1.7f) * 1.8f
     for (k in 0..1) {
         val p = Path()
@@ -184,7 +184,7 @@ private fun DrawScope.vatSurface(t: Float) {
     }
     for (i in 0 until 22) {
         val fx = (hh(i, 13) * w + t * (6f + 4f * hh(i, 14))) % (w + 20f) - 10f
-        val r = 2.5f + 4f * hh(i, 15)
+        val r = 2f + 3f * hh(i, 15)
         val fy = wave(fx, 0) + 1f
         drawOval(
             Brush.radialGradient(listOf(Color(0xE6F0BE78), Color(0x99B06834), Color(0x00B06834)), Offset(fx, fy), r * 1.3f),
@@ -195,7 +195,7 @@ private fun DrawScope.vatSurface(t: Float) {
         val period = 5f + 4f * hh(i, 16)
         val e = ((t / period) + hh(i, 17)) % 1f
         val bx = w * hh(i, 18) + sin(e * TAU * 2 + i) * 5f
-        val by = h - e * (h * 0.55f)
+        val by = h - e * (h * 0.35f)
         drawCircle(Color(0xFFB8C8FF).copy(alpha = 0.22f * (1f - e)), 1.5f + 2.5f * hh(i, 19), Offset(bx, by), style = Stroke(1.2f))
     }
 }
