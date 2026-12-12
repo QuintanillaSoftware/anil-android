@@ -5,6 +5,18 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.6.0 (acerca de y amarre preciso)
+
+- **"Un juego de Quintanilla Software" ahora es un enlace** (abajo en la portada, subrayado y con ›) que abre **Acerca de**:
+  - El juego: nombre, versión y compilación, y qué es Añil.
+  - **La ficha del estudio con la identidad de marca**: logotipo QS oficial sobre Grafito Núcleo, acento Lima Vector, borde Azul Pulso y la tipografía Inter; el lema "Ideas que cobran vida.", la descripción del estudio, El Salvador y "Diseño y desarrollo: Aldo Moisés Quintanilla Quintanilla".
+  - **Soporte** (quintanillasoftware@gmail.com, abre el correo con el asunto "Añil 0.6.0") y **sitio web** (quintanillasoftware.github.io).
+  - **Tu privacidad**: resumen, la **política de privacidad completa dentro del juego** (lo que Google Play pide) y el enlace a la política en la web. Si la ley de tu región lo exige, aparece el botón **"Opciones de privacidad de anuncios"** (formulario de Google UMP).
+  - **Créditos y licencias**: sonidos y dibujos hechos con código por QS, Lexend e Inter (SIL OFL 1.1, con el texto completo de las licencias), Google Mobile Ads y UMP, AndroidX (Apache 2.0) y el homenaje al jiquilite. "© 2026 Quintanilla Software. Todos los derechos reservados."
+- **Amarrar es más preciso.** El hilo lo decide **donde apoyas el dedo**, no el centro del deslizamiento. En cuanto empiezas a deslizar, **la fila o columna exacta se marca en dorado** (en rojo si ahí no se puede) con una vibración corta; si cambias de dirección, cambia la marca. Al soltar, el cordón cae justo ahí.
+- **Los cordones se pueden mover.** Apoya el dedo sobre un cordón puesto y arrástralo: **sigue a tu dedo a la velocidad que tú le des** y una marca dorada muestra el hilo donde caerá; **cada vez que pasa a otro hilo vibra**, así puedes contarlos. Salta los hilos que ya tienen cordón y no se sale de la tela. Al soltar se acomoda en su hilo. Mover un cordón no cuenta como movimiento y se deshace con ↶. (En los niveles guiados no se mueven, para no salirse de la guía.)
+- La guía "Cómo jugar → Amarrar" y la ayuda de la herramienta explican lo nuevo.
+
 ## Novedades de la v0.5.0 (introducción, canal de añil, campesinos y taller vivo)
 
 - **Introducción "de la mata al azul"** (unos 7 segundos, cada vez que se abre el juego; un toque la salta). Amanece sobre una pila de piedra; brota una mata de jiquilite que crece y suelta sus hojas; caen al agua y la tiñen de verde; una paleta bate la pila, sube la espuma cobriza y el agua se vuelve azul (la oxidación del añil). El añil se desborda y llena la pantalla con burbujas, y sale una manta con el nombre: las letras salen verdes y se vuelven azules con un destello. Al terminar, la portada sigue con el añil subiendo en la tina.

@@ -64,6 +64,8 @@ class MainActivity : ComponentActivity() {
             "demo" -> { vm.openChapterDemo(data.getQueryParameter("cap")?.toIntOrNull() ?: 0); return }
             "niveles" -> { vm.screen = Screen.LEVELS; return }
             "inicio" -> { vm.screen = Screen.HOME; return }
+            "acerca" -> { vm.screen = Screen.ABOUT; return }
+            "privacidad" -> { vm.screen = Screen.PRIVACY; return }
         }
         val nivel = data.getQueryParameter("nivel")?.toIntOrNull() ?: return
         val pasos = data.getQueryParameter("pasos")?.toIntOrNull() ?: 0

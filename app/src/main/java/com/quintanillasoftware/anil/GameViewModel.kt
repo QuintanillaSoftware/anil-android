@@ -24,7 +24,7 @@ import com.quintanillasoftware.anil.core.Tutorial
 import com.quintanillasoftware.anil.data.SaveStore
 import java.time.LocalDate
 
-enum class Screen { INTRO, HOME, LEVELS, GAME, TUTORIAL, GUIDE }
+enum class Screen { INTRO, HOME, LEVELS, GAME, TUTORIAL, GUIDE, ABOUT, PRIVACY }
 enum class Mode { FOLD, TIE, DYE }
 
 /** Una animación de la tela. La pantalla la corre de 0 a 1 y avisa al terminar. */

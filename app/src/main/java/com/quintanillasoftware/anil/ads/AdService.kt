@@ -54,6 +54,17 @@ class AdService(context: Context) {
     private var loadingRewarded = false
     private var muted = false
 
+    /** ¿La ley pide ofrecer el botón "Opciones de privacidad"? (lo decide Google UMP según la región). */
+    val privacyOptionsRequired: Boolean
+        get() = consentInfo.privacyOptionsRequirementStatus ==
+            ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+
+    /** Abre el formulario de Google para cambiar el consentimiento de anuncios. */
+    fun showPrivacyOptions(activity: Activity) {
+        runCatching { UserMessagingPlatform.showPrivacyOptionsForm(activity) { } }
+    }
+
+
     /**
      * Prepara los videos. Aquí no se muestra nada, solo se cargan.
      * @param allowConsentForm si es true y la ley lo exige, aparece el aviso de

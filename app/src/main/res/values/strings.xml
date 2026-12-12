@@ -19,7 +19,7 @@
     <string name="mode_tie">Tie</string>
     <string name="mode_dye">Dye</string>
     <string name="hint_fold">Swipe across the cloth to fold it: sideways, up, down or diagonally.</string>
-    <string name="hint_tie">Swipe along the cloth to tie a cord on that row or column.</string>
+    <string name="hint_tie">Put your finger on the row or column and swipe along it. Drag a cord to move it thread by thread.</string>
     <string name="hint_dye">Drag the cloth down into the vat. The deeper you dip, the more rows take the dye.</string>
     <string name="tut_0">Drag the cloth into the vat. What gets wet comes out green… and turns blue in the air.</string>
     <string name="tut_1">Fold: swipe down over the cloth. The dye soaks through every layer.</string>
@@ -229,7 +229,7 @@
         <item>Par is the master\'s number of moves. Par or less earns 3 stars; up to 2 extra moves, 2; more, 1. Turning is free. Stars open rewards.</item>
         <item>↶ undoes the last action, a cord too. ↺ starts the order again with fresh cloth.</item>
         <item>Every dip darkens the blue: light, medium and deep indigo. Dip once deep and once short to make gradients.</item>
-        <item>Tap “Tie” and swipe along the cloth to tie a cord on that row or column. Where it squeezes, the dye can\'t get in and a white stripe stays. Once tied it can\'t be folded: fold first.</item>
+        <item>Tap “Tie”, put your finger right on the row or column you want and swipe along it: the exact thread lights up in gold before you let go. If it\'s off, grab the cord and drag it: it moves thread by thread, at your finger\'s speed, with a tick on each thread. Where it squeezes, the dye can\'t get in and a white stripe stays. Once tied it can\'t be folded: fold first.</item>
         <item>Swipe diagonally to fold the cloth into a triangle. When opened, the design is diagonally symmetric.</item>
         <item>Every star counts. Collect the stars each bundle on the map asks for and you open a reward: spare hints or decorations for your workshop, like the torogoz, a backstrap loom, the izote flower and a marimba. You get it by watching a short video.</item>
         <item>There\'s a new order every day, the same for everyone. Solve it several days in a row to build a streak.</item>
@@ -238,4 +238,68 @@
         <item>On some orders the ↻ Turn button is off. You\'ll have to fold differently to bring each edge to the vat.</item>
     </string-array>
     <string name="intro_skip">Tap to skip</string>
+
+    <!-- About (v0.6.0) -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s · build %2$d</string>
+    <string name="about_game_desc">A hand-dyeing puzzle: fold the cloth, tie it with cords and dip it in the indigo vat to fill the workshop\'s orders. A tribute to the indigo (jiquilite) of El Salvador.</string>
+    <string name="about_by">A GAME BY</string>
+    <string name="about_studio_line">Independent studio for video games, technology and software solutions.</string>
+    <string name="about_country">El Salvador</string>
+    <string name="about_design">Design and development</string>
+    <string name="about_support">Support</string>
+    <string name="about_support_hint">A bug, a question or an idea? Write to us.</string>
+    <string name="about_web">Website</string>
+    <string name="about_privacy_head">Your privacy</string>
+    <string name="about_privacy_1">Añil has no accounts and no servers of its own: your progress, stars and settings are stored only on your phone.</string>
+    <string name="about_privacy_2">Rewarded videos are served by Google AdMob and only appear when you tap “Watch a video”. There are no other ads and no usage analytics.</string>
+    <string name="about_privacy_full">Read the privacy policy</string>
+    <string name="about_privacy_web">See the policy on the web</string>
+    <string name="about_privacy_options">Ad privacy options</string>
+    <string name="about_credits_head">Credits and licenses</string>
+    <string name="about_licenses_show">Show the license texts</string>
+    <string name="about_licenses_hide">Hide the licenses</string>
+    <string name="about_rights">© %1$s %2$s. All rights reserved.</string>
+    <string-array name="credit_what">
+        <item>Music, sounds, animations and illustrations</item>
+        <item>Fonts</item>
+        <item>Rewarded videos</item>
+        <item>Android components</item>
+        <item>Indigo</item>
+    </string-array>
+    <string-array name="credit_who">
+        <item>Made for Añil by Quintanilla Software, synthesized and drawn with code.</item>
+        <item>Lexend and Inter, SIL Open Font License 1.1.</item>
+        <item>Google Mobile Ads SDK (AdMob) and Google User Messaging Platform for consent.</item>
+        <item>Jetpack Compose and AndroidX libraries, Apache License 2.0.</item>
+        <item>Inspired by jiquilite and the hand-dyeing tradition of El Salvador.</item>
+    </string-array>
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_app">Añil: Fold, tie and dye · %1$s</string>
+    <string name="privacy_updated">Last updated: December 12, 2026</string>
+    <string name="privacy_contact">For any privacy question, write to us:</string>
+    <string-array name="privacy_titles">
+        <item>Who we are</item>
+        <item>Summary</item>
+        <item>Data stored only on your phone</item>
+        <item>Rewarded videos (Google AdMob)</item>
+        <item>Consent</item>
+        <item>No analytics or tracking</item>
+        <item>Permissions</item>
+        <item>How to delete your data</item>
+        <item>Children</item>
+        <item>Your rights and changes to this policy</item>
+    </string-array>
+    <string-array name="privacy_bodies">
+        <item>Añil: Fold, tie and dye (“Añil” or “the game”) is an app by Quintanilla Software, an independent studio based in El Salvador. This policy explains what data the game uses, why, and what choices you have.</item>
+        <item>Añil has no accounts, no sign-up and no servers of its own. We don\'t ask for your name, email, phone number, contacts, location, photos or microphone.\n\nYour progress stays on your phone. The only data that may leave the device is what Google needs to show you a rewarded video when you ask for one.</item>
+        <item>Your solved levels, moves and stars, the rewards you claimed, your reserve hints, the daily order streak and your settings.\n\nThey are stored in an internal app file. We don\'t send them to any server and we never see them. They may be included in Android\'s automatic backup to your Google account if you have it turned on; Google manages that backup according to your settings.</item>
+        <item>Añil only shows rewarded videos, and only when you tap “Watch a video” to receive a star reward. An ad never appears while you play or without you asking. Google\'s ads component doesn\'t start until you reach your first reward.\n\nWhen used, the Google Mobile Ads SDK may collect and send to Google: the device\'s advertising ID, the IP address (from which an approximate location is inferred), technical data about the device and app, your interactions with the ad and crash diagnostics of the SDK itself. This data is encrypted in transit and Google handles it under its policy: policies.google.com/privacy and policies.google.com/technologies/partner-sites.\n\nWithout an internet connection no videos load and the game works the same: the reward waits for you.</item>
+        <item>If you are in the European Economic Area, the United Kingdom, Switzerland or another region that requires it, the game asks for your consent with Google\'s tool (UMP) before showing personalized ads. You can change your choice at any time with the “Ad privacy options” button in About.\n\nYou can also reset or delete your advertising ID, or opt out of personalized ads, in Android settings (Google → Ads).</item>
+        <item>Añil uses no analytics or tracking tools and doesn\'t send your games or results anywhere. It has no features to share or publish your progress either.</item>
+        <item>The game asks for no sensitive permissions. It only uses internet, network state and the advertising ID, which Google\'s component needs for rewarded videos.</item>
+        <item>Game data stays on your phone while the app is installed. To delete all of it: Android Settings → Apps → Añil → Storage → Clear data, or uninstall the game.\n\nData received by Google is kept according to its policy. If you email us, we use your message only to reply and keep it only as long as needed to handle your case.</item>
+        <item>Añil is a puzzle for everyone, but it is not directed at children under 13 and we don\'t knowingly collect data from children. If you believe a child sent us data by email, write to us and we will delete it.</item>
+        <item>You can ask us for access to, correction or deletion of any data you sent us by email, and withdraw your consent to personalized ads at any time from the game or from Android.\n\nIf the way the game uses data changes, we will update this policy and its date, and mention it in the release notes.</item>
+    </string-array>
 </resources>

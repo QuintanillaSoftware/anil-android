@@ -63,6 +63,8 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.sp
@@ -97,6 +99,8 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
             Screen.GAME -> GameScreen(vm)
             Screen.TUTORIAL -> TutorialScreen(vm)
             Screen.GUIDE -> GuideScreen(vm)
+            Screen.ABOUT -> AboutScreen(vm, ads)
+            Screen.PRIVACY -> PrivacyScreen(vm)
         }
         if (vm.showRewards || vm.justClaimed != null) RewardsSheet(vm, ads)
     }
@@ -149,10 +153,13 @@ fun PatternView(shades: List<Int>, n: Int, modifier: Modifier, compare: List<Int
 // ---------------------------------------------------------------- Portada
 /** Texto pequeño sobre la tina animada: lleva un fondo suave para leerse siempre. */
 @Composable
-private fun Readable(text: String, color: Color, size: Int, weight: FontWeight = FontWeight.Normal) {
+private fun Readable(text: String, color: Color, size: Int, weight: FontWeight = FontWeight.Normal, onClick: (() -> Unit)? = null) {
     Text(
         text, color = color, fontSize = size.sp, fontWeight = weight, textAlign = TextAlign.Center,
-        modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xB3131A3A)).padding(horizontal = 10.dp, vertical = 4.dp),
+        textDecoration = if (onClick != null) TextDecoration.Underline else null,
+        modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Color(0xB3131A3A))
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick).heightIn(min = 40.dp).wrapContentHeight() else Modifier)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
     )
 }
 
@@ -209,7 +216,7 @@ fun HomeScreen(vm: GameViewModel) {
                     }
                     Pill(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), Modifier.fillMaxWidth(), solid = true) { vm.toggleSound() }
                     Readable(stringResource(R.string.fact), Workshop.Mist, 14)
-                    Readable(stringResource(R.string.studio), Workshop.Mist, 13)
+                    Readable(stringResource(R.string.studio) + "  ›", Workshop.Text, 13) { vm.screen = Screen.ABOUT }
                 }
             }
         }
