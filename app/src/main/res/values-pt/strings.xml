@@ -33,7 +33,7 @@
     <string name="undo">Desfazer</string>
     <string name="rotate">↻ Girar</string>
     <string name="restart">Reiniciar</string>
-    <string name="open">Desamarrar e abrir</string>
+    <string name="open">Desatar e abrir</string>
     <string name="back">‹ Voltar</string>
     <string name="rows_one">1 linha</string>
     <string name="rows_many">%1$d linhas</string>
@@ -67,7 +67,7 @@
     <string name="coach_dip">Arraste o tecido para baixo, para a tina, até a linha dourada.</string>
     <string name="coach_tie">Deslize ao longo da linha pontilhada para amarrar o cordão.</string>
     <string name="coach_rotate">Toque em ↻ Girar. Girar é grátis.</string>
-    <string name="coach_open">Pronto! Toque em “Desamarrar e abrir” para ver seu desenho.</string>
+    <string name="coach_open">Pronto! Toque em “Desatar e abrir” para ver seu desenho.</string>
     <string name="coach_wrong">Siga a seta dourada.</string>
     <string name="hint_btn">Dica · %1$d</string>
     <string name="hint_intro">Travou? Toque em Dica: uma animação mostra a próxima jogada. Você tem 2 grátis por nível e, se precisar de mais, ganha uma a cada vídeo que assistir. Experimente agora.</string>
@@ -88,21 +88,21 @@
     <string-array name="tut_d1">
         <item>Deslize para baixo: a metade de cima cai sobre a de baixo. É uma dobra horizontal.</item>
         <item>Arraste o tecido para a tina. Uma linha basta: a tinta atravessa as duas camadas.</item>
-        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Toque em “Desatar e abrir”.</item>
         <item>Aparecem duas faixas iguais, em cima e embaixo: a dobra as deixou simétricas.</item>
     </string-array>
     <string-array name="tut_d2">
         <item>Deslize para a direita: a metade esquerda cai sobre a direita. É uma dobra vertical.</item>
         <item>Toque em ↻ Girar: o tecido dá um quarto de volta. Girar não conta como jogada.</item>
         <item>Agora outra borda está embaixo. Mergulhe uma linha.</item>
-        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Toque em “Desatar e abrir”.</item>
         <item>Duas faixas verticais, uma de cada lado.</item>
     </string-array>
     <string-array name="tut_d5">
         <item>Deslize na diagonal: o tecido se dobra em triângulo.</item>
         <item>Mergulhe três linhas: azul-claro.</item>
         <item>Mergulhe mais uma linha: cada banho escurece o azul.</item>
-        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Toque em “Desatar e abrir”.</item>
         <item>Um desenho simétrico na diagonal com dois tons de azul.</item>
     </string-array>
     <string-array name="tut_d7">
@@ -112,7 +112,7 @@
         <item>Mergulhe tudo: tudo pega a tinta, menos embaixo do cordão.</item>
         <item>Gire o tecido.</item>
         <item>Um banho curto escurece só uma borda.</item>
-        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Toque em “Desatar e abrir”.</item>
         <item>Faixas brancas do cordão e dois tons de azul, repetidos nas quatro partes. Sua vez!</item>
     </string-array>
     <string name="reward_ready_home">Você tem uma recompensa! Abra</string>
@@ -186,19 +186,19 @@
     </string-array>
     <string-array name="tut_d0">
         <item>Toque em “Tingir” e arraste o tecido para a tina, até a linha dourada: duas linhas.</item>
-        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Toque em “Desatar e abrir”.</item>
         <item>O que molhou saiu verde e ficou azul no ar. É assim que o anil se oxida!</item>
     </string-array>
     <string-array name="tut_d3">
         <item>Mergulhe quatro linhas: ficam azul-claro.</item>
         <item>Mergulhe de novo, só duas linhas agora: essas escurecem.</item>
-        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Toque em “Desatar e abrir”.</item>
         <item>Um degradê: cada banho escurece o azul.</item>
     </string-array>
     <string-array name="tut_d4">
         <item>Toque em “Amarrar” e deslize ao longo do tecido: o cordão aperta uma coluna.</item>
         <item>Mergulhe tudo na tina.</item>
-        <item>Toque em “Desamarrar e abrir”: o cordão sai.</item>
+        <item>Toque em “Desatar e abrir”: o cordão sai.</item>
         <item>Onde o cordão apertava, a tinta não entrou: uma faixa branca.</item>
     </string-array>
     <string-array name="tut_d6">
@@ -206,12 +206,12 @@
         <item>Tinja uma linha: as duas camadas pegam a tinta.</item>
         <item>Dobre de novo, agora para a direita: quatro camadas.</item>
         <item>Tinja mais uma linha: o azul se soma onde já havia.</item>
-        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Toque em “Desatar e abrir”.</item>
         <item>Dois tons espalhados pelo tecido: tingir entre dobras faz desenhos mais finos.</item>
     </string-array>
     <string-array name="guide_titles">
         <item>Tingir</item>
-        <item>Desamarrar e abrir</item>
+        <item>Desatar e abrir</item>
         <item>Dobrar</item>
         <item>Girar</item>
         <item>Dicas</item>
@@ -228,7 +228,7 @@
     </string-array>
     <string-array name="guide_bodies">
         <item>Toque em “Tingir” e arraste o tecido para a tina. Quanto mais fundo, mais linhas pegam a tinta; a linha dourada mostra até onde. Sai verde e fica azul no ar, como o anil de verdade.</item>
-        <item>Quando achar que está pronto, toque em “Desamarrar e abrir”. Os cordões saem e o tecido se desdobra ao contrário. Se ficou igual à encomenda, conseguiu!</item>
+        <item>Quando achar que está pronto, toque em “Desatar e abrir”. Os cordões saem e o tecido se desdobra ao contrário. Se ficou igual à encomenda, conseguiu!</item>
         <item>Toque em “Dobrar” e deslize sobre o tecido: para o lado, para cima ou para baixo, ele se dobra ao meio. A tinta atravessa todas as camadas, então um banho tinge várias partes de uma vez.</item>
         <item>↻ Girar dá um quarto de volta no tecido e não conta como jogada. Use para mergulhar outra borda.</item>
         <item>Cada nível tem 2 dicas grátis. Toque em “Dica” e uma mão mostra o próximo passo da mestra: que dobra fazer, onde vai o cordão (a linha ou coluna fica dourada) ou quantas vezes girar. Se você se desviou, ela leva de volta ao último passo certo. Quando as dicas do nível acabam, são usadas as dicas de reserva ganhas com estrelas, e depois o botão mostra “▶ Dica”: cada vídeo assistido dá mais uma dica, sem limite.</item>
@@ -411,7 +411,7 @@
     <string name="remind_title">A encomenda de hoje espera por você</string>
     <string name="remind_text">A tina está pronta: venha tingir a Encomenda do dia.</string>
     <string name="set_left">Modo canhoto</string>
-    <string name="set_left_d">Os botões de baixo trocam de lado: Desamarrar e abrir fica sob o polegar esquerdo.</string>
+    <string name="set_left_d">Os botões de baixo trocam de lado: Desatar e abrir fica sob o polegar esquerdo.</string>
     <string name="set_awake">Tela sempre ligada</string>
     <string name="set_awake_d">O telefone não apaga enquanto você tinge.</string>
     <string name="set_fast">Tina rápida</string>

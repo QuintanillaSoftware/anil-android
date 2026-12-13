@@ -397,11 +397,11 @@ fun GameScreen(vm: GameViewModel, ads: AdService) {
                         val turns = if (cOp == Op.Rotate && !vm.hintIntro) vm.coachRotations else 0
                         val rotateB = @Composable {
                             Pill(
-                                stringResource(R.string.rotate) + if (turns >= 2) " ×$turns" else "", Modifier.weight(1f), enabled = !vm.busy && !o.noRotate,
+                                stringResource(R.string.rotate) + if (turns >= 2) " ×$turns" else "", Modifier.weight(1.2f), enabled = !vm.busy && !o.noRotate,
                                 glow = cOp == Op.Rotate && !vm.hintIntro,
                             ) { vm.act(Op.Rotate) }
                         }
-                        val openB = @Composable { Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy, glow = vm.coachOpen) { vm.open() } }
+                        val openB = @Composable { Pill(stringResource(R.string.open), Modifier.weight(1.5f), primary = true, enabled = !vm.busy, glow = vm.coachOpen) { vm.open() } }
                         if (Prefs.leftHanded) { openB(); rotateB(); restartB(); undoB() } else { undoB(); restartB(); rotateB(); openB() }
                     }
                 }

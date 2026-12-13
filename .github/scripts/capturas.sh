@@ -41,19 +41,19 @@ link "anil://debug?zurdo=0&nivel=7&pasos=2"; shot juego-es-diestro 6
 
 # --- Elegir un idioma tocando su tela (se ve la tela teñirse y la pantalla cambia) ---
 link "anil://debug?pantalla=ajustes&bajar=0"; sleep 3
-if tap_text "Français"; then snap ajustes-tocar-frances-1; sleep 0.35; snap ajustes-tocar-frances-2; shot ajustes-fr-1-arriba 5; fi
+if tap_text "Français"; then snap ajustes-tocar-frances-1; sleep 0.35; snap ajustes-tocar-frances-2; shot ajustes-tocar-frances-3 5; fi
 
 # --- Cada idioma: Ajustes, portada, juego, guía, cuaderno y acerca de ---
 for L in fr en pt es; do
   lang $L; start
-  link "anil://debug?progreso=40&pantalla=ajustes"; shot "ajustes-$L-1-arriba" 5
-  link "anil://debug?pantalla=ajustes&bajar=85"; shot "ajustes-$L-4-jugar" 4
-  link "anil://debug?pantalla=inicio"; shot "portada-$L" 5
-  link "anil://debug?nivel=12&pasos=1"; shot "juego-$L" 6
-  link "anil://debug?nivel=12&resolver=1"; shot "resultado-$L" 10
-  link "anil://debug?pantalla=guia"; shot "guia-$L" 4
-  link "anil://debug?numeros=1&pantalla=cuaderno"; shot "cuaderno-$L" 4
-  link "anil://debug?pantalla=acerca"; shot "acerca-$L" 4
+  link "anil://debug?progreso=40&pantalla=ajustes"; shot "idioma-$L-ajustes" 5
+  link "anil://debug?pantalla=ajustes&bajar=85"; shot "idioma-$L-ajustes-abajo" 4
+  link "anil://debug?pantalla=inicio"; shot "idioma-$L-portada" 5
+  link "anil://debug?nivel=12&pasos=1"; shot "idioma-$L-juego" 6
+  link "anil://debug?nivel=12&resolver=1"; shot "idioma-$L-resultado" 10
+  link "anil://debug?pantalla=guia"; shot "idioma-$L-guia" 4
+  link "anil://debug?numeros=1&pantalla=cuaderno"; shot "idioma-$L-cuaderno" 4
+  link "anil://debug?pantalla=acerca"; shot "idioma-$L-acerca" 4
 done
 
 # --- Como el teléfono: sin idioma propio, Android usa el del sistema (aquí, inglés si el sistema está en otro idioma) ---
