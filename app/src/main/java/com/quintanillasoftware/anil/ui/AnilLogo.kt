@@ -92,7 +92,7 @@ fun AnilWordmark(
             // La tilde: las orejitas del michi, que se mueven de vez en cuando.
             val n = layout.getBoundingBox(1)
             val cx = n.center.x
-            val ty = base - px * 0.74f
+            val ty = base - px * 0.62f
             val s = px / 120f
             val twitch = if (animate && wave in 0.80f..0.86f) sin((wave - 0.80f) / 0.06f * PI.toFloat()) * 4f * s else 0f
             fun drawEar(dir: Float, lift: Float) {
