@@ -365,20 +365,6 @@ private fun VatSlider(title: String, desc: String, value: Int, enabled: Boolean,
             value = shown, onValueChange = { v = it; onChange(it.toInt()) }, onValueChangeFinished = onDone,
             valueRange = 0f..100f, enabled = enabled,
             modifier = Modifier.fillMaxWidth().semantics { contentDescription = title },
-            // La perilla es una cuenta dorada, como la de los cordones.
-            thumb = {
-                Canvas(Modifier.size(26.dp)) {
-                    val r = size.minDimension / 2 - 2f
-                    drawCircle(Color(0x66000000), r, center + Offset(0f, 3f))
-                    drawCircle(
-                        Brush.radialGradient(
-                            if (enabled) listOf(Color(0xFFFFE3A0), Workshop.Gold, Color(0xFFB07A18)) else listOf(Color(0xFFC9CFE8), Workshop.Mist, Color(0xFF6E779E)),
-                            center = center - Offset(r * 0.3f, r * 0.3f), radius = r * 1.4f,
-                        ),
-                        r,
-                    )
-                }
-            },
             colors = SliderDefaults.colors(
                 thumbColor = Workshop.Gold, activeTrackColor = Indigo.shades[2], inactiveTrackColor = Crudo.copy(alpha = 0.35f),
                 disabledThumbColor = Workshop.Mist, disabledActiveTrackColor = Workshop.Line, disabledInactiveTrackColor = Workshop.Line,
