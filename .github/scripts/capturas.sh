@@ -1,7 +1,7 @@
 #!/bin/bash
 # Recorre Añil en el emulador y saca capturas (para revisar el diseño en cada versión).
 # Nunca hace fallar la compilación: si algo no se encuentra, sigue.
-# v0.9.1: logo del michi. v0.9.0: Ajustes nuevos e idiomas (español, inglés, francés y portugués).
+# v0.10.0: Cuaderno nuevo. v0.9.1: logo del michi. v0.9.0: Ajustes nuevos e idiomas (español, inglés, francés y portugués).
 PKG=com.quintanillasoftware.anil
 ADB_BIN=$(command -v adb)
 adb() { timeout 60 "$ADB_BIN" "$@" < /dev/null; }
@@ -21,6 +21,28 @@ find_text() {
 tap_text() { local p; p=$(find_text "$1"); [ -n "$p" ] && adb shell input tap $p && return 0; echo "no se encontró: $1"; return 1; }
 lang() { adb shell cmd locale set-app-locales $PKG --locales "$1" || true; sleep 3; }
 start() { adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 9; }
+
+# --- v0.10.0: el Cuaderno del tintorero a la luz del candil ---
+# Toca el primer elemento cuyo texto o descripción contenga $1 (los del cuaderno juntan número y nombre).
+tap_part() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  local p
+  p=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -E "(text|content-desc)=\"[^\"]*$1" | head -1 \
+    | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ' \
+    | awk '{ if (NF == 4) print int(($1 + $3) / 2), int(($2 + $4) / 2) }')
+  [ -n "$p" ] && adb shell input tap $p && return 0; echo "no se encontró: $1"; return 1
+}
+lang es-419
+start
+link "anil://debug?progreso=12&numeros=1&pantalla=cuaderno"; shot cuaderno-1-arriba 5
+tap_part "Estrellas" && { sleep 0.3; snap cuaderno-2-tocar-estrellas; }
+link "anil://debug?pantalla=cuaderno&bajar=30"; shot cuaderno-3-logros 4
+tap_part "Aprendiz" && { sleep 0.25; snap cuaderno-4-tenir-verde; sleep 1.6; snap cuaderno-5-oxidado; }
+link "anil://debug?pantalla=cuaderno&bajar=60"; shot cuaderno-6-medio 4
+adb shell input tap $((W / 2)) $((H * 6 / 100)); sleep 0.5; snap cuaderno-7-gota
+link "anil://debug?pantalla=cuaderno&bajar=100"; shot cuaderno-8-abajo 4
+link "anil://debug?pantalla=cuaderno&movimiento=1&bajar=0"; shot cuaderno-9-movimiento-reducido 4
+link "anil://debug?movimiento=0&pantalla=inicio"; sleep 2
 
 # --- v0.9.1: el logo «Michi del taller» en el ícono, la portada y Acerca de ---
 lang es-419

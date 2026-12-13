@@ -136,7 +136,7 @@ private fun SettingsHeader(vm: GameViewModel) {
 
 /** Botón de madera con su canto oscuro abajo; se hunde al tocarlo. */
 @Composable
-private fun WoodButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun WoodButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     var down by remember { mutableStateOf(false) }
     val press by animateFloatAsState(if (down) 1f else 0f, tween(90), label = "madera")
     val scope = rememberCoroutineScope()

@@ -101,7 +101,8 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
         if (vm.screen == Screen.ABOUT) AboutBackdrop(Modifier.fillMaxSize(), aboutScroll)
         if (vm.screen == Screen.SETTINGS) SettingsBackdrop(Modifier.fillMaxSize(), settingsScroll)
     }
-    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+    // v0.10.0: el Cuaderno pinta su mesa y su candil hasta los bordes (él mismo deja libres las barras del sistema).
+    Box(Modifier.fillMaxSize().then(if (vm.screen == Screen.NOTEBOOK) Modifier else Modifier.safeDrawingPadding())) {
         when (vm.screen) {
             Screen.INTRO -> IntroScreen(vm)
             Screen.HOME -> HomeScreen(vm)
