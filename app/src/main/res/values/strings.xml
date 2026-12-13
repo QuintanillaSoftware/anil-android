@@ -41,6 +41,8 @@
     <string name="res_better">Better than the master!</string>
     <string name="res_miss">Close… it doesn\'t match</string>
     <string name="res_moves">Done in %1$d moves (par %2$d).</string>
+    <string name="res_moves_one">Done in 1 move (par %1$d).</string>
+    <string name="daily_done_one">Done today in 1 move</string>
     <string name="res_par">Can you do it in %1$d?</string>
     <string name="res_miss_body">The marked squares don\'t have the order\'s shade. The cloth unfolds the way it was folded: think backwards.</string>
     <string name="yours">Your cloth</string>
@@ -81,7 +83,7 @@
     <string name="no_rotate_nudge">This order\'s challenge: no turning.</string>
     <string name="no_rotate_badge">Challenge: no turning</string>
     <string-array name="tiers">
-        <item>Apprentice</item><item>Journeyman</item><item>Dyer</item><item>Master</item><item>Grand master</item>
+        <item>Apprentice</item><item>Journeyman</item><item>Dyer</item><item>Master</item><item>Grand master</item><item>Steward</item><item>Head master</item><item>Indigo sage</item><item>Keeper of the blue</item><item>Indigo legend</item>
     </string-array>
     <string-array name="tut_d1">
         <item>Swipe down: the top half falls onto the bottom half. That\'s a horizontal fold.</item>
@@ -154,6 +156,11 @@
         <item>The rinsing river</item>
         <item>The drying lines</item>
         <item>The night of the volcanoes</item>
+        <item>The village market</item>
+    <item>Winter: the rainy season</item>
+    <item>The misty coffee farms</item>
+    <item>Joya de Cerén: Maya blue</item>
+    <item>The patron saint festival</item>
     </string-array>
     <string-array name="decor_names">
         <item>The torogoz</item>

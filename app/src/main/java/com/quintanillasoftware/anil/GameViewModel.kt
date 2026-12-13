@@ -138,6 +138,8 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     var order by mutableStateOf<Order?>(null); private set
     /** Índice del nivel del camino, o -1 en el Encargo del día. */
     var levelIndex by mutableIntStateOf(0); private set
+    /** v0.8.0: lugar del taller, la tina y la tela (cambia cada 30 niveles; 0 en el Encargo del día). */
+    val pageTheme: Int get() = if (levelIndex < 0) 0 else com.quintanillasoftware.anil.ui.themeOf(levelIndex / Orders.PAGE)
     var cloth by mutableStateOf(Cloth.fresh(4)); private set
     var moves by mutableIntStateOf(0); private set
     var mode by mutableStateOf(Mode.FOLD)

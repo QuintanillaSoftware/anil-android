@@ -103,13 +103,13 @@ import kotlin.math.sqrt
 private data class Look(val bottom: Color, val top: Color)
 
 /** Cada página de 30 niveles es un lugar del oficio, con su luz del día. */
-private fun lookOf(tier: Int): Look = when {
-    tier == 0 -> Look(Color(0xFF5E8F45), Color(0xFF8FBF6E))      // campo de jiquilite, mañana
-    tier == 1 -> Look(Color(0xFF8A5C3E), Color(0xFFC28E60))      // pilas de fermento, adobe
-    tier == 2 -> Look(Color(0xFF3E7C8C), Color(0xFF79B4C2))      // río del enjuague, mediodía
-    tier == 3 -> Look(Color(0xFFB0627A), Color(0xFFF0A868))      // tendedero, atardecer
-    tier % 2 == 0 -> Look(Color(0xFF141B40), Color(0xFF2A3570))  // noche de volcanes
-    else -> Look(Color(0xFF1B1440), Color(0xFF3A2F6E))
+private fun lookOf(tier: Int): Look = when (val th = themeOf(tier)) {
+    0 -> Look(Color(0xFF5E8F45), Color(0xFF8FBF6E))      // campo de jiquilite, mañana
+    1 -> Look(Color(0xFF8A5C3E), Color(0xFFC28E60))      // pilas de fermento, adobe
+    2 -> Look(Color(0xFF3E7C8C), Color(0xFF79B4C2))      // río del enjuague, mediodía
+    3 -> Look(Color(0xFFB0627A), Color(0xFFF0A868))      // tendedero, atardecer
+    4 -> Look(Color(0xFF141B40), Color(0xFF2A3570))      // noche de volcanes
+    else -> newLook(th).let { Look(it.first, it.second) } // v0.8.0: lugares del 151 al 300
 }
 
 private fun hm(i: Int, salt: Int): Float {
@@ -128,7 +128,7 @@ fun LevelsScreen(vm: GameViewModel) {
     val tiers = stringArrayResource(R.array.tiers)
     val places = stringArrayResource(R.array.places)
     fun tierName(k: Int) = tiers[minOf(k, tiers.size - 1)] + if (k >= tiers.size) " ${k - tiers.size + 2}" else ""
-    fun placeName(k: Int) = places[if (k < places.size) k else places.size - 1]
+    fun placeName(k: Int) = places[themeOf(k).coerceAtMost(places.size - 1)]
     val density = LocalDensity.current
     val stepPx = with(density) { 104.dp.toPx() }
     val topPx = with(density) { 300.dp.toPx() }
@@ -386,7 +386,7 @@ private fun DrawScope.drawSideScenery(now: Long, sLo: Float, sHi: Float, nodeY: 
     val u = 1.dp.toPx()
     for (k in floor(sLo).toInt()..ceil(sHi).toInt()) {
         if (k < -2) continue
-        val tier = floor((k + 0.5f) / P).toInt().coerceAtLeast(0)
+        val tier = themeOf(floor((k + 0.5f) / P).toInt().coerceAtLeast(0))
         val y = nodeY(k + 0.5f)
         // Del lado contrario a la cinta.
         val left = nodeXf(k + 0.5f) > 0.5f
@@ -445,6 +445,7 @@ private fun DrawScope.drawSideScenery(now: Long, sLo: Float, sHi: Float, nodeY: 
                     }
                 }
             }
+            tier >= 5 -> drawMapSideNew(tier, k, x, y, left, t, u, nodeY(0f) - nodeY(1f))
             else -> {
                 // Noche de volcanes: estrellas que titilan y luciérnagas.
                 for (j in 0 until 5) {
@@ -482,14 +483,14 @@ private fun DrawScope.drawPeople(now: Long, sLo: Float, sHi: Float, nodeY: (Floa
     val u = 1.25f.dp.toPx()
     for (k in floor(sLo).toInt()..ceil(sHi).toInt()) {
         if (k < -1) continue
-        val tier = floor((k + 0.5f) / P).toInt().coerceAtLeast(0)
+        val tier = themeOf(floor((k + 0.5f) / P).toInt().coerceAtLeast(0))
         val y = nodeY(k + 0.5f)
         val left = nodeXf(k + 0.5f) > 0.5f
         val dir = if (left) 1f else -1f
         val xDecor = if (left) w * (0.07f + hm(k, 1) * 0.08f) else w * (0.93f - hm(k, 1) * 0.08f)
         val who = (k * 7 + 3) % 5
         // El que trabaja junto a lo que hay en ese lugar (mata, pila, río, tendedero).
-        val work = when (tier) { 0 -> Task.CUT; 1 -> Task.STIR; 2 -> Task.RINSE; 3 -> Task.HANG; else -> null }
+        val work = when (tier) { 0 -> Task.CUT; 1 -> Task.STIR; 2 -> Task.RINSE; 3 -> Task.HANG; 4 -> null; else -> newTasks(tier).first }
         if (work != null && k % 2 == 0) {
             val wx = xDecor + dir * (if (tier == 1) 40f else 26f) * u / 1.25f
             val wy = y + (if (tier == 3) 30f else 22f) * u / 1.25f
@@ -497,7 +498,7 @@ private fun DrawScope.drawPeople(now: Long, sLo: Float, sHi: Float, nodeY: (Floa
         }
         // El que camina de ida y vuelta, con su carga.
         if (k % 2 == 1 || work == null) {
-            val walkTask = when (tier) { 0 -> Task.CARRY_LEAVES; 1 -> Task.CARRY_JAR; 2, 3 -> Task.CARRY_CLOTH; else -> Task.LANTERN }
+            val walkTask = when (tier) { 0 -> Task.CARRY_LEAVES; 1 -> Task.CARRY_JAR; 2, 3 -> Task.CARRY_CLOTH; 4 -> Task.LANTERN; else -> newTasks(tier).second }
             val x0 = if (left) w * 0.03f else w * 0.72f
             val x1 = if (left) w * 0.28f else w * 0.97f
             drawWalker(x0, x1, y + 46f * u / 1.25f, u, t, 22f * u, hm(k, 9), walkTask, who + 1, skirt = k % 3 == 0)

@@ -94,7 +94,7 @@ import kotlin.math.sin
 fun AppRoot(vm: GameViewModel, ads: AdService) {
     val aboutScroll = rememberScrollState()
     Box(Modifier.fillMaxSize().background(Workshop.background)) {
-        if (vm.screen == Screen.GAME || vm.screen == Screen.TUTORIAL) WorkshopBackdrop(Modifier.fillMaxSize(), vm.decor)
+        if (vm.screen == Screen.GAME || vm.screen == Screen.TUTORIAL) WorkshopBackdrop(Modifier.fillMaxSize(), vm.decor, if (vm.screen == Screen.GAME) vm.pageTheme else 0)
         if (vm.screen == Screen.ABOUT) AboutBackdrop(Modifier.fillMaxSize(), aboutScroll)
     }
     Box(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -217,7 +217,7 @@ fun HomeScreen(vm: GameViewModel) {
                     ) {
                         Text(stringResource(R.string.daily_title), style = MaterialTheme.typography.titleMedium, color = Workshop.Text)
                         Text(
-                            if (doneToday != null) stringResource(R.string.daily_done, doneToday) else stringResource(R.string.daily_play),
+                            if (doneToday != null) (if (doneToday == 1) stringResource(R.string.daily_done_one) else stringResource(R.string.daily_done, doneToday)) else stringResource(R.string.daily_play),
                             color = Workshop.Mist, fontSize = 15.sp,
                         )
                         if (d.streak > 0) Text(stringResource(R.string.streak, d.streak), color = Workshop.Gold, fontSize = 14.sp)
@@ -482,7 +482,7 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
                 }
             }
             Text(
-                if (r.ok) stringResource(R.string.res_moves, r.moves, r.par) + (if (r.stars < 3) " " + stringResource(R.string.res_par, r.par) else "")
+                if (r.ok) (if (r.moves == 1) stringResource(R.string.res_moves_one, r.par) else stringResource(R.string.res_moves, r.moves, r.par)) + (if (r.stars < 3) " " + stringResource(R.string.res_par, r.par) else "")
                 else stringResource(R.string.res_miss_body),
                 color = Workshop.Mist, fontSize = 15.sp, textAlign = TextAlign.Center,
             )

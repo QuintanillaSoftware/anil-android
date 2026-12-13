@@ -40,6 +40,8 @@
     <string name="res_better">¡Mejor que la maestra!</string>
     <string name="res_miss">Casi… no coincide</string>
     <string name="res_moves">Lo lograste en %1$d movidas (par %2$d).</string>
+    <string name="res_moves_one">Lo lograste en 1 movida (par %1$d).</string>
+    <string name="daily_done_one">Hoy lo lograste en 1 movida</string>
     <string name="res_par">¿Puedes hacerlo en %1$d?</string>
     <string name="res_miss_body">Los cuadros marcados no tienen el tono del encargo. La tela se desdobla igual que se dobló: piensa al revés.</string>
     <string name="yours">Tu tela</string>
@@ -80,7 +82,7 @@
     <string name="no_rotate_nudge">Reto de este encargo: sin girar.</string>
     <string name="no_rotate_badge">Reto: sin girar</string>
     <string-array name="tiers">
-        <item>Aprendiz</item><item>Oficial</item><item>Tintorero</item><item>Maestro</item><item>Gran maestro</item>
+        <item>Aprendiz</item><item>Oficial</item><item>Tintorero</item><item>Maestro</item><item>Gran maestro</item><item>Mayordomo</item><item>Maestro mayor</item><item>Sabio del añil</item><item>Guardián del azul</item><item>Leyenda del añil</item>
     </string-array>
     <string-array name="tut_d1">
         <item>Desliza hacia abajo: la mitad de arriba cae sobre la de abajo. Es un doblez horizontal.</item>
@@ -153,6 +155,11 @@
         <item>El río del enjuague</item>
         <item>El tendedero del obraje</item>
         <item>La noche de los volcanes</item>
+        <item>El tiangue del pueblo</item>
+    <item>El invierno: tiempo de lluvias</item>
+    <item>Los cafetales de la neblina</item>
+    <item>Joya de Cerén: el azul maya</item>
+    <item>Las fiestas patronales</item>
     </string-array>
     <string-array name="decor_names">
         <item>El torogoz</item>

@@ -300,10 +300,13 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
         val drag = dragDy + autoDrag
         fun scr(c: Cam, x: Float, y: Float) = Offset(w / 2 + (x - c.cx) * cs, surf - gap - (c.by - y) * cs + drag)
 
+        // v0.8.0: cada 30 niveles cambia el tipo de tela (su color crudo y su textura) y la tina.
+        val theme = vm.pageTheme
+        val raw = fabricBase(theme)
         fun colorOf(id: Int): Color {
             val s = vm.cloth.shade[id]
-            val t0 = vm.dyedAt[id] ?: return Indigo.shades[s]
-            if (s == 0) return Indigo.shades[0]
+            val t0 = vm.dyedAt[id] ?: return if (s == 0) raw else Indigo.shades[s]
+            if (s == 0) return raw
             val e = ((now - t0) / 1300f).coerceIn(0f, 1f)
             if (e >= 1f) return Indigo.shades[s]
             val green = lerp(Indigo.shades[s - 1], Indigo.Green, 0.75f)
@@ -311,7 +314,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
             return lerp(lerp(green, Indigo.shades[s], k), Color.White, 0.18f * sin(PI.toFloat() * e))
         }
 
-        fun cellAt(tl: Offset, color: Color) {
+        fun cellAt(tl: Offset, color: Color, id: Int = -1) {
             val bottom = tl.y + cs
             if (bottom > floorY) {
                 // Toca el fondo de la tina: lo que sobra se pliega hacia arriba, como tela real.
@@ -324,6 +327,11 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
                 return
             }
             drawRect(color, tl, Size(cs, cs))
+            if (theme != 0 && id >= 0) {
+                drawFabricWeave(theme, tl, cs, vm.cloth.shade[id], id, n, now)
+                drawRect(Color(0x1F281E14), tl, Size(cs, cs), style = Stroke(1f))
+                return
+            }
             val weave = Color(0x1A3C2814)
             var k = cs / 5
             while (k < cs) {
@@ -343,7 +351,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
             for ((cell, st) in stacks) {
                 if (skip != null && cell in skip) continue
                 val tl = scr(c, cell.x.toFloat(), cell.y.toFloat())
-                cellAt(tl, colorOf(st.last()))
+                cellAt(tl, colorOf(st.last()), st.last())
                 if (Prefs.highContrast && tl.y + cs <= floorY) drawShadeMark(vm.cloth.shade[st.last()], tl, cs)
             }
         }
@@ -503,7 +511,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
             }
         }
 
-        drawVatFront(surf, now, splashes)
+        drawVatFront(surf, now, splashes, theme)
 
         // ---- Guía animada (niveles guiados y pistas): dedo, flecha y "video" del movimiento.
         val cOp = vm.coachOp
@@ -605,7 +613,7 @@ private fun DrawScope.drawVatBack(surf: Float) {
 }
 
 /** Frente de la tina: el tinte (semitransparente sobre la tela hundida), la flor cobriza, burbujas, ondas y gotas. */
-private fun DrawScope.drawVatFront(surf: Float, now: Long, splashes: MutableList<Splash>) {
+private fun DrawScope.drawVatFront(surf: Float, now: Long, splashes: MutableList<Splash>, theme: Int = 0) {
     val w = size.width
     val h = size.height
     drawRect(Brush.verticalGradient(listOf(Color(0xCC1C2A6E), Color(0xF70A1030)), surf, h), Offset(w * 0.05f, surf), Size(w * 0.9f, h - surf))
@@ -655,6 +663,8 @@ private fun DrawScope.drawVatFront(surf: Float, now: Long, splashes: MutableList
             drawCircle(Color(0xFF4D72B9), d.r, Offset(d.x, y))
         }
     }
+    // v0.8.0: en las páginas 2 a 10 la tina es otra (pila de piedra, tinaja, peltre…).
+    if (theme != 0) { drawVatTheme(theme, surf, now); return }
     // Duelas de madera a los lados y aros de hierro: la tina del taller.
     for (k in 0..1) {
         val x = if (k == 0) w * 0.03f else w * 0.945f

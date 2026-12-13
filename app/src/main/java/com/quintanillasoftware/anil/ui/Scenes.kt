@@ -65,9 +65,10 @@ private fun h01(i: Int, salt: Int = 0): Float {
  * se mecen y un estante con cántaros y un manojo de jiquilite.
  */
 @Composable
-fun WorkshopBackdrop(modifier: Modifier, decor: Set<Int> = emptySet()) {
+fun WorkshopBackdrop(modifier: Modifier, decor: Set<Int> = emptySet(), theme: Int = 0) {
     val clock = rememberSceneClock()
-    Canvas(modifier) { drawWorkshop(clock.value, decor) }
+    // v0.8.0: cada 30 niveles el taller es otro (WorkshopPages.kt); la página 0 es el de siempre.
+    Canvas(modifier) { if (theme in 1..9) drawWorkshopPage(clock.value, theme, decor) else drawWorkshop(clock.value, decor) }
 }
 
 fun DrawScope.drawWorkshop(now: Long, decor: Set<Int> = emptySet()) {
