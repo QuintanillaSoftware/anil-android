@@ -2,6 +2,8 @@
 # Recorre Añil en el emulador y saca capturas (para revisar el diseño en cada versión).
 # Nunca hace fallar la compilación: si algo no se encuentra, sigue.
 PKG=com.quintanillasoftware.anil
+ADB_BIN=$(command -v adb)
+adb() { timeout 60 "$ADB_BIN" "$@" < /dev/null; }
 mkdir -p capturas
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "capturas/$1.png"; echo "captura $1"; }
 snap() { adb exec-out screencap -p > "capturas/$1.png"; echo "captura $1"; }
@@ -40,7 +42,8 @@ link "anil://debug?nivel=0&resolver=1"; shot 09-encargo-del-dia-resultado 10
 XY=$(find_text "↗ Compartir"); echo "compartir: $XY"
 if [ -n "$XY" ]; then
   adb shell input tap $XY; shot 10-compartir 4
-  adb shell run-as $PKG sh -c 'cat cache/compartir/*.png' > capturas/11-imagen-compartida.png 2>/dev/null || true
+  # Todo el comando va en una sola cadena: si no, el teléfono recibe "sh -c cat" y cat espera para siempre.
+  timeout 30 adb exec-out "run-as $PKG sh -c 'cat cache/compartir/*.png'" < /dev/null > capturas/11-imagen-compartida.png 2>/dev/null || true
   adb logcat -d -s AnilShare:D | sed 's/^.*AnilShare: //' > capturas/12-texto-compartido.txt || true
   adb shell input keyevent KEYCODE_BACK; sleep 2
 fi
