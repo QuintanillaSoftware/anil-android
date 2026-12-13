@@ -67,10 +67,9 @@
     <string name="coach_open">¡Listo! Toca «Desatar y abrir» para ver tu diseño.</string>
     <string name="coach_wrong">Sigue la flecha dorada.</string>
     <string name="hint_btn">Pista · %1$d</string>
-    <string name="hint_intro">¿Atorado? Toca Pista: una animación te muestra el siguiente movimiento. Tienes 2 por nivel y tú decides cuándo usarlas. Pruébala ahora.</string>
+    <string name="hint_intro">¿Atorado? Toca Pista: una animación te muestra el siguiente movimiento. Tienes 2 gratis por nivel y, si necesitas más, ganas una por cada video que veas. Pruébala ahora.</string>
     <string name="hint_intro_wrong">Primero toca Pista (el botón dorado que brilla).</string>
     <string name="hint_back">Volvimos al último paso correcto.</string>
-    <string name="hint_none">Ya no te quedan pistas en este nivel.</string>
     <string name="here">hasta aquí</string>
     <string name="how_to_play">Cómo jugar</string>
     <string name="tut_watch">Mira: la mano hace cada paso por ti.</string>
@@ -224,7 +223,7 @@
         <item>Cuando creas que está lista, toca «Desatar y abrir». Los cordones se sueltan y la tela se desdobla al revés de como la doblaste. Si coincide con el encargo, ¡lo lograste!</item>
         <item>Toca «Doblar» y desliza sobre la tela: a un lado, arriba o abajo la doblas por la mitad. El tinte atraviesa todas las capas, así un solo chapuzón tiñe varias partes a la vez.</item>
         <item>↻ Girar le da un cuarto de vuelta a la tela y no cuenta como movida. Sirve para hundir otro borde.</item>
-        <item>Cada nivel trae 2 pistas. Al tocar «Pista», una mano te muestra el siguiente paso del maestro; si te desviaste, te regresa al último paso correcto. Las pistas de reserva que ganas con estrellas se usan cuando se acaban las del nivel.</item>
+        <item>Cada nivel trae 2 pistas gratis. Al tocar «Pista», una mano te muestra el siguiente paso del maestro: qué doblez hacer, dónde va el cordón (la fila o columna se sombrea en dorado) o cuántas veces girar. Si te desviaste, te regresa al último paso correcto. Cuando se acaban las del nivel se usan las de reserva que ganas con estrellas, y después el botón dice «▶ Pista»: cada video que veas te da una pista más, sin límite.</item>
         <item>El par son las movidas del maestro. Con el par o menos ganas 3 estrellas; con hasta 2 movidas de más, 2; con más, 1. Girar es gratis. Las estrellas abren recompensas.</item>
         <item>↶ deshace la última acción, también un cordón. ↺ empieza el encargo otra vez con la tela nueva.</item>
         <item>Cada inmersión oscurece el azul: celeste, azul y añil profundo. Hunde una vez hondo y otra corto para hacer degradados.</item>
@@ -251,7 +250,7 @@
     <string name="about_web">Sitio web</string>
     <string name="about_privacy_head">Tu privacidad</string>
     <string name="about_privacy_1">Añil no tiene cuentas ni servidores propios: tu progreso, tus estrellas y tus ajustes se guardan solo en tu teléfono.</string>
-    <string name="about_privacy_2">Los videos con recompensa los sirve Google AdMob y solo aparecen cuando tú tocas «Mira un video». No hay otros anuncios ni estadísticas de uso.</string>
+    <string name="about_privacy_2">Los videos con recompensa los sirve Google AdMob y solo aparecen cuando tú los pides: «Mira un video» para una recompensa o «▶ Pista» para una pista más. No hay otros anuncios ni estadísticas de uso.</string>
     <string name="about_privacy_full">Leer la política de privacidad</string>
     <string name="about_privacy_web">Ver la política en la web</string>
     <string name="about_privacy_options">Opciones de privacidad de anuncios</string>
@@ -275,7 +274,7 @@
     </string-array>
     <string name="privacy_title">Política de privacidad</string>
     <string name="privacy_app">Añil: Doblar, amarrar y teñir · %1$s</string>
-    <string name="privacy_updated">Última actualización: 12 de diciembre de 2026</string>
+    <string name="privacy_updated">Última actualización: 13 de diciembre de 2026</string>
     <string name="privacy_contact">Para cualquier pregunta sobre privacidad, escríbenos:</string>
     <string-array name="privacy_titles">
         <item>Quiénes somos</item>
@@ -293,7 +292,7 @@
         <item>Añil: Doblar, amarrar y teñir («Añil» o «el juego») es una aplicación de Quintanilla Software, estudio independiente con sede en El Salvador. Esta política explica qué datos usa el juego, para qué y qué opciones tienes.</item>
         <item>Añil no tiene cuentas, ni registro, ni servidores propios. No pedimos tu nombre, tu correo, tu teléfono, tus contactos, tu ubicación, tus fotos ni tu micrófono.\n\nTu progreso se queda en tu teléfono. Lo único que puede salir del dispositivo son los datos que Google necesita para mostrarte un video con recompensa cuando tú lo pides.</item>
         <item>Tus niveles resueltos, movimientos y estrellas, las recompensas que reclamaste, tus pistas de reserva, la racha del encargo del día y tus ajustes.\n\nSe guardan en un archivo interno de la app. No los enviamos a ningún servidor ni los vemos. Pueden entrar en la copia de seguridad automática de Android de tu cuenta de Google si la tienes activada; esa copia la gestiona Google según tu configuración.</item>
-        <item>Añil solo muestra videos con recompensa, y solo cuando tú tocas «Mira un video» para recibir una recompensa de estrellas. Nunca aparece un anuncio mientras juegas ni sin que lo pidas. El componente de anuncios de Google no se inicia hasta que alcanzas tu primera recompensa.\n\nCuando se usa, el SDK de Google Mobile Ads puede recoger y enviar a Google: el identificador de publicidad del dispositivo, la dirección IP (de la que se deduce una ubicación aproximada), datos técnicos del dispositivo y de la app, tus interacciones con el anuncio y diagnósticos de fallos del propio SDK. Estos datos viajan cifrados y Google los trata conforme a su política: policies.google.com/privacy y policies.google.com/technologies/partner-sites.\n\nSin conexión a internet no se cargan videos y el juego funciona igual: la recompensa te espera.</item>
+        <item>Añil solo muestra videos con recompensa, y solo cuando tú lo pides: al tocar «Mira un video» para recibir una recompensa de estrellas, o «▶ Pista» para recibir una pista más cuando ya usaste las gratis del nivel. Nunca aparece un anuncio mientras juegas ni sin que lo pidas. El componente de anuncios de Google no se inicia hasta que alcanzas tu primera recompensa o se te acaban las pistas gratis de un nivel.\n\nCuando se usa, el SDK de Google Mobile Ads puede recoger y enviar a Google: el identificador de publicidad del dispositivo, la dirección IP (de la que se deduce una ubicación aproximada), datos técnicos del dispositivo y de la app, tus interacciones con el anuncio y diagnósticos de fallos del propio SDK. Estos datos viajan cifrados y Google los trata conforme a su política: policies.google.com/privacy y policies.google.com/technologies/partner-sites.\n\nSin conexión a internet no se cargan videos y el juego funciona igual: la recompensa te espera.</item>
         <item>Si estás en el Espacio Económico Europeo, el Reino Unido, Suiza u otra región que lo exija, el juego te pide tu consentimiento con la herramienta de Google (UMP) antes de mostrar anuncios personalizados. Puedes cambiar tu elección cuando quieras con el botón «Opciones de privacidad de anuncios» en Acerca de.\n\nTambién puedes restablecer o eliminar tu identificador de publicidad, o pedir que no se use para anuncios personalizados, en los ajustes de Android (Google → Anuncios).</item>
         <item>Añil no usa herramientas de analítica ni de seguimiento, y no envía tus partidas ni tus resultados a ningún lado. Tampoco tiene funciones para compartir o publicar tu progreso.</item>
         <item>El juego no pide permisos sensibles. Solo usa internet, el estado de la red y el identificador de publicidad, que necesita el componente de Google para los videos con recompensa.</item>
@@ -301,4 +300,10 @@
         <item>Añil es un puzzle para todo público, pero no está dirigido a menores de 13 años y no recogemos a sabiendas datos de menores. Si crees que un menor nos envió datos por correo, escríbenos y los eliminaremos.</item>
         <item>Puedes pedirnos información, corrección o eliminación de cualquier dato que nos hayas enviado por correo, y retirar tu consentimiento de anuncios personalizados en cualquier momento desde el juego o desde Android.\n\nSi cambia la forma en que el juego usa los datos, actualizaremos esta política y su fecha, y lo diremos en las novedades de la versión.</item>
     </string-array>
+    <!-- v0.6.4: pistas por video -->
+    <string name="hint_btn_video">▶ Pista</string>
+    <string name="hint_btn_loading">Cargando…</string>
+    <string name="hint_video_closed">Para recibir la pista hay que ver el video completo. Puedes intentarlo otra vez.</string>
+    <string name="hint_video_none">No hay video disponible ahora. Revisa tu internet e intenta otra vez.</string>
+    <string name="coach_rotate_n">Toca ↻ Girar %1$d veces seguidas. Girar es gratis.</string>
 </resources>

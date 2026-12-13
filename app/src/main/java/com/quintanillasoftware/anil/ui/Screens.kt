@@ -98,7 +98,7 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
             Screen.INTRO -> IntroScreen(vm)
             Screen.HOME -> HomeScreen(vm)
             Screen.LEVELS -> LevelsScreen(vm)
-            Screen.GAME -> GameScreen(vm)
+            Screen.GAME -> GameScreen(vm, ads)
             Screen.TUTORIAL -> TutorialScreen(vm)
             Screen.GUIDE -> GuideScreen(vm)
             Screen.ABOUT -> AboutScreen(vm, ads, aboutScroll)
@@ -227,7 +227,7 @@ fun HomeScreen(vm: GameViewModel) {
 
 // ---------------------------------------------------------------- Juego
 @Composable
-fun GameScreen(vm: GameViewModel) {
+fun GameScreen(vm: GameViewModel, ads: AdService) {
     val o = vm.order ?: return
     BackHandler { if (!vm.opening) vm.screen = Screen.HOME }
     var big by remember { mutableStateOf(false) }
@@ -237,6 +237,35 @@ fun GameScreen(vm: GameViewModel) {
     val beat by beatT.animateFloat(1f, 1.05f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "latido")
     var nudgeOn by remember { mutableStateOf(false) }
     LaunchedEffect(vm.nudge) { if (vm.nudge != null) { nudgeOn = true; kotlinx.coroutines.delay(2600); nudgeOn = false } }
+    // Pistas por video: cuando se acaban las gratis y las de reserva, cada pista sale de un video con recompensa.
+    val activity = androidx.compose.ui.platform.LocalContext.current.findActivity()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var videoLoading by remember { mutableStateOf(false) }
+    val needVideo = vm.hintNeedsVideo && !vm.guided
+    // El video se precarga en silencio en cuanto hace falta (el aviso de consentimiento, si lo exige la ley, solo al tocar).
+    LaunchedEffect(needVideo) { if (needVideo && activity != null) ads.prepare(activity, allowConsentForm = false, mutedAds = !vm.data.sound) }
+    fun hintByVideo() {
+        val act = activity ?: return
+        if (videoLoading || vm.busy || vm.outcome != null) return
+        if (vm.hintShowing) { vm.hint(); return }
+        videoLoading = true
+        ads.prepare(act, allowConsentForm = true, mutedAds = !vm.data.sound)
+        scope.launch {
+            var waited = 0
+            while (!ads.rewardedReady() && waited < 10_000) { kotlinx.coroutines.delay(250); waited += 250 }
+            if (!ads.rewardedReady()) { videoLoading = false; vm.hintVideoFailed(closedEarly = false); return@launch }
+            SoundPlayer.stopAmbient()
+            ads.showRewarded(act) { res ->
+                videoLoading = false
+                when (res) {
+                    AdService.RewardResult.EARNED -> vm.hint(fromVideo = true)
+                    AdService.RewardResult.CLOSED_EARLY -> vm.hintVideoFailed(closedEarly = true)
+                    AdService.RewardResult.UNAVAILABLE -> vm.hintVideoFailed(closedEarly = false)
+                }
+                if (vm.data.sound) SoundPlayer.startAmbient()
+            }
+        }
+    }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             Row(
@@ -274,6 +303,7 @@ fun GameScreen(vm: GameViewModel) {
                 vm.hintIntro -> stringResource(R.string.hint_intro)
                 vm.coachStep == null -> null
                 vm.coachOpen -> stringResource(R.string.coach_open)
+                cOp == Op.Rotate && vm.coachRotations >= 2 -> stringResource(R.string.coach_rotate_n, vm.coachRotations)
                 cOp == Op.Rotate -> stringResource(R.string.coach_rotate)
                 needMode != null && needMode != vm.mode -> stringResource(R.string.coach_tap_mode, stringResource(modeName.getValue(needMode)))
                 cOp is Op.Fold -> stringResource(R.string.coach_fold)
@@ -300,10 +330,14 @@ fun GameScreen(vm: GameViewModel) {
                     Spacer(Modifier.width(8.dp))
                     val reserve = vm.data.reserveHints
                     Pill(
-                        if (!vm.hintIntro && vm.hintsLeft == 0 && reserve > 0) stringResource(R.string.hint_btn_reserve, reserve)
-                        else stringResource(R.string.hint_btn, if (vm.hintIntro) HINTS_PER_LEVEL else vm.hintsLeft),
-                        primary = vm.hintIntro, glow = vm.hintIntro, enabled = vm.hintIntro || vm.hintsLeft > 0 || reserve > 0,
-                    ) { vm.hint() }
+                        when {
+                            videoLoading -> stringResource(R.string.hint_btn_loading)
+                            needVideo -> stringResource(R.string.hint_btn_video)
+                            !vm.hintIntro && vm.hintsLeft == 0 && reserve > 0 -> stringResource(R.string.hint_btn_reserve, reserve)
+                            else -> stringResource(R.string.hint_btn, if (vm.hintIntro) HINTS_PER_LEVEL else vm.hintsLeft)
+                        },
+                        primary = vm.hintIntro, glow = vm.hintIntro, enabled = !videoLoading,
+                    ) { if (needVideo) hintByVideo() else vm.hint() }
                 }
             }
             // Herramienta nueva en este nivel: invita a verla en la guía.
@@ -332,8 +366,9 @@ fun GameScreen(vm: GameViewModel) {
                     Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy && !vm.guided) { vm.undo() }
                         Pill("↺", Modifier.width(52.dp), enabled = !vm.opening) { vm.restart() }
+                        val turns = if (cOp == Op.Rotate && !vm.hintIntro) vm.coachRotations else 0
                         Pill(
-                            stringResource(R.string.rotate), Modifier.weight(1f), enabled = !vm.busy && !o.noRotate,
+                            stringResource(R.string.rotate) + if (turns >= 2) " ×$turns" else "", Modifier.weight(1f), enabled = !vm.busy && !o.noRotate,
                             glow = cOp == Op.Rotate && !vm.hintIntro,
                         ) { vm.act(Op.Rotate) }
                         Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy, glow = vm.coachOpen) { vm.open() }

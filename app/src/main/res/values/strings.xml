@@ -68,10 +68,9 @@
     <string name="coach_open">Done! Tap “Untie and open” to see your design.</string>
     <string name="coach_wrong">Follow the golden arrow.</string>
     <string name="hint_btn">Hint · %1$d</string>
-    <string name="hint_intro">Stuck? Tap Hint: an animation shows you the next move. You get 2 per level and you decide when to use them. Try it now.</string>
+    <string name="hint_intro">Stuck? Tap Hint: an animation shows you the next move. You get 2 free per level and, if you need more, you earn one for each video you watch. Try it now.</string>
     <string name="hint_intro_wrong">First tap Hint (the glowing golden button).</string>
     <string name="hint_back">Back to the last correct step.</string>
-    <string name="hint_none">No hints left on this level.</string>
     <string name="here">to here</string>
     <string name="how_to_play">How to play</string>
     <string name="tut_watch">Watch: the hand does every step for you.</string>
@@ -225,7 +224,7 @@
         <item>When you think it\'s ready, tap “Untie and open”. The cords come off and the cloth unfolds in reverse. If it matches the order, you did it!</item>
         <item>Tap “Fold” and swipe over the cloth: sideways, up or down folds it in half. The dye soaks through every layer, so one dip dyes several parts at once.</item>
         <item>↻ Turn gives the cloth a quarter turn and doesn\'t count as a move. Use it to dip another edge.</item>
-        <item>Each level has 2 hints. Tap “Hint” and a hand shows you the master\'s next step; if you went off track, it takes you back to the last right step. Spare hints you earn with stars are used when the level\'s run out.</item>
+        <item>Each level has 2 free hints. Tap “Hint” and a hand shows you the master\'s next step: which fold to make, where the cord goes (the row or column is shaded in gold) or how many times to turn. If you went off track, it takes you back to the last right step. When the level\'s hints run out, the spare hints you earn with stars are used, and after that the button says “▶ Hint”: each video you watch gives you one more hint, with no limit.</item>
         <item>Par is the master\'s number of moves. Par or less earns 3 stars; up to 2 extra moves, 2; more, 1. Turning is free. Stars open rewards.</item>
         <item>↶ undoes the last action, a cord too. ↺ starts the order again with fresh cloth.</item>
         <item>Every dip darkens the blue: light, medium and deep indigo. Dip once deep and once short to make gradients.</item>
@@ -252,7 +251,7 @@
     <string name="about_web">Website</string>
     <string name="about_privacy_head">Your privacy</string>
     <string name="about_privacy_1">Añil has no accounts and no servers of its own: your progress, stars and settings are stored only on your phone.</string>
-    <string name="about_privacy_2">Rewarded videos are served by Google AdMob and only appear when you tap “Watch a video”. There are no other ads and no usage analytics.</string>
+    <string name="about_privacy_2">Rewarded videos are served by Google AdMob and only appear when you ask for them: “Watch a video” for a reward or “▶ Hint” for one more hint. There are no other ads and no usage analytics.</string>
     <string name="about_privacy_full">Read the privacy policy</string>
     <string name="about_privacy_web">See the policy on the web</string>
     <string name="about_privacy_options">Ad privacy options</string>
@@ -276,7 +275,7 @@
     </string-array>
     <string name="privacy_title">Privacy policy</string>
     <string name="privacy_app">Añil: Fold, tie and dye · %1$s</string>
-    <string name="privacy_updated">Last updated: December 12, 2026</string>
+    <string name="privacy_updated">Last updated: December 13, 2026</string>
     <string name="privacy_contact">For any privacy question, write to us:</string>
     <string-array name="privacy_titles">
         <item>Who we are</item>
@@ -294,7 +293,7 @@
         <item>Añil: Fold, tie and dye (“Añil” or “the game”) is an app by Quintanilla Software, an independent studio based in El Salvador. This policy explains what data the game uses, why, and what choices you have.</item>
         <item>Añil has no accounts, no sign-up and no servers of its own. We don\'t ask for your name, email, phone number, contacts, location, photos or microphone.\n\nYour progress stays on your phone. The only data that may leave the device is what Google needs to show you a rewarded video when you ask for one.</item>
         <item>Your solved levels, moves and stars, the rewards you claimed, your reserve hints, the daily order streak and your settings.\n\nThey are stored in an internal app file. We don\'t send them to any server and we never see them. They may be included in Android\'s automatic backup to your Google account if you have it turned on; Google manages that backup according to your settings.</item>
-        <item>Añil only shows rewarded videos, and only when you tap “Watch a video” to receive a star reward. An ad never appears while you play or without you asking. Google\'s ads component doesn\'t start until you reach your first reward.\n\nWhen used, the Google Mobile Ads SDK may collect and send to Google: the device\'s advertising ID, the IP address (from which an approximate location is inferred), technical data about the device and app, your interactions with the ad and crash diagnostics of the SDK itself. This data is encrypted in transit and Google handles it under its policy: policies.google.com/privacy and policies.google.com/technologies/partner-sites.\n\nWithout an internet connection no videos load and the game works the same: the reward waits for you.</item>
+        <item>Añil only shows rewarded videos, and only when you ask: when you tap “Watch a video” to receive a star reward, or “▶ Hint” to get one more hint after using the level\'s free ones. An ad never appears while you play or without you asking. Google\'s ads component doesn\'t start until you reach your first reward or run out of free hints on a level.\n\nWhen used, the Google Mobile Ads SDK may collect and send to Google: the device\'s advertising ID, the IP address (from which an approximate location is inferred), technical data about the device and app, your interactions with the ad and crash diagnostics of the SDK itself. This data is encrypted in transit and Google handles it under its policy: policies.google.com/privacy and policies.google.com/technologies/partner-sites.\n\nWithout an internet connection no videos load and the game works the same: the reward waits for you.</item>
         <item>If you are in the European Economic Area, the United Kingdom, Switzerland or another region that requires it, the game asks for your consent with Google\'s tool (UMP) before showing personalized ads. You can change your choice at any time with the “Ad privacy options” button in About.\n\nYou can also reset or delete your advertising ID, or opt out of personalized ads, in Android settings (Google → Ads).</item>
         <item>Añil uses no analytics or tracking tools and doesn\'t send your games or results anywhere. It has no features to share or publish your progress either.</item>
         <item>The game asks for no sensitive permissions. It only uses internet, network state and the advertising ID, which Google\'s component needs for rewarded videos.</item>
@@ -302,4 +301,10 @@
         <item>Añil is a puzzle for everyone, but it is not directed at children under 13 and we don\'t knowingly collect data from children. If you believe a child sent us data by email, write to us and we will delete it.</item>
         <item>You can ask us for access to, correction or deletion of any data you sent us by email, and withdraw your consent to personalized ads at any time from the game or from Android.\n\nIf the way the game uses data changes, we will update this policy and its date, and mention it in the release notes.</item>
     </string-array>
+    <!-- v0.6.4: hints by video -->
+    <string name="hint_btn_video">▶ Hint</string>
+    <string name="hint_btn_loading">Loading…</string>
+    <string name="hint_video_closed">You need to watch the whole video to get the hint. You can try again.</string>
+    <string name="hint_video_none">No video available right now. Check your internet and try again.</string>
+    <string name="coach_rotate_n">Tap ↻ Turn %1$d times in a row. Turning is free.</string>
 </resources>

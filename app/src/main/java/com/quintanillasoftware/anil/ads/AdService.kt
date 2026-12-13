@@ -21,10 +21,12 @@ import java.util.concurrent.Executors
 /**
  * Único punto de contacto con AdMob (GMA Next-Gen SDK, el mismo de Constelia)
  * y con el aviso de consentimiento (UMP). Añil solo usa VIDEOS CON RECOMPENSA,
- * y solo cuando el jugador toca "Mira un video" para recibir una recompensa
- * de estrellas. Nunca aparece un anuncio sin que el jugador lo pida.
+ * y solo cuando el jugador los pide: "Mira un video" (recompensa de estrellas)
+ * o "▶ Pista" (una pista más, cuando ya usó las gratis del nivel).
+ * Nunca aparece un anuncio sin que el jugador lo pida.
  *
- *  - El SDK no se inicia hasta que el jugador alcanza su primera recompensa.
+ *  - El SDK no se inicia hasta que el jugador alcanza su primera recompensa
+ *    o se le acaban las pistas gratis de un nivel.
  *  - Sin internet simplemente no hay video (la recompensa espera).
  *  - Los callbacks del SDK pueden llegar en otro hilo: todo pasa al hilo principal.
  */

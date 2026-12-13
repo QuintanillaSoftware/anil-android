@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity() {
      * Solo en la versión debug: anil://debug?nivel=5&pasos=3 abre el nivel 5 con
      * 3 pasos de la solución hechos; &resolver=1 la termina y abre la tela
      * (nivel=0 abre el Encargo del día); &modo=tenir|amarrar|doblar elige el modo
-     * y &pista=1 usa una pista. Lo usan las
+     * y &pista=1 usa una pista (&pista=video, una ganada con video; &sinpistas=1 gasta las gratis). Lo usan las
      * capturas automáticas de la CI. En la versión de Play no hace nada.
      */
     private fun handleDebugLink(intent: Intent?) {
@@ -73,7 +73,12 @@ class MainActivity : ComponentActivity() {
         val modo = when (data.getQueryParameter("modo")) { "tenir" -> Mode.DYE; "amarrar" -> Mode.TIE; "doblar" -> Mode.FOLD; else -> null }
         vm.debugOpen(nivel - 1, pasos, resolver)
         modo?.let { vm.mode = it }
-        if (data.getQueryParameter("pista") != null) vm.hint()
+        if (data.getQueryParameter("sinpistas") != null) vm.debugNoHints()
+        when (data.getQueryParameter("pista")) {
+            null -> {}
+            "video" -> vm.hint(fromVideo = true)
+            else -> vm.hint()
+        }
     }
 
     override fun onResume() {

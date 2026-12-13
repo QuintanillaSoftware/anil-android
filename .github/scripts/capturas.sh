@@ -22,41 +22,40 @@ geo() {
 slide() { local i; for i in $(seq 1 "$5"); do mev MOVE $(( $1 + ($3 - $1) * i / $5 )) $(( $2 + ($4 - $2) * i / $5 )); done; }
 
 # Portada: el crédito del estudio ahora es un enlace.
+adb shell cmd locale set-app-locales $PKG --locales es-419 || true
 adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null
 sleep 9
-link "anil://debug?pantalla=inicio"; shot 01-portada 3
-adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 15 / 100)) 300; shot 02-portada-enlace 2
-# Acerca de y política de privacidad.
-link "anil://debug?pantalla=acerca"; shot 03-acerca 3
-shot 03b-acerca-vivo 2.5
-shot 03c-acerca-vivo 3.5
-adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 25 / 100)) 500; shot 04-acerca-privacidad 2
-adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 15 / 100)) 300; shot 05-acerca-creditos 2
-link "anil://debug?pantalla=privacidad"; shot 06-privacidad 3
-adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 20 / 100)) 400; shot 07-privacidad-abajo 2
-
-# Amarre, primeros niveles: línea punteada donde va el cordón.
-link "anil://debug?progreso=4&nivel=5&modo=amarrar"; shot 07b-amarre-guia 3
-# Amarre: nivel 5 con su cordón puesto en la columna 2.
-adb logcat -c
-link "anil://debug?progreso=4&nivel=5&pasos=1&modo=amarrar"; shot 08-amarre-puesto 3
-geo
-if [ -n "$CS" ] && [ "$TA" = "COL" ]; then
-  # Agarrar el cordón y correrlo despacio hacia la derecha: cae hilo por hilo.
-  mev DOWN $TX $TY; sleep 0.3
-  slide $TX $TY $((TX + CS * 13 / 10)) $TY 8; sleep 0.4
-  snap 09-amarre-arrastrando
-  slide $((TX + CS * 13 / 10)) $TY $((TX + CS * 2)) $TY 4; sleep 0.2
-  mev UP $((TX + CS * 2)) $TY
-  shot 10-amarre-movido 1.5
-  # Cordón nuevo: el dedo se apoya en la fila 2 y desliza; antes de soltar se marca el hilo.
-  RY=$((BY + CS * 3 / 2)); RX=$((BX + CS / 3))
-  mev DOWN $RX $RY; sleep 0.2
-  slide $RX $RY $((RX + CS * 3)) $((RY + CS / 3)) 6; sleep 0.4
-  snap 11-amarre-nuevo-marca
-  mev UP $((RX + CS * 3)) $((RY + CS / 3))
-  shot 12-amarre-nuevo-puesto 1.5
+link "anil://debug?pantalla=inicio"; shot 00-portada 3
+# v0.6.4: pistas dinámicas y pistas por video.
+# Busca un texto en pantalla (uiautomator) y devuelve el centro "x y".
+find_text() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -F "text=\"$1\"" | head -1 \
+    | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ' \
+    | awk '{ if (NF == 4) print int(($1 + $3) / 2), int(($2 + $4) / 2) }'
+}
+# Pista de doblez (nivel 8, primer paso).
+link "anil://debug?progreso=7&nivel=8&pista=1"; shot 01-pista-doblez 3
+# Pista de girar varias veces: nivel 8 tras teñir pide girar 3 veces; luego 2.
+link "anil://debug?progreso=7&nivel=8&pasos=4&pista=1"; shot 02-pista-girar-3-veces 3
+link "anil://debug?progreso=7&nivel=8&pasos=5&pista=1"; shot 03-pista-girar-2-veces 3
+# Pista de amarre: la fila o columna del cordón se sombrea (nivel 15, antes y después de tocar Amarrar).
+link "anil://debug?progreso=14&nivel=15&pasos=2&pista=1"; shot 04-pista-amarre-sombra 3
+link "anil://debug?progreso=14&nivel=15&pasos=2&pista=1&modo=amarrar"; shot 05-pista-amarre-modo 3
+# Sin pistas gratis: el botón pasa a "▶ Pista" (una por video).
+link "anil://debug?progreso=7&nivel=8&sinpistas=1"; shot 06-boton-pista-video 4
+# Tocar "▶ Pista": carga y muestra un video de PRUEBA de Google (si el emulador tiene internet).
+XY=$(find_text "▶ Pista"); echo "boton video: $XY"
+if [ -n "$XY" ]; then
+  adb shell input tap $XY; shot 07-video-cargando 1
+  shot 08-video-de-prueba 12
+  adb shell input keyevent KEYCODE_BACK; sleep 2; snap 09-despues-del-video
 fi
-# Guía de amarrar (texto nuevo).
+# Lo que se ve al ganar la pista con el video (simulado en debug).
+link "anil://debug?progreso=7&nivel=8&pasos=1&sinpistas=1&pista=video"; shot 10-pista-ganada-con-video 3
+# Política de privacidad y Acerca de (texto actualizado).
+link "anil://debug?pantalla=acerca"; sleep 3
+adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 25 / 100)) 500; shot 11-acerca-privacidad 2
+link "anil://debug?pantalla=privacidad"; sleep 3
+adb shell input swipe $CX $((H * 70 / 100)) $CX $((H * 30 / 100)) 400; shot 12-privacidad-videos 2
 link "anil://debug?progreso=40&reclamadas=3&pantalla=guia"; shot 13-guia 3
-link "anil://debug?pantalla=demo&cap=8"; shot 14-guia-amarrar 4

@@ -188,7 +188,25 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     var hintIntro by mutableStateOf(false); private set
 
     /** La acción que la guía muestra ahora; null con guía activa = "Desatar y abrir". */
-    val coachOp: Op? get() = coachStep?.let { order?.solution?.getOrNull(it) }
+    val coachOp: Op? get() = if (rotateBack > 0) Op.Rotate else coachStep?.let { order?.solution?.getOrNull(it) }
+
+    /**
+     * Pista a la vista pero el jugador giró de más: cuántos giros faltan para volver
+     * a la tela del paso que se muestra (0 si ya está ahí o si no se arregla girando).
+     */
+    private val rotateBack: Int
+        get() {
+            val st = coachStep ?: return 0
+            if (guided) return 0
+            val want = path.getOrNull(st) ?: return 0
+            if (cloth == want) return 0
+            var c = cloth
+            for (k in 1..3) {
+                c = Cloth.apply(c, Op.Rotate)?.first ?: return 0
+                if (c == want) return k
+            }
+            return 0
+        }
     val coachOpen: Boolean get() = coachStep != null && coachOp == null
 
     private fun stepOf(c: ClothState): Int? = path.indices.lastOrNull { path[it] == c }
@@ -211,10 +229,35 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         coachStep = if (guided) stepOf(cloth) ?: coachStep else null
     }
 
-    /** Usa una pista: muestra con animación el siguiente movimiento del maestro. */
-    fun hint() {
+    /** ¿Ya no quedan pistas gratis ni de reserva? Entonces la siguiente se gana con un video. */
+    val hintNeedsVideo: Boolean get() = !hintIntro && hintsLeft <= 0 && data.reserveHints <= 0
+
+    /** ¿La pista ya está a la vista? (no se cobra otra por lo mismo). */
+    val hintShowing: Boolean get() = !guided && coachStep != null && !hintIntro
+
+    /**
+     * Giros seguidos que pide la pista desde el paso que se muestra (0 si no toca girar).
+     * Así la barra dice "Gira la tela 2 veces" y el botón Girar late hasta completarlos.
+     */
+    val coachRotations: Int
+        get() {
+            val st = coachStep ?: return 0
+            val sol = order?.solution ?: return 0
+            var k = 0
+            while (sol.getOrNull(st + k) == Op.Rotate) k++
+            return (rotateBack + k) % 4
+        }
+
+    /**
+     * Usa una pista: muestra con animación el siguiente movimiento del maestro.
+     * Primero las 2 gratis del nivel, luego las de reserva; después, una por video
+     * ([fromVideo] = true cuando AdMob avisó que el video se vio completo).
+     */
+    fun hint(fromVideo: Boolean = false) {
         if (busy || outcome != null) return
-        if (!hintIntro && hintsLeft <= 0 && data.reserveHints <= 0) { nudge = R.string.hint_none to nowMs(); return }
+        // Si la pista ya se está mostrando, no se gasta otra.
+        if (hintShowing) { SoundPlayer.play(Sfx.TAP); return }
+        if (!fromVideo && hintNeedsVideo) return
         var step = stepOf(cloth)
         if (step == null) {
             // Te desviaste: vuelve al último estado que sí iba por el camino del maestro.
@@ -230,6 +273,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         }
         if (step == null) return
         when {
+            fromVideo -> {}
             hintIntro -> hintIntro = false
             hintsLeft > 0 -> hintsLeft--
             else -> { data = data.copy(reserveHints = data.reserveHints - 1); store.save(data) }
@@ -237,6 +281,14 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         coachStep = step
         SoundPlayer.play(Sfx.TAP)
     }
+
+    /** Pista por video: avisa en la barra si el video no se pudo ver completo. */
+    fun hintVideoFailed(closedEarly: Boolean) {
+        nudge = (if (closedEarly) R.string.hint_video_closed else R.string.hint_video_none) to nowMs()
+    }
+
+    /** Solo depuración: deja el nivel sin pistas gratis (para ver el botón del video). */
+    fun debugNoHints() { hintsLeft = 0; hintIntro = false; data = data.copy(reserveHints = 0) }
 
     private data class Snap(val cloth: ClothState, val log: List<Effect>, val moves: Int)
     private val undo = ArrayList<Snap>()
@@ -322,7 +374,11 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         }
         // La pista dura un movimiento (o los giros que falten para volver al camino).
         if (guided) refreshCoach()
-        else if (coachStep != null) coachStep = if (op == Op.Rotate && stepOf(cloth) == null) coachStep else null
+        else if (coachStep != null) coachStep = when {
+            // Girar es gratis: la pista sigue viva durante los giros y muestra el movimiento que sigue.
+            op == Op.Rotate -> stepOf(cloth) ?: coachStep
+            else -> null
+        }
         return true
     }
 

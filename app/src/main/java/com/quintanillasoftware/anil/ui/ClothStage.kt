@@ -499,6 +499,18 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
             is Op.Dip -> vm.mode == Mode.DYE
             else -> false
         }
+        // Pista de amarre: la fila o columna donde va el cordón queda sombreada en dorado (en cualquier modo).
+        if (an == null && !vm.opening && cOp is Op.Tie) {
+            val b = vm.cloth.box
+            val line = cOp.line
+            val (p0, p1) = if (line.axis == Axis.ROW) scr(camNow, b.x0.toFloat(), line.v.toFloat()) to scr(camNow, b.x1 + 1f, line.v + 1f)
+            else scr(camNow, line.v.toFloat(), b.y0.toFloat()) to scr(camNow, line.v + 1f, b.y1 + 1f)
+            val tlB = Offset(minOf(p0.x, p1.x), minOf(p0.y, p1.y))
+            val szB = Size(kotlin.math.abs(p1.x - p0.x), kotlin.math.abs(p1.y - p0.y))
+            val glow = 0.5f + 0.5f * sin(now / 300f)
+            drawRect(Workshop.Gold.copy(alpha = 0.22f + 0.2f * glow), tlB, szB)
+            drawRect(Workshop.Gold.copy(alpha = 0.6f + 0.35f * glow), tlB, szB, style = Stroke(2.5.dp.toPx()))
+        }
         if (guideOn) {
             val ph = (now % 1700L) / 1700f
             val b = vm.cloth.box
