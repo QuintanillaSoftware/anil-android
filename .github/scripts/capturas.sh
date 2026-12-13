@@ -1,7 +1,7 @@
 #!/bin/bash
 # Recorre Añil en el emulador y saca capturas (para revisar el diseño en cada versión).
 # Nunca hace fallar la compilación: si algo no se encuentra, sigue.
-# v0.9.0: Ajustes nuevos e idiomas (español, inglés, francés y portugués).
+# v0.9.1: logo del michi. v0.9.0: Ajustes nuevos e idiomas (español, inglés, francés y portugués).
 PKG=com.quintanillasoftware.anil
 ADB_BIN=$(command -v adb)
 adb() { timeout 60 "$ADB_BIN" "$@" < /dev/null; }
@@ -21,6 +21,15 @@ find_text() {
 tap_text() { local p; p=$(find_text "$1"); [ -n "$p" ] && adb shell input tap $p && return 0; echo "no se encontró: $1"; return 1; }
 lang() { adb shell cmd locale set-app-locales $PKG --locales "$1" || true; sleep 3; }
 start() { adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 9; }
+
+# --- v0.9.1: el logo «Michi del taller» en el ícono, la portada y Acerca de ---
+lang es-419
+start
+link "anil://debug?progreso=12&pantalla=inicio"; shot logo-portada 5
+link "anil://debug?pantalla=acerca"; shot logo-acerca 4
+adb shell input keyevent KEYCODE_HOME; sleep 3
+adb shell input swipe $CX $((H * 85 / 100)) $CX $((H * 20 / 100)) 500; shot logo-cajon-de-apps 4
+adb shell input keyevent KEYCODE_HOME; sleep 2
 
 # --- Ajustes en español (idioma por defecto del teléfono de prueba) ---
 adb shell cmd locale set-app-locales $PKG --locales "" 2>/dev/null || true

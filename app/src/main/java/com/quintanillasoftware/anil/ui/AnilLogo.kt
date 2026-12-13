@@ -35,9 +35,9 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 /**
- * El nombre del juego con el logo «Tela en la tina»: las letras salen teñidas
+ * El nombre del juego con el logo «Michi del taller»: las letras salen teñidas
  * hasta la mitad (arriba crudo, abajo añil, con el borde del tinte ondeando) y
- * la tilde de la ñ es el cordón café del amarre.
+ * la tilde de la ñ son las dos orejitas del michi.
  */
 @Composable
 fun AnilWordmark(
@@ -45,7 +45,8 @@ fun AnilWordmark(
     modifier: Modifier = Modifier,
     top: Color = Color(0xFFFFF6E6),
     bottom: Color = Color(0xFF8FB2DE),
-    cord: Color = Color(0xFFC8955A),
+    ear: Color = Color(0xFFFFF6E6),
+    earInside: Color = Color(0xFFFF7A6B),
     shadow: Boolean = true,
     animate: Boolean = true,
 ) {
@@ -88,18 +89,25 @@ fun AnilWordmark(
                 lineTo(size.width, size.height); lineTo(0f, size.height); close()
             }
             clipPath(dye) { drawText(layoutPlain, color = bottom) }
-            // La tilde: el cordón del amarre, con su nudo.
+            // La tilde: las orejitas del michi, que se mueven de vez en cuando.
             val n = layout.getBoundingBox(1)
             val cx = n.center.x
-            val ty = base - px * 0.80f
+            val ty = base - px * 0.74f
             val s = px / 120f
-            val tilde = Path().apply {
-                moveTo(cx - 26 * s, ty + 4 * s)
-                quadraticTo(cx - 13 * s, ty - 12 * s, cx, ty)
-                quadraticTo(cx + 13 * s, ty + 12 * s, cx + 26 * s, ty - 4 * s)
+            val twitch = if (animate && wave in 0.80f..0.86f) sin((wave - 0.80f) / 0.06f * PI.toFloat()) * 4f * s else 0f
+            fun drawEar(dir: Float, lift: Float) {
+                val baseOut = cx + dir * 25 * s
+                val baseIn = cx + dir * 5 * s
+                val tip = Offset(cx + dir * 19 * s, ty - 22 * s - lift)
+                drawPath(Path().apply {
+                    moveTo(baseOut, ty + 4 * s); lineTo(tip.x, tip.y); lineTo(baseIn, ty - 2 * s); close()
+                }, ear)
+                drawPath(Path().apply {
+                    moveTo(cx + dir * 20.5f * s, ty - 1 * s); lineTo(tip.x - dir * 0.5f * s, tip.y + 8 * s); lineTo(cx + dir * 11 * s, ty - 3 * s); close()
+                }, earInside)
             }
-            drawPath(tilde, cord, style = Stroke(width = 7.5f * s, cap = StrokeCap.Round))
-            drawCircle(Color(0xFF8A5A2E), 4.2f * s, Offset(cx, ty))
+            drawEar(-1f, 0f)
+            drawEar(1f, twitch)
         }
     }
 }

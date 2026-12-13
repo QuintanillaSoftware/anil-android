@@ -94,7 +94,7 @@ fun AboutScreen(vm: GameViewModel, ads: AdService, scroll: ScrollState) {
             Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // --- El juego: su logo «Tela en la tina» y el nombre teñido a medias.
+            // --- El juego: su logo «Michi del taller» y el nombre teñido a medias.
             Image(
                 painterResource(R.drawable.logo_anil), contentDescription = null,
                 modifier = Modifier.size(92.dp).graphicsLayer { rotationZ = sin(clock.value / 1000f * 1.3f) * 2f },

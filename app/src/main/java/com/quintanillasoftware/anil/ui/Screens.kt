@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -206,7 +208,14 @@ fun HomeScreen(vm: GameViewModel) {
             Box(Modifier.fillMaxWidth().height(sceneH)) {
                 HomeScene(showcase, Modifier.fillMaxSize(), vm.decor)
                 Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    AnilWordmark(60.sp)
+                    // El logo «Michi del taller» junto al nombre, mirando la tina.
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painterResource(R.drawable.logo_anil), contentDescription = null,
+                            modifier = Modifier.padding(end = 10.dp).size(58.dp).clip(RoundedCornerShape(14.dp)),
+                        )
+                        AnilWordmark(60.sp)
+                    }
                 }
             }
             // La mitad de abajo es la tina por dentro: el añil sube, burbujea y fermenta.
