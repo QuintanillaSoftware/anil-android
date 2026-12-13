@@ -5,6 +5,15 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.10.0 (el Cuaderno del tintorero a la luz del candil)
+
+- **Cuaderno rediseñado:** de noche, sobre la mesa de tablones del taller, el cuaderno son hojas de papel crudo cosidas con hilo de añil. Arriba se mece un candil de barro con su llama; su luz respira sobre el papel, cae polvo dorado y tres palomillas lo rondan. Tocar un espacio vacío deja caer una gota de añil que se abre en anillos (y una palomilla vuela a verla).
+- **Tus números:** cada uno con su dibujo a tinta y su animación propia (la estrella gira, la llama tiembla, la gota cae en la tina, el cordón se amarra, la tela se dobla…). Al tocarlo, el número se vuelve a escribir contando desde 0.
+- **Logros como muestras de tela clavadas con alfiler:** el añil sube en la muestra según el avance (con su ola), el dibujo de amarrado aparece al ganar el logro (antes se ve a lápiz) con costura dorada, y el avance es una costura de hilo con su aguja. Al tocar una muestra a medias se hunde, sale verde y se oxida a azul; una ganada gira y suelta chispas.
+- **Cordel de 17 cuentas** (dorada, azul o cruda según el logro): tocar una cuenta lleva a su logro.
+- Entre las hojas, un lápiz que rueda, un carrete que gira y unas tijeras que cortan. Con «Reducir movimiento» todo va más lento y las hojas no se ladean.
+- Los números, los logros y los textos en los 4 idiomas no cambian.
+
 ## Novedades de la v0.8.0 (un lugar, un taller y una tela cada 30 niveles)
 
 - **Mapa:** cinco lugares nuevos para que no se repita la noche de volcanes: el tiangue del pueblo (151–180), el invierno con lluvias (181–210), los cafetales de la neblina (211–240), Joya de Cerén y el azul maya (241–270) y las fiestas patronales (271–300). Cada uno con sus colores, su gente y su movimiento. Del 31 al 150 todo sigue igual. Después del 300 se repiten de la noche de volcanes a las fiestas.
