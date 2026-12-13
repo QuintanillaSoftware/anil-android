@@ -1,6 +1,7 @@
 package com.quintanillasoftware.anil
 
 import android.app.Application
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -19,6 +20,11 @@ class AnilApp : Application() {
 
 class MainActivity : ComponentActivity() {
     private val vm: GameViewModel by viewModels()
+
+    // v0.9.0: en Android 7–12 el idioma elegido en Ajustes se aplica aquí.
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(com.quintanillasoftware.anil.data.Language.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,6 +67,13 @@ class MainActivity : ComponentActivity() {
         // v0.7.0: &contraste=1|0 y &movimiento=1|0 (reducir movimiento) para las capturas.
         data.getQueryParameter("contraste")?.let { vm.setHighContrast(it == "1") }
         data.getQueryParameter("movimiento")?.let { vm.setReduceMotion(it == "1") }
+        // v0.9.0: &zurdo=1, &rapida=1, &encendida=1, &aviso=1 (sin pedir permiso), &musica=0..100.
+        data.getQueryParameter("zurdo")?.let { vm.setLeftHanded(it == "1") }
+        data.getQueryParameter("rapida")?.let { vm.setFastVat(it == "1") }
+        data.getQueryParameter("encendida")?.let { vm.setKeepAwake(it == "1") }
+        data.getQueryParameter("aviso")?.let { vm.setRemind(it == "1") }
+        data.getQueryParameter("musica")?.toIntOrNull()?.let { vm.setMusicVol(it) }
+        data.getQueryParameter("bajar")?.toIntOrNull()?.let { vm.settingsScrollTo = it }
         when (data.getQueryParameter("pantalla")) {
             "ajustes" -> { vm.screen = Screen.SETTINGS; return }
             "cuaderno" -> { vm.screen = Screen.NOTEBOOK; return }

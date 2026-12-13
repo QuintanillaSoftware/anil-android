@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.9.0: português (do Brasil, também serve para Portugal). Os nomes próprios (Doña Rosa, torogoz, jiquilite, Joya de Cerén) ficam em espanhol. -->
+<resources>
+    <string name="tagline">Dobrar · Amarrar · Tingir</string>
+    <string name="studio">Um jogo da Quintanilla Software</string>
+    <string name="fact">O anil salvadorenho vem do jiquilite (Indigofera suffruticosa).</string>
+    <string name="play_path">Continuar · Nível %1$d</string>
+    <string name="levels">Níveis</string>
+    <string name="daily_title">Encomenda do dia</string>
+    <string name="daily_play">Tingir a encomenda de hoje</string>
+    <string name="daily_done">Hoje você conseguiu em %1$d jogadas</string>
+    <string name="streak">Sequência: %1$d dias</string>
+    <string name="stars_total">★ %1$d</string>
+    <string name="level_n">Nível %1$d</string>
+    <string name="order_from">Encomenda de %1$s: %2$s</string>
+    <string name="moves_par">Jogadas %1$d · Par %2$d</string>
+    <string name="order">Encomenda</string>
+    <string name="mode_fold">Dobrar</string>
+    <string name="mode_tie">Amarrar</string>
+    <string name="mode_dye">Tingir</string>
+    <string name="hint_fold">Deslize sobre o tecido para dobrá-lo: para os lados, para cima, para baixo ou na diagonal.</string>
+    <string name="hint_tie">Apoie o dedo na linha ou coluna e deslize ao longo dela. Arraste um cordão para movê-lo fio a fio.</string>
+    <string name="hint_dye">Arraste o tecido para a tina. Quanto mais fundo, mais linhas pegam a tinta.</string>
+    <string name="tut_0">Arraste o tecido para a tina. O que se molha sai verde… e no ar fica azul.</string>
+    <string name="tut_1">Dobrar: deslize o dedo para baixo sobre o tecido. A tinta atravessa todas as camadas.</string>
+    <string name="tut_2">↻ Girar não conta como jogada: serve para tingir outra borda.</string>
+    <string name="tut_3">Cada banho escurece o azul. Mergulhe mais ou menos para criar degradês.</string>
+    <string name="tut_4">Amarrar: apoie o dedo na linha ou coluna e deslize ao longo dela para amarrar um cordão; arraste-o para movê-lo. Onde ele aperta, a tinta não entra. Depois de amarrado, não dá mais para dobrar.</string>
+    <string name="tut_5">Deslize na diagonal para dobrar o tecido em triângulo.</string>
+    <string name="nudge_tied">Já está amarrado: não dá para dobrar. Tinja, ou desfaça o cordão com ↶.</string>
+    <string name="nudge_fold">Essa dobra não é possível agora.</string>
+    <string name="nudge_tie">Já tem um cordão aí.</string>
+    <string name="undo">Desfazer</string>
+    <string name="rotate">↻ Girar</string>
+    <string name="restart">Reiniciar</string>
+    <string name="open">Desamarrar e abrir</string>
+    <string name="back">‹ Voltar</string>
+    <string name="rows_one">1 linha</string>
+    <string name="rows_many">%1$d linhas</string>
+    <string name="res_ok">Igualzinho à encomenda!</string>
+    <string name="res_better">Melhor que a mestra!</string>
+    <string name="res_miss">Quase… não confere</string>
+    <string name="res_moves">Conseguiu em %1$d jogadas (par %2$d).</string>
+    <string name="res_moves_one">Conseguiu em 1 jogada (par %1$d).</string>
+    <string name="daily_done_one">Hoje você conseguiu em 1 jogada</string>
+    <string name="res_par">Consegue em %1$d?</string>
+    <string name="res_miss_body">Os quadrados marcados não têm o tom da encomenda. O tecido se desdobra do jeito que foi dobrado: pense de trás para frente.</string>
+    <string name="yours">Seu tecido</string>
+    <string name="again">De novo</string>
+    <string name="try_again">Tentar de novo</string>
+    <string name="next_level">Próxima encomenda</string>
+    <string name="home">Início</string>
+    <string name="close_big">Voltar à tina</string>
+    <string name="sound_on">Som: ligado</string>
+    <string name="sound_off">Som: desligado</string>
+    <string-array name="who">
+        <item>Doña Rosa</item><item>Don Chepe</item><item>Niña Tere</item><item>Don Memo</item>
+        <item>Doña Lupe</item><item>Seño Mari</item><item>Don Toño</item><item>Niña Chayo</item>
+    </string-array>
+    <string-array name="what">
+        <item>um lenço</item><item>um xale</item><item>um guardanapo</item><item>uma toalha de mesa</item>
+        <item>uma camisa</item><item>um cachecol</item><item>uma almofada</item><item>uma fita</item>
+    </string-array>
+    <string name="play_first">Jogar</string>
+    <string name="coach_tap_mode">Primeiro toque em “%1$s”.</string>
+    <string name="coach_fold">Deslize o dedo no sentido da seta para dobrar o tecido.</string>
+    <string name="coach_dip">Arraste o tecido para baixo, para a tina, até a linha dourada.</string>
+    <string name="coach_tie">Deslize ao longo da linha pontilhada para amarrar o cordão.</string>
+    <string name="coach_rotate">Toque em ↻ Girar. Girar é grátis.</string>
+    <string name="coach_open">Pronto! Toque em “Desamarrar e abrir” para ver seu desenho.</string>
+    <string name="coach_wrong">Siga a seta dourada.</string>
+    <string name="hint_btn">Dica · %1$d</string>
+    <string name="hint_intro">Travou? Toque em Dica: uma animação mostra a próxima jogada. Você tem 2 grátis por nível e, se precisar de mais, ganha uma a cada vídeo que assistir. Experimente agora.</string>
+    <string name="hint_intro_wrong">Primeiro toque em Dica (o botão dourado que brilha).</string>
+    <string name="hint_back">De volta ao último passo certo.</string>
+    <string name="here">até aqui</string>
+    <string name="how_to_play">Como jogar</string>
+    <string name="tut_watch">Olhe: a mão faz cada passo por você.</string>
+    <string name="tut_count">%1$d de %2$d</string>
+    <string name="tut_try">Minha vez!</string>
+    <string name="page_range">Níveis %1$d–%2$d</string>
+    <string name="page_locked">Passe do nível %1$d para abrir esta página.</string>
+    <string name="no_rotate_nudge">O desafio desta encomenda: sem girar.</string>
+    <string name="no_rotate_badge">Desafio: sem girar</string>
+    <string-array name="tiers">
+        <item>Aprendiz</item><item>Oficial</item><item>Tintureiro</item><item>Mestre</item><item>Grão-mestre</item><item>Mordomo</item><item>Mestre-mor</item><item>Sábio do anil</item><item>Guardião do azul</item><item>Lenda do anil</item>
+    </string-array>
+    <string-array name="tut_d1">
+        <item>Deslize para baixo: a metade de cima cai sobre a de baixo. É uma dobra horizontal.</item>
+        <item>Arraste o tecido para a tina. Uma linha basta: a tinta atravessa as duas camadas.</item>
+        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Aparecem duas faixas iguais, em cima e embaixo: a dobra as deixou simétricas.</item>
+    </string-array>
+    <string-array name="tut_d2">
+        <item>Deslize para a direita: a metade esquerda cai sobre a direita. É uma dobra vertical.</item>
+        <item>Toque em ↻ Girar: o tecido dá um quarto de volta. Girar não conta como jogada.</item>
+        <item>Agora outra borda está embaixo. Mergulhe uma linha.</item>
+        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Duas faixas verticais, uma de cada lado.</item>
+    </string-array>
+    <string-array name="tut_d5">
+        <item>Deslize na diagonal: o tecido se dobra em triângulo.</item>
+        <item>Mergulhe três linhas: azul-claro.</item>
+        <item>Mergulhe mais uma linha: cada banho escurece o azul.</item>
+        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Um desenho simétrico na diagonal com dois tons de azul.</item>
+    </string-array>
+    <string-array name="tut_d7">
+        <item>Dobra vertical: deslize para a direita.</item>
+        <item>Dobra horizontal: deslize para baixo. Agora são 4 camadas.</item>
+        <item>Amarrar: deslize ao longo do tecido para amarrar um cordão. Onde ele aperta, a tinta não entra.</item>
+        <item>Mergulhe tudo: tudo pega a tinta, menos embaixo do cordão.</item>
+        <item>Gire o tecido.</item>
+        <item>Um banho curto escurece só uma borda.</item>
+        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Faixas brancas do cordão e dois tons de azul, repetidos nas quatro partes. Sua vez!</item>
+    </string-array>
+    <string name="reward_ready_home">Você tem uma recompensa! Abra</string>
+    <string name="how_to_play_new">Como jogar (%1$d novo)</string>
+    <string name="map_locked">Termine primeiro o nível %1$d.</string>
+    <string name="map_bundle_ready">Abra!</string>
+    <string name="map_bundle_done">Aberto</string>
+    <string name="reward_ready_bar">Tem uma recompensa pronta! Toque para abrir.</string>
+    <string name="reward_next_bar">★ %1$d de %2$d para a próxima recompensa.</string>
+    <string name="guide_sub">O guia da oficina: uma ferramenta de cada vez.</string>
+    <string name="guide_new">Novo</string>
+    <string name="guide_locked">Abre quando você chegar ao nível %1$d.</string>
+    <string name="guide_watch">▶ Ver como se faz</string>
+    <string name="guide_banner">Novo no guia: %1$s</string>
+    <string name="guide_banner_go">Mostrar</string>
+    <string name="rewards_title">Recompensas da oficina</string>
+    <string name="rewards_sub">Junte estrelas: cada fardo se abre com um vídeo curto.</string>
+    <string name="reward_hints">Maço de jiquilite: %1$d dicas</string>
+    <string name="reward_hints_desc">Dicas de reserva: usadas quando as do nível acabam.</string>
+    <string name="reward_claimed">Recebida ✓</string>
+    <string name="reward_watch">▶ Assista a um vídeo para ganhar</string>
+    <string name="reward_loading">Carregando o vídeo…</string>
+    <string name="reward_after_prev">Abra a anterior primeiro.</string>
+    <string name="reward_missing">Faltam %1$d ★ (abre com %2$d)</string>
+    <string name="reward_no_video">Nenhum vídeo disponível agora. Verifique sua internet e tente de novo: a recompensa espera por você.</string>
+    <string name="reward_closed">É preciso assistir ao vídeo inteiro para ganhar. Você pode tentar de novo.</string>
+    <string name="reward_test_ads">Versão de teste: os vídeos são anúncios de teste do Google.</string>
+    <string name="close_big_rewards">Fechar</string>
+    <string name="reward_got">Recompensa recebida!</string>
+    <string name="reward_got_hints">+%1$d dicas de reserva. Agora você tem %2$d.</string>
+    <string name="reward_got_decor">%1$s já está na sua oficina: procure no quintal da tela inicial e na oficina.</string>
+    <string name="reward_great">Que legal!</string>
+    <string name="hint_btn_reserve">Dica · reserva %1$d</string>
+    <string name="res_reward_ready">Você juntou as estrelas de uma recompensa!</string>
+    <string name="res_reward_open">Abrir a recompensa</string>
+    <string name="res_stars_gained">+%1$d ★.</string>
+    <string name="res_go_three">Com 3 estrelas em cada encomenda você chega antes à próxima.</string>
+    <string-array name="places">
+        <item>O campo de jiquilite</item>
+        <item>Os tanques de fermentação</item>
+        <item>O rio do enxágue</item>
+        <item>O varal</item>
+        <item>A noite dos vulcões</item>
+        <item>A feira do povoado</item>
+        <item>O inverno: tempo de chuvas</item>
+        <item>Os cafezais na neblina</item>
+        <item>Joya de Cerén: o azul maia</item>
+        <item>A festa do padroeiro</item>
+    </string-array>
+    <string-array name="decor_names">
+        <item>O torogoz</item>
+        <item>O tear de cintura</item>
+        <item>A flor de izote</item>
+        <item>A marimba</item>
+    </string-array>
+    <string-array name="decor_desc">
+        <item>A ave nacional de El Salvador visita sua oficina e balança a cauda como um pêndulo.</item>
+        <item>Um tecido meio tecido, com listras de anil, pendurado na parede.</item>
+        <item>A flor nacional, num pote de barro na prateleira.</item>
+        <item>Uma marimba de teclas de madeira; as teclas se acendem ao tocar.</item>
+    </string-array>
+    <string-array name="tut_titles">
+        <item>Tingir</item>
+        <item>Dobrar</item>
+        <item>Girar</item>
+        <item>Tons de azul</item>
+        <item>Amarrar</item>
+        <item>Dobra diagonal</item>
+        <item>Tingir entre dobras</item>
+        <item>Tudo junto</item>
+    </string-array>
+    <string-array name="tut_d0">
+        <item>Toque em “Tingir” e arraste o tecido para a tina, até a linha dourada: duas linhas.</item>
+        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>O que molhou saiu verde e ficou azul no ar. É assim que o anil se oxida!</item>
+    </string-array>
+    <string-array name="tut_d3">
+        <item>Mergulhe quatro linhas: ficam azul-claro.</item>
+        <item>Mergulhe de novo, só duas linhas agora: essas escurecem.</item>
+        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Um degradê: cada banho escurece o azul.</item>
+    </string-array>
+    <string-array name="tut_d4">
+        <item>Toque em “Amarrar” e deslize ao longo do tecido: o cordão aperta uma coluna.</item>
+        <item>Mergulhe tudo na tina.</item>
+        <item>Toque em “Desamarrar e abrir”: o cordão sai.</item>
+        <item>Onde o cordão apertava, a tinta não entrou: uma faixa branca.</item>
+    </string-array>
+    <string-array name="tut_d6">
+        <item>Dobre para baixo: duas camadas.</item>
+        <item>Tinja uma linha: as duas camadas pegam a tinta.</item>
+        <item>Dobre de novo, agora para a direita: quatro camadas.</item>
+        <item>Tinja mais uma linha: o azul se soma onde já havia.</item>
+        <item>Toque em “Desamarrar e abrir”.</item>
+        <item>Dois tons espalhados pelo tecido: tingir entre dobras faz desenhos mais finos.</item>
+    </string-array>
+    <string-array name="guide_titles">
+        <item>Tingir</item>
+        <item>Desamarrar e abrir</item>
+        <item>Dobrar</item>
+        <item>Girar</item>
+        <item>Dicas</item>
+        <item>Estrelas e par</item>
+        <item>Desfazer e reiniciar</item>
+        <item>Tons de azul</item>
+        <item>Amarrar</item>
+        <item>Dobra diagonal</item>
+        <item>Recompensas de estrelas</item>
+        <item>Encomenda do dia</item>
+        <item>Tingir entre dobras</item>
+        <item>Tudo junto</item>
+        <item>Desafio: sem girar</item>
+    </string-array>
+    <string-array name="guide_bodies">
+        <item>Toque em “Tingir” e arraste o tecido para a tina. Quanto mais fundo, mais linhas pegam a tinta; a linha dourada mostra até onde. Sai verde e fica azul no ar, como o anil de verdade.</item>
+        <item>Quando achar que está pronto, toque em “Desamarrar e abrir”. Os cordões saem e o tecido se desdobra ao contrário. Se ficou igual à encomenda, conseguiu!</item>
+        <item>Toque em “Dobrar” e deslize sobre o tecido: para o lado, para cima ou para baixo, ele se dobra ao meio. A tinta atravessa todas as camadas, então um banho tinge várias partes de uma vez.</item>
+        <item>↻ Girar dá um quarto de volta no tecido e não conta como jogada. Use para mergulhar outra borda.</item>
+        <item>Cada nível tem 2 dicas grátis. Toque em “Dica” e uma mão mostra o próximo passo da mestra: que dobra fazer, onde vai o cordão (a linha ou coluna fica dourada) ou quantas vezes girar. Se você se desviou, ela leva de volta ao último passo certo. Quando as dicas do nível acabam, são usadas as dicas de reserva ganhas com estrelas, e depois o botão mostra “▶ Dica”: cada vídeo assistido dá mais uma dica, sem limite.</item>
+        <item>O par é o número de jogadas da mestra. No par ou menos: 3 estrelas; até 2 jogadas a mais: 2; além disso: 1. Girar é grátis. As estrelas abrem recompensas.</item>
+        <item>↶ desfaz a última ação, um cordão também. ↺ começa a encomenda de novo com tecido novo.</item>
+        <item>Cada banho escurece o azul: claro, médio e anil profundo. Mergulhe uma vez fundo e uma vez raso para fazer degradês.</item>
+        <item>Toque em “Amarrar”, apoie o dedo bem na linha ou coluna que quer e deslize ao longo dela: o fio exato se acende em dourado antes de você soltar. Se ficou fora do lugar, pegue o cordão e arraste: ele anda fio a fio, na velocidade do seu dedo, com um clique em cada fio. Onde aperta, a tinta não entra e fica uma faixa branca. Depois de amarrado não dá para dobrar: dobre primeiro.</item>
+        <item>Deslize na diagonal para dobrar o tecido em triângulo. Ao abrir, o desenho fica simétrico na diagonal.</item>
+        <item>Cada estrela conta. Junte as estrelas que cada fardo do mapa pede e você abre uma recompensa: dicas de reserva ou enfeites para sua oficina, como o torogoz, um tear de cintura, a flor de izote e uma marimba. Você ganha assistindo a um vídeo curto.</item>
+        <item>Todo dia tem uma encomenda nova, a mesma para todo mundo. Resolva vários dias seguidos para fazer uma sequência.</item>
+        <item>Você pode tingir, dobrar de novo e tingir outra vez. O que você tinge antes de dobrar tem menos camadas, o que faz desenhos mais finos.</item>
+        <item>As encomendas grandes combinam tudo: dobrar, amarrar, tingir, girar e tingir de novo. Pense de trás para frente: imagine o tecido aberto.</item>
+        <item>Em algumas encomendas o botão ↻ Girar fica desativado. Você vai ter que dobrar de outro jeito para levar cada borda até a tina.</item>
+    </string-array>
+    <string name="intro_skip">Toque para pular</string>
+
+    <!-- Sobre (v0.6.0) -->
+    <string name="about_title">Sobre</string>
+    <string name="about_version">Versão %1$s · compilação %2$d</string>
+    <string name="about_game_desc">Um quebra-cabeça de tingimento artesanal: dobre o tecido, amarre com cordões e mergulhe na tina de anil para atender às encomendas da oficina. Uma homenagem ao anil (jiquilite) de El Salvador.</string>
+    <string name="about_by">UM JOGO DE</string>
+    <string name="about_studio_line">Estúdio independente de videogames, tecnologia e soluções de software.</string>
+    <string name="about_country">El Salvador</string>
+    <string name="about_design">Design e desenvolvimento</string>
+    <string name="about_support">Suporte</string>
+    <string name="about_support_hint">Um erro, uma dúvida ou uma ideia? Escreva para nós.</string>
+    <string name="about_web">Site</string>
+    <string name="about_privacy_head">Sua privacidade</string>
+    <string name="about_privacy_1">Añil não tem contas nem servidores próprios: seu progresso, estrelas e ajustes ficam salvos só no seu telefone.</string>
+    <string name="about_privacy_2">Os vídeos com recompensa são fornecidos pelo Google AdMob e só aparecem quando você pede: “Assista a um vídeo” para uma recompensa ou “▶ Dica” para mais uma dica. Não há outros anúncios nem análise de uso.</string>
+    <string name="about_privacy_full">Ler a política de privacidade</string>
+    <string name="about_privacy_web">Ver a política na web</string>
+    <string name="about_privacy_options">Opções de privacidade de anúncios</string>
+    <string name="about_credits_head">Créditos e licenças</string>
+    <string name="about_licenses_show">Mostrar os textos das licenças</string>
+    <string name="about_licenses_hide">Ocultar as licenças</string>
+    <string name="about_rights">© %1$s %2$s. Todos os direitos reservados.</string>
+    <string-array name="credit_what">
+        <item>Música, sons, animações e ilustrações</item>
+        <item>Fontes</item>
+        <item>Vídeos com recompensa</item>
+        <item>Componentes Android</item>
+        <item>Anil</item>
+    </string-array>
+    <string-array name="credit_who">
+        <item>Feitos para Añil pela Quintanilla Software, sintetizados e desenhados com código.</item>
+        <item>Lexend e Inter, SIL Open Font License 1.1.</item>
+        <item>Google Mobile Ads SDK (AdMob) e Google User Messaging Platform para o consentimento.</item>
+        <item>Jetpack Compose e bibliotecas AndroidX, Apache License 2.0.</item>
+        <item>Inspirado no jiquilite e na tradição de tingimento artesanal de El Salvador.</item>
+    </string-array>
+    <string name="privacy_title">Política de privacidade</string>
+    <string name="privacy_app">Añil: Dobrar, amarrar e tingir · %1$s</string>
+    <string name="privacy_updated">Última atualização: 13 de dezembro de 2026</string>
+    <string name="privacy_contact">Para qualquer dúvida sobre privacidade, escreva para nós:</string>
+    <string-array name="privacy_titles">
+        <item>Quem somos</item>
+        <item>Resumo</item>
+        <item>Dados salvos só no seu telefone</item>
+        <item>Vídeos com recompensa (Google AdMob)</item>
+        <item>Consentimento</item>
+        <item>Sem análise nem rastreamento</item>
+        <item>Permissões</item>
+        <item>Como apagar seus dados</item>
+        <item>Crianças</item>
+        <item>Seus direitos e mudanças nesta política</item>
+    </string-array>
+    <string-array name="privacy_bodies">
+        <item>Añil: Dobrar, amarrar e tingir (“Añil” ou “o jogo”) é um app da Quintanilla Software, um estúdio independente com sede em El Salvador. Esta política explica quais dados o jogo usa, para quê e quais escolhas você tem.</item>
+        <item>Añil não tem contas, cadastro nem servidores próprios. Não pedimos seu nome, e-mail, telefone, contatos, localização, fotos nem microfone.\n\nSeu progresso fica no seu telefone. Os únicos dados que podem sair do aparelho são os que o Google precisa para mostrar um vídeo com recompensa quando você pede um.</item>
+        <item>Seus níveis resolvidos, jogadas e estrelas, as recompensas resgatadas, suas dicas de reserva, a sequência de encomendas do dia e seus ajustes.\n\nEles ficam num arquivo interno do app. Não os enviamos a nenhum servidor e nunca os vemos. Podem ser incluídos no backup automático do Android na sua conta Google, se você o tiver ativado; o Google gerencia esse backup conforme suas configurações.</item>
+        <item>Añil só mostra vídeos com recompensa, e só quando você pede: ao tocar em “Assista a um vídeo” para receber uma recompensa de estrelas, ou em “▶ Dica” para ganhar mais uma dica depois de usar as grátis do nível. Nunca aparece um anúncio enquanto você joga nem sem você pedir. O componente de anúncios do Google não é iniciado até você chegar à primeira recompensa ou acabar as dicas grátis de um nível.\n\nQuando usado, o Google Mobile Ads SDK pode coletar e enviar ao Google: o ID de publicidade do aparelho, o endereço IP (do qual se deduz uma localização aproximada), dados técnicos do aparelho e do app, suas interações com o anúncio e diagnósticos de falhas do próprio SDK. Esses dados são criptografados em trânsito e o Google os trata conforme sua política: policies.google.com/privacy e policies.google.com/technologies/partner-sites.\n\nSem conexão com a internet nenhum vídeo carrega e o jogo funciona igual: a recompensa espera por você.</item>
+        <item>Se você estiver no Espaço Econômico Europeu, no Reino Unido, na Suíça ou em outra região que exija, o jogo pede seu consentimento com a ferramenta do Google (UMP) antes de mostrar anúncios personalizados. Você pode mudar sua escolha a qualquer momento com o botão “Opções de privacidade de anúncios” em Sobre.\n\nVocê também pode redefinir ou excluir seu ID de publicidade, ou desativar os anúncios personalizados, nas configurações do Android (Google → Anúncios).</item>
+        <item>Añil não usa ferramentas de análise nem de rastreamento e não envia suas partidas ou resultados a lugar nenhum. Também não tem funções para compartilhar ou publicar seu progresso.</item>
+        <item>O jogo não pede permissões sensíveis. Usa só internet, o estado da rede e o ID de publicidade, que o componente do Google precisa para os vídeos com recompensa.\n\nSe você ligar o Lembrete da Encomenda do dia em Ajustes, o Android pede permissão para mostrar notificações. O lembrete é programado no seu telefone e não envia nada a lugar nenhum.</item>
+        <item>Os dados do jogo ficam no seu telefone enquanto o app estiver instalado. Para apagar tudo: Configurações do Android → Apps → Añil → Armazenamento → Limpar dados, ou desinstale o jogo.\n\nOs dados que o Google recebe são guardados conforme a política dele. Se você nos escrever por e-mail, usamos sua mensagem só para responder e a guardamos apenas o tempo necessário para atender seu caso.</item>
+        <item>Añil é um quebra-cabeça para todos, mas não é dirigido a menores de 13 anos e não coletamos dados de crianças de propósito. Se você acha que uma criança nos enviou dados por e-mail, escreva para nós e vamos apagá-los.</item>
+        <item>Você pode nos pedir acesso, correção ou exclusão de qualquer dado que nos enviou por e-mail, e retirar seu consentimento para anúncios personalizados a qualquer momento pelo jogo ou pelo Android.\n\nSe a forma como o jogo usa os dados mudar, vamos atualizar esta política e sua data, e avisar nas notas da versão.</item>
+    </string-array>
+    <!-- v0.6.4: dicas por vídeo -->
+    <string name="hint_btn_video">▶ Dica</string>
+    <string name="hint_btn_loading">Carregando…</string>
+    <string name="hint_video_closed">É preciso assistir ao vídeo inteiro para ganhar a dica. Você pode tentar de novo.</string>
+    <string name="hint_video_none">Nenhum vídeo disponível agora. Verifique sua internet e tente de novo.</string>
+    <string name="coach_rotate_n">Toque em ↻ Girar %1$d vezes seguidas. Girar é grátis.</string>
+    <!-- v0.7.0: ajustes, caderno, conquistas, compartilhar e acessibilidade -->
+    <string name="settings">Ajustes</string>
+    <string name="notebook">Caderno</string>
+    <string name="settings_sub">Idioma, som e a oficina do seu jeito</string>
+    <string name="set_sound">Som</string>
+    <string name="set_sound_d">Liga ou desliga todo o som do jogo.</string>
+    <string name="set_music">Música e ambiente</string>
+    <string name="set_music_d">A água da tina e a marimba ao longe.</string>
+    <string name="set_sfx">Efeitos</string>
+    <string name="set_sfx_d">Tecido, água, cordão e estrelas.</string>
+    <string name="set_haptics">Vibração</string>
+    <string name="set_haptics_d">Ao dobrar, amarrar e mergulhar o tecido.</string>
+    <string name="set_motion">Reduzir movimento</string>
+    <string name="set_motion_d">Fundos mais calmos, sem confete nem botões pulsando.</string>
+    <string name="set_contrast">Tecido em alto contraste</string>
+    <string name="set_contrast_d">Cada quadrado tingido leva 1, 2 ou 3 pontos conforme seus banhos. Assim os tons se distinguem sem depender da cor.</string>
+    <string name="set_contrast_sample">Cru · 1 · 2 · 3 banhos</string>
+    <string name="set_text">O tamanho do texto segue o do seu telefone (Configurações do Android › Tela).</string>
+    <string name="set_needs_sound">Precisa do som ligado.</string>
+    <string name="on">Sim</string>
+    <string name="off">Não</string>
+    <string name="nb_title">Caderno do tintureiro</string>
+    <string name="nb_sub">Seus números e conquistas</string>
+    <string name="nb_numbers">Seus números</string>
+    <string name="nb_achievements">Conquistas · %1$d de %2$d</string>
+    <string name="ach_new">Nova</string>
+    <string name="ach_done">Feita</string>
+    <string name="res_ach_one">🏅 Nova conquista: %1$s</string>
+    <string name="res_ach_many">🏅 %1$d conquistas novas. Veja no Caderno.</string>
+    <string-array name="nb_stat_labels">
+        <item>Níveis vencidos</item><item>Estrelas</item><item>Pares perfeitos</item><item>Melhor que a mestra</item>
+        <item>Vencidos sem dicas</item><item>Encomendas do dia</item><item>Sequência atual</item><item>Melhor sequência</item>
+        <item>Dobras</item><item>Cordões</item><item>Banhos</item><item>Dicas usadas</item>
+    </string-array>
+    <string-array name="ach_titles">
+        <item>Primeira encomenda</item><item>Aprendiz</item><item>Oficial</item><item>Tintureiro</item><item>Mestre</item>
+        <item>Par perfeito</item><item>Mão firme</item><item>Melhor que a mestra</item><item>Sem ajuda</item>
+        <item>Encomenda do dia</item><item>Uma semana na tina</item><item>Um mês de anil</item><item>Sem girar</item>
+        <item>Mestre do cordão</item><item>Cem banhos</item><item>Oficina completa</item><item>Céu de estrelas</item>
+    </string-array>
+    <string-array name="ach_descs">
+        <item>Vença seu primeiro nível.</item>
+        <item>Termine a página Aprendiz (nível 30).</item>
+        <item>Termine a página Oficial (nível 60).</item>
+        <item>Termine a página Tintureiro (nível 90).</item>
+        <item>Termine a página Mestre (nível 120).</item>
+        <item>Consiga 3 estrelas em 10 níveis.</item>
+        <item>Consiga 3 estrelas em 50 níveis.</item>
+        <item>Vença uma encomenda com menos jogadas que o par.</item>
+        <item>Vença 10 níveis sem dicas (a partir do nível 3).</item>
+        <item>Resolva sua primeira Encomenda do dia.</item>
+        <item>Chegue a uma sequência de 7 dias.</item>
+        <item>Chegue a uma sequência de 30 dias.</item>
+        <item>Vença um desafio sem girar.</item>
+        <item>Amarre 50 cordões.</item>
+        <item>Mergulhe o tecido 100 vezes.</item>
+        <item>Consiga os 4 enfeites da oficina.</item>
+        <item>Junte 300 estrelas.</item>
+    </string-array>
+    <string name="share">Compartilhar</string>
+    <string name="share_title">Compartilhar a Encomenda do dia</string>
+    <string name="share_head">Añil · Encomenda do dia nº %1$d %2$s</string>
+    <string name="share_moves">%1$d jogadas (par %2$d)</string>
+    <string name="share_streak">Sequência: %1$d dias</string>
+    <string name="share_img_title">Encomenda do dia nº %1$d</string>
+    <string name="share_img_moves">%1$d jogadas · par %2$d</string>
+    <string name="share_img_foot">Dobrar, amarrar e tingir · Quintanilla Software</string>
+    <string name="a11y_back">Voltar</string>
+    <string name="a11y_undo">Desfazer</string>
+    <string name="a11y_restart">Reiniciar</string>
+    <string name="a11y_close">Fechar</string>
+    <string name="a11y_prev">Exemplo anterior</string>
+    <string name="a11y_next">Próximo exemplo</string>
+    <string name="a11y_pattern">Desenho de tecido de %1$d por %1$d</string>
+    <string name="a11y_order_big">Encomenda. Toque para ver grande.</string>
+    <string name="a11y_stars">%1$d de 3 estrelas</string>
+    <string name="a11y_map">Mapa de níveis. Você está no nível %1$d com %2$d estrelas.</string>
+    <string name="a11y_map_play">Jogar o nível %1$d</string>
+    <string name="a11y_cloth">Tecido na tina. Modo %1$s. %2$d jogadas, par %3$d.</string>
+    <!-- v0.9.0: idioma y ajustes nuevos -->
+    <string name="sec_lang">Idioma</string>
+    <string name="set_lang_help">Toque num tecido para tingir o jogo nesse idioma.</string>
+    <string name="lang_auto">Como o telefone</string>
+    <string name="lang_auto_now">Agora: %1$s</string>
+    <string name="sec_sound">Som</string>
+    <string name="sec_feel">Toque e visão</string>
+    <string name="sec_play">Para jogar</string>
+    <string name="sec_data">Sua oficina</string>
+    <string name="set_music_vol_d">Mergulhe o tecido mais fundo para aumentar.</string>
+    <string name="set_sfx_vol_d">Tecido, água, cordão e estrelas.</string>
+    <string name="set_remind">Lembrete da Encomenda do dia</string>
+    <string name="set_remind_d">Uma notificação na hora que você escolher. Não chega se você já resolveu.</string>
+    <string name="set_remind_denied">As notificações do Añil estão desligadas. Ative em Configurações do Android › Apps › Añil.</string>
+    <string name="remind_channel">Encomenda do dia</string>
+    <string name="remind_title">A encomenda de hoje espera por você</string>
+    <string name="remind_text">A tina está pronta: venha tingir a Encomenda do dia.</string>
+    <string name="set_left">Modo canhoto</string>
+    <string name="set_left_d">Os botões de baixo trocam de lado: Desamarrar e abrir fica sob o polegar esquerdo.</string>
+    <string name="set_awake">Tela sempre ligada</string>
+    <string name="set_awake_d">O telefone não apaga enquanto você tinge.</string>
+    <string name="set_fast">Tina rápida</string>
+    <string name="set_fast_d">Dobrar, girar e abrir o tecido ficam duas vezes mais rápidos.</string>
+    <string name="set_replay">Ver a introdução de novo</string>
+    <string name="set_replay_d">Da planta ao azul, como no primeiro dia.</string>
+    <string name="set_reset">Apagar o progresso</string>
+    <string name="set_reset_d">Níveis, estrelas, recompensas, sequência e caderno. Seus ajustes ficam.</string>
+    <string name="set_reset_1">Apagar tudo? Toque de novo</string>
+    <string name="set_reset_2">Certeza? É para sempre. Toque mais uma vez</string>
+    <string name="set_reset_done">Progresso apagado ✓</string>
+</resources>

@@ -49,6 +49,19 @@ data class SaveData(
     val achSeen: Set<Int> = emptySet(),
     /** ¿Ya se pidió la reseña de Google Play? (una sola vez). */
     val reviewAsked: Boolean = false,
+    // --- v0.9.0: ajustes nuevos ---
+    /** Volumen de 0 a 100 (con music/sfx en falso el deslizador se ve en 0). */
+    val musicVol: Int = 100,
+    val sfxVol: Int = 100,
+    /** Aviso diario del Encargo del día y a qué hora (0–23). */
+    val remind: Boolean = false,
+    val remindHour: Int = 19,
+    /** Modo zurdo: Deshacer, Reiniciar y Girar pasan a la izquierda. */
+    val leftHanded: Boolean = false,
+    /** La pantalla no se apaga mientras se juega un nivel. */
+    val keepAwake: Boolean = false,
+    /** Tina rápida: doblar, girar y abrir duran la mitad. */
+    val fastVat: Boolean = false,
 ) {
     val totalStars: Int get() = stars.values.sum()
 }
@@ -95,6 +108,13 @@ class SaveStore(context: Context) {
             underPar = o.optInt("underPar", 0),
             achSeen = o.optString("achSeen", "").split(',').mapNotNull { it.toIntOrNull() }.toSet(),
             reviewAsked = o.optBoolean("reviewAsked", false),
+            musicVol = o.optInt("musicVol", 100).coerceIn(0, 100),
+            sfxVol = o.optInt("sfxVol", 100).coerceIn(0, 100),
+            remind = o.optBoolean("remind", false),
+            remindHour = o.optInt("remindHour", 19).coerceIn(0, 23),
+            leftHanded = o.optBoolean("leftHanded", false),
+            keepAwake = o.optBoolean("keepAwake", false),
+            fastVat = o.optBoolean("fastVat", false),
         )
     }.getOrElse { SaveData() }
 
@@ -128,6 +148,13 @@ class SaveStore(context: Context) {
                 .put("underPar", d.underPar)
                 .put("achSeen", d.achSeen.joinToString(","))
                 .put("reviewAsked", d.reviewAsked)
+                .put("musicVol", d.musicVol)
+                .put("sfxVol", d.sfxVol)
+                .put("remind", d.remind)
+                .put("remindHour", d.remindHour)
+                .put("leftHanded", d.leftHanded)
+                .put("keepAwake", d.keepAwake)
+                .put("fastVat", d.fastVat)
             val tmp = File(file.parentFile, "save.json.tmp")
             tmp.writeText(o.toString())
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }

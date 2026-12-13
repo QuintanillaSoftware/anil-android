@@ -93,9 +93,11 @@ import kotlin.math.sin
 @Composable
 fun AppRoot(vm: GameViewModel, ads: AdService) {
     val aboutScroll = rememberScrollState()
+    val settingsScroll = rememberScrollState()
     Box(Modifier.fillMaxSize().background(Workshop.background)) {
         if (vm.screen == Screen.GAME || vm.screen == Screen.TUTORIAL) WorkshopBackdrop(Modifier.fillMaxSize(), vm.decor, if (vm.screen == Screen.GAME) vm.pageTheme else 0)
         if (vm.screen == Screen.ABOUT) AboutBackdrop(Modifier.fillMaxSize(), aboutScroll)
+        if (vm.screen == Screen.SETTINGS) SettingsBackdrop(Modifier.fillMaxSize(), settingsScroll)
     }
     Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         when (vm.screen) {
@@ -107,7 +109,7 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
             Screen.GUIDE -> GuideScreen(vm)
             Screen.ABOUT -> AboutScreen(vm, ads, aboutScroll)
             Screen.PRIVACY -> PrivacyScreen(vm)
-            Screen.SETTINGS -> SettingsScreen(vm)
+            Screen.SETTINGS -> SettingsScreen(vm, settingsScroll)
             Screen.NOTEBOOK -> NotebookScreen(vm)
         }
         if (vm.showRewards || vm.justClaimed != null) RewardsSheet(vm, ads)
@@ -249,6 +251,12 @@ fun HomeScreen(vm: GameViewModel) {
 fun GameScreen(vm: GameViewModel, ads: AdService) {
     val o = vm.order ?: return
     BackHandler { if (!vm.opening) vm.screen = Screen.HOME }
+    // v0.9.0: "Pantalla siempre encendida" mientras se juega.
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.DisposableEffect(Prefs.keepAwake) {
+        view.keepScreenOn = Prefs.keepAwake
+        onDispose { view.keepScreenOn = false }
+    }
     var big by remember { mutableStateOf(false) }
     val who = stringArrayResource(R.array.who)
     val what = stringArrayResource(R.array.what)
@@ -382,15 +390,19 @@ fun GameScreen(vm: GameViewModel, ads: AdService) {
                             Pill(stringResource(r), Modifier.weight(1f), on = vm.mode == m, glow = needMode == m && vm.mode != m) { vm.mode = m }
                         }
                     }
+                    // v0.9.0: en modo zurdo la fila se refleja: "Desatar y abrir" queda bajo el pulgar izquierdo.
                     Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy && !vm.guided, desc = stringResource(R.string.a11y_undo)) { vm.undo() }
-                        Pill("↺", Modifier.width(52.dp), enabled = !vm.opening, desc = stringResource(R.string.a11y_restart)) { vm.restart() }
+                        val undoB = @Composable { Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy && !vm.guided, desc = stringResource(R.string.a11y_undo)) { vm.undo() } }
+                        val restartB = @Composable { Pill("↺", Modifier.width(52.dp), enabled = !vm.opening, desc = stringResource(R.string.a11y_restart)) { vm.restart() } }
                         val turns = if (cOp == Op.Rotate && !vm.hintIntro) vm.coachRotations else 0
-                        Pill(
-                            stringResource(R.string.rotate) + if (turns >= 2) " ×$turns" else "", Modifier.weight(1f), enabled = !vm.busy && !o.noRotate,
-                            glow = cOp == Op.Rotate && !vm.hintIntro,
-                        ) { vm.act(Op.Rotate) }
-                        Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy, glow = vm.coachOpen) { vm.open() }
+                        val rotateB = @Composable {
+                            Pill(
+                                stringResource(R.string.rotate) + if (turns >= 2) " ×$turns" else "", Modifier.weight(1f), enabled = !vm.busy && !o.noRotate,
+                                glow = cOp == Op.Rotate && !vm.hintIntro,
+                            ) { vm.act(Op.Rotate) }
+                        }
+                        val openB = @Composable { Pill(stringResource(R.string.open), Modifier.weight(1.6f), primary = true, enabled = !vm.busy, glow = vm.coachOpen) { vm.open() } }
+                        if (Prefs.leftHanded) { openB(); rotateB(); restartB(); undoB() } else { undoB(); restartB(); rotateB(); openB() }
                     }
                 }
             }

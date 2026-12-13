@@ -302,7 +302,7 @@
         <item>Añil solo muestra videos con recompensa, y solo cuando tú lo pides: al tocar «Mira un video» para recibir una recompensa de estrellas, o «▶ Pista» para recibir una pista más cuando ya usaste las gratis del nivel. Nunca aparece un anuncio mientras juegas ni sin que lo pidas. El componente de anuncios de Google no se inicia hasta que alcanzas tu primera recompensa o se te acaban las pistas gratis de un nivel.\n\nCuando se usa, el SDK de Google Mobile Ads puede recoger y enviar a Google: el identificador de publicidad del dispositivo, la dirección IP (de la que se deduce una ubicación aproximada), datos técnicos del dispositivo y de la app, tus interacciones con el anuncio y diagnósticos de fallos del propio SDK. Estos datos viajan cifrados y Google los trata conforme a su política: policies.google.com/privacy y policies.google.com/technologies/partner-sites.\n\nSin conexión a internet no se cargan videos y el juego funciona igual: la recompensa te espera.</item>
         <item>Si estás en el Espacio Económico Europeo, el Reino Unido, Suiza u otra región que lo exija, el juego te pide tu consentimiento con la herramienta de Google (UMP) antes de mostrar anuncios personalizados. Puedes cambiar tu elección cuando quieras con el botón «Opciones de privacidad de anuncios» en Acerca de.\n\nTambién puedes restablecer o eliminar tu identificador de publicidad, o pedir que no se use para anuncios personalizados, en los ajustes de Android (Google → Anuncios).</item>
         <item>Añil no usa herramientas de analítica ni de seguimiento, y no envía tus partidas ni tus resultados a ningún lado. Tampoco tiene funciones para compartir o publicar tu progreso.</item>
-        <item>El juego no pide permisos sensibles. Solo usa internet, el estado de la red y el identificador de publicidad, que necesita el componente de Google para los videos con recompensa.</item>
+        <item>El juego no pide permisos sensibles. Solo usa internet, el estado de la red y el identificador de publicidad, que necesita el componente de Google para los videos con recompensa.\n\nSi enciendes el Aviso del Encargo del día en Ajustes, Android te pide permiso para mostrar notificaciones. El aviso se programa en tu teléfono y no envía nada a ningún lado.</item>
         <item>Los datos del juego se guardan en tu teléfono mientras tengas la app instalada. Para borrarlos todos: Ajustes de Android → Aplicaciones → Añil → Almacenamiento → Borrar datos, o desinstala el juego.\n\nLos datos que recibe Google se conservan según su política. Si nos escribes por correo, usamos tu mensaje solo para responderte y lo conservamos el tiempo necesario para atender tu caso.</item>
         <item>Añil es un puzzle para todo público, pero no está dirigido a menores de 13 años y no recogemos a sabiendas datos de menores. Si crees que un menor nos envió datos por correo, escríbenos y los eliminaremos.</item>
         <item>Puedes pedirnos información, corrección o eliminación de cualquier dato que nos hayas enviado por correo, y retirar tu consentimiento de anuncios personalizados en cualquier momento desde el juego o desde Android.\n\nSi cambia la forma en que el juego usa los datos, actualizaremos esta política y su fecha, y lo diremos en las novedades de la versión.</item>
@@ -316,7 +316,7 @@
     <!-- v0.7.0: ajustes, cuaderno, logros, compartir y accesibilidad -->
     <string name="settings">Ajustes</string>
     <string name="notebook">Cuaderno</string>
-    <string name="settings_sub">Sonido, vibración y accesibilidad</string>
+    <string name="settings_sub">Idioma, sonido y el taller a tu gusto</string>
     <string name="set_sound">Sonido</string>
     <string name="set_sound_d">Enciende o apaga todo el sonido del juego.</string>
     <string name="set_music">Música y ambiente</string>
@@ -392,4 +392,34 @@
     <string name="a11y_map">Mapa de niveles. Vas en el nivel %1$d y tienes %2$d estrellas.</string>
     <string name="a11y_map_play">Jugar el nivel %1$d</string>
     <string name="a11y_cloth">Tela en la tina. Modo %1$s. %2$d movidas, par %3$d.</string>
+    <!-- v0.9.0: idioma y ajustes nuevos -->
+    <string name="sec_lang">Idioma</string>
+    <string name="set_lang_help">Toca una tela para teñir el juego en ese idioma.</string>
+    <string name="lang_auto">Como el teléfono</string>
+    <string name="lang_auto_now">Ahora: %1$s</string>
+    <string name="sec_sound">Sonido</string>
+    <string name="sec_feel">Tacto y vista</string>
+    <string name="sec_play">Para jugar</string>
+    <string name="sec_data">Tu taller</string>
+    <string name="set_music_vol_d">Hunde la tela para subir el volumen.</string>
+    <string name="set_sfx_vol_d">Tela, agua, cordón y estrellas.</string>
+    <string name="set_remind">Aviso del Encargo del día</string>
+    <string name="set_remind_d">Una notificación a la hora que elijas. No llega si ya lo resolviste.</string>
+    <string name="set_remind_denied">Las notificaciones de Añil están apagadas. Actívalas en Ajustes de Android › Aplicaciones › Añil.</string>
+    <string name="remind_channel">Encargo del día</string>
+    <string name="remind_title">El encargo de hoy te espera</string>
+    <string name="remind_text">La tina está lista: ven a teñir el Encargo del día.</string>
+    <string name="set_left">Modo zurdo</string>
+    <string name="set_left_d">Los botones de abajo cambian de lado: Desatar y abrir queda bajo el pulgar izquierdo.</string>
+    <string name="set_awake">Pantalla siempre encendida</string>
+    <string name="set_awake_d">Mientras tiñes, el teléfono no se apaga.</string>
+    <string name="set_fast">Tina rápida</string>
+    <string name="set_fast_d">Doblar, girar y abrir la tela van al doble de rápido.</string>
+    <string name="set_replay">Ver la introducción otra vez</string>
+    <string name="set_replay_d">De la mata al azul, como el primer día.</string>
+    <string name="set_reset">Borrar el progreso</string>
+    <string name="set_reset_d">Niveles, estrellas, recompensas, racha y cuaderno. Tus ajustes se quedan.</string>
+    <string name="set_reset_1">¿Borrar todo? Toca otra vez</string>
+    <string name="set_reset_2">¿Seguro? Es para siempre. Toca una vez más</string>
+    <string name="set_reset_done">Progreso borrado ✓</string>
 </resources>

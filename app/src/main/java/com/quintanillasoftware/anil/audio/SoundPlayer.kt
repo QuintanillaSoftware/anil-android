@@ -32,6 +32,10 @@ object SoundPlayer {
     /** Efectos de sonido sueltos (ajuste propio desde la v0.7.0). */
     @Volatile var sfx: Boolean = true
 
+    /** v0.9.0: volumen de 0 a 1 de la música y de los efectos (curva cuadrática, como el oído). */
+    @Volatile var musicVol: Float = 1f
+    @Volatile var sfxVol: Float = 1f
+
     private val lock = Object()
     private val cache = java.util.EnumMap<Sfx, FloatArray>(Sfx::class.java)
 
@@ -125,16 +129,18 @@ object SoundPlayer {
                     val a = ambient
                     if (a != null) {
                         val amb = a.render(chunk)
-                        for (i in 0 until chunk) mix[i] += amb[i]
+                        val g = musicVol * musicVol
+                        for (i in 0 until chunk) mix[i] += amb[i] * g
                         if (a.finished) ambient = null
                     }
                     val it = voices.iterator()
+                    val gs = sfxVol * sfxVol
                     while (it.hasNext()) {
                         val v = it.next()
                         for (i in 0 until chunk) {
                             if (v.delay > 0) { v.delay--; continue }
                             if (v.pos >= v.data.size) break
-                            mix[i] += v.data[v.pos++]
+                            mix[i] += v.data[v.pos++] * gs
                         }
                         if (v.pos >= v.data.size) it.remove()
                     }

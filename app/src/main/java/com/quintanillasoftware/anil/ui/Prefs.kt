@@ -15,6 +15,10 @@ object Prefs {
     var reduceMotion by mutableStateOf(false)
     var highContrast by mutableStateOf(false)
     var haptics by mutableStateOf(true)
+    // v0.9.0
+    var leftHanded by mutableStateOf(false)
+    var fastVat by mutableStateOf(false)
+    var keepAwake by mutableStateOf(false)
 }
 
 /**

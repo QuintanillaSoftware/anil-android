@@ -303,7 +303,7 @@
         <item>Añil only shows rewarded videos, and only when you ask: when you tap “Watch a video” to receive a star reward, or “▶ Hint” to get one more hint after using the level\'s free ones. An ad never appears while you play or without you asking. Google\'s ads component doesn\'t start until you reach your first reward or run out of free hints on a level.\n\nWhen used, the Google Mobile Ads SDK may collect and send to Google: the device\'s advertising ID, the IP address (from which an approximate location is inferred), technical data about the device and app, your interactions with the ad and crash diagnostics of the SDK itself. This data is encrypted in transit and Google handles it under its policy: policies.google.com/privacy and policies.google.com/technologies/partner-sites.\n\nWithout an internet connection no videos load and the game works the same: the reward waits for you.</item>
         <item>If you are in the European Economic Area, the United Kingdom, Switzerland or another region that requires it, the game asks for your consent with Google\'s tool (UMP) before showing personalized ads. You can change your choice at any time with the “Ad privacy options” button in About.\n\nYou can also reset or delete your advertising ID, or opt out of personalized ads, in Android settings (Google → Ads).</item>
         <item>Añil uses no analytics or tracking tools and doesn\'t send your games or results anywhere. It has no features to share or publish your progress either.</item>
-        <item>The game asks for no sensitive permissions. It only uses internet, network state and the advertising ID, which Google\'s component needs for rewarded videos.</item>
+        <item>The game asks for no sensitive permissions. It only uses internet, network state and the advertising ID, which Google\'s component needs for rewarded videos.\n\nIf you turn on the Order of the day reminder in Settings, Android asks your permission to show notifications. The reminder is scheduled on your phone and sends nothing anywhere.</item>
         <item>Game data stays on your phone while the app is installed. To delete all of it: Android Settings → Apps → Añil → Storage → Clear data, or uninstall the game.\n\nData received by Google is kept according to its policy. If you email us, we use your message only to reply and keep it only as long as needed to handle your case.</item>
         <item>Añil is a puzzle for everyone, but it is not directed at children under 13 and we don\'t knowingly collect data from children. If you believe a child sent us data by email, write to us and we will delete it.</item>
         <item>You can ask us for access to, correction or deletion of any data you sent us by email, and withdraw your consent to personalized ads at any time from the game or from Android.\n\nIf the way the game uses data changes, we will update this policy and its date, and mention it in the release notes.</item>
@@ -317,7 +317,7 @@
     <!-- v0.7.0: settings, notebook, achievements, sharing and accessibility -->
     <string name="settings">Settings</string>
     <string name="notebook">Notebook</string>
-    <string name="settings_sub">Sound, vibration and accessibility</string>
+    <string name="settings_sub">Language, sound and the workshop your way</string>
     <string name="set_sound">Sound</string>
     <string name="set_sound_d">Turns all game sound on or off.</string>
     <string name="set_music">Music and ambience</string>
@@ -393,4 +393,34 @@
     <string name="a11y_map">Level map. You are on level %1$d with %2$d stars.</string>
     <string name="a11y_map_play">Play level %1$d</string>
     <string name="a11y_cloth">Cloth in the vat. %1$s mode. %2$d moves, par %3$d.</string>
+    <!-- v0.9.0: idioma y ajustes nuevos -->
+    <string name="sec_lang">Language</string>
+    <string name="set_lang_help">Tap a cloth to dye the game in that language.</string>
+    <string name="lang_auto">Same as phone</string>
+    <string name="lang_auto_now">Now: %1$s</string>
+    <string name="sec_sound">Sound</string>
+    <string name="sec_feel">Touch and sight</string>
+    <string name="sec_play">For playing</string>
+    <string name="sec_data">Your workshop</string>
+    <string name="set_music_vol_d">Dip the cloth deeper to turn it up.</string>
+    <string name="set_sfx_vol_d">Cloth, water, cord and stars.</string>
+    <string name="set_remind">Order of the day reminder</string>
+    <string name="set_remind_d">A notification at the time you choose. It won\'t come if you already solved it.</string>
+    <string name="set_remind_denied">Notifications are off for Añil. Turn them on in Android Settings › Apps › Añil.</string>
+    <string name="remind_channel">Order of the day</string>
+    <string name="remind_title">Today\'s order is waiting</string>
+    <string name="remind_text">The vat is ready: come dye the Order of the day.</string>
+    <string name="set_left">Left-handed mode</string>
+    <string name="set_left_d">The bottom buttons swap sides: Untie and open sits under your left thumb.</string>
+    <string name="set_awake">Keep screen on</string>
+    <string name="set_awake_d">The phone won\'t sleep while you dye.</string>
+    <string name="set_fast">Quick vat</string>
+    <string name="set_fast_d">Folding, turning and opening the cloth go twice as fast.</string>
+    <string name="set_replay">Watch the intro again</string>
+    <string name="set_replay_d">From plant to blue, like the first day.</string>
+    <string name="set_reset">Erase progress</string>
+    <string name="set_reset_d">Levels, stars, rewards, streak and notebook. Your settings stay.</string>
+    <string name="set_reset_1">Erase everything? Tap again</string>
+    <string name="set_reset_2">Sure? It\'s forever. Tap once more</string>
+    <string name="set_reset_done">Progress erased ✓</string>
 </resources>

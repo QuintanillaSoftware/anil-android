@@ -61,7 +61,7 @@ fun IntroScreen(vm: GameViewModel) {
     val tagline = stringResource(R.string.tagline)
     val skip = stringResource(R.string.intro_skip)
     val name = stringResource(R.string.app_name)
-    fun done() { if (vm.screen == Screen.INTRO) vm.screen = Screen.HOME }
+    fun done() { if (vm.screen == Screen.INTRO) { vm.screen = vm.introReturn; vm.introReturn = Screen.HOME } }
     BackHandler { done() }
     LaunchedEffect(Unit) {
         delay(2100); SoundPlayer.play(Sfx.SPLASH)

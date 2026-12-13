@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.9.0: français. Les noms propres (Doña Rosa, torogoz, jiquilite, Joya de Cerén) restent en espagnol. -->
+<resources>
+    <string name="tagline">Plier · Nouer · Teindre</string>
+    <string name="studio">Un jeu de Quintanilla Software</string>
+    <string name="fact">L’indigo salvadorien vient du jiquilite (Indigofera suffruticosa).</string>
+    <string name="play_path">Continuer · Niveau %1$d</string>
+    <string name="levels">Niveaux</string>
+    <string name="daily_title">Commande du jour</string>
+    <string name="daily_play">Teindre la commande du jour</string>
+    <string name="daily_done">Réussi aujourd’hui en %1$d coups</string>
+    <string name="streak">Série : %1$d jours</string>
+    <string name="stars_total">★ %1$d</string>
+    <string name="level_n">Niveau %1$d</string>
+    <string name="order_from">Commande de %1$s : %2$s</string>
+    <string name="moves_par">Coups %1$d · Par %2$d</string>
+    <string name="order">Commande</string>
+    <string name="mode_fold">Plier</string>
+    <string name="mode_tie">Nouer</string>
+    <string name="mode_dye">Teindre</string>
+    <string name="hint_fold">Glisse sur le tissu pour le plier : sur les côtés, vers le haut, vers le bas ou en diagonale.</string>
+    <string name="hint_tie">Pose le doigt sur la ligne ou la colonne et glisse le long. Fais glisser un cordon pour le déplacer fil par fil.</string>
+    <string name="hint_dye">Fais glisser le tissu dans la cuve. Plus tu l’enfonces, plus de lignes prennent la teinture.</string>
+    <string name="tut_0">Fais glisser le tissu dans la cuve. Ce qui est mouillé sort vert… et devient bleu à l’air.</string>
+    <string name="tut_1">Plier : glisse le doigt vers le bas sur le tissu. La teinture traverse toutes les couches.</string>
+    <string name="tut_2">↻ Tourner ne compte pas comme un coup : sers-t’en pour teindre un autre bord.</string>
+    <string name="tut_3">Chaque bain fonce le bleu. Plonge plus ou moins pour faire des dégradés.</string>
+    <string name="tut_4">Nouer : pose le doigt sur la ligne ou la colonne et glisse le long pour nouer un cordon ; fais-le glisser pour le déplacer. Là où il serre, la teinture n’entre pas. Une fois noué, le tissu ne se plie plus.</string>
+    <string name="tut_5">Glisse en diagonale pour plier le tissu en triangle.</string>
+    <string name="nudge_tied">Il est déjà noué : impossible de le plier. Teins-le, ou défais le cordon avec ↶.</string>
+    <string name="nudge_fold">Ce pli n’est pas possible pour l’instant.</string>
+    <string name="nudge_tie">Il y a déjà un cordon ici.</string>
+    <string name="undo">Annuler</string>
+    <string name="rotate">↻ Tourner</string>
+    <string name="restart">Recommencer</string>
+    <string name="open">Dénouer et ouvrir</string>
+    <string name="back">‹ Retour</string>
+    <string name="rows_one">1 ligne</string>
+    <string name="rows_many">%1$d lignes</string>
+    <string name="res_ok">Exactement comme la commande !</string>
+    <string name="res_better">Mieux que la maîtresse teinturière !</string>
+    <string name="res_miss">Presque… ça ne correspond pas</string>
+    <string name="res_moves">Réussi en %1$d coups (par %2$d).</string>
+    <string name="res_moves_one">Réussi en 1 coup (par %1$d).</string>
+    <string name="daily_done_one">Réussi aujourd’hui en 1 coup</string>
+    <string name="res_par">Tu peux le faire en %1$d ?</string>
+    <string name="res_miss_body">Les carrés marqués n’ont pas la teinte de la commande. Le tissu se déplie comme il a été plié : pense à l’envers.</string>
+    <string name="yours">Ton tissu</string>
+    <string name="again">Encore</string>
+    <string name="try_again">Réessayer</string>
+    <string name="next_level">Commande suivante</string>
+    <string name="home">Accueil</string>
+    <string name="close_big">Retour à la cuve</string>
+    <string name="sound_on">Son : activé</string>
+    <string name="sound_off">Son : coupé</string>
+    <string-array name="who">
+        <item>Doña Rosa</item><item>Don Chepe</item><item>Niña Tere</item><item>Don Memo</item>
+        <item>Doña Lupe</item><item>Seño Mari</item><item>Don Toño</item><item>Niña Chayo</item>
+    </string-array>
+    <string-array name="what">
+        <item>un mouchoir</item><item>un rebozo</item><item>une serviette</item><item>une nappe</item>
+        <item>une chemise</item><item>une écharpe</item><item>un coussin</item><item>un ruban</item>
+    </string-array>
+    <string name="play_first">Jouer</string>
+    <string name="coach_tap_mode">Touche d’abord « %1$s ».</string>
+    <string name="coach_fold">Glisse le doigt dans le sens de la flèche pour plier le tissu.</string>
+    <string name="coach_dip">Fais glisser le tissu vers le bas dans la cuve, jusqu’à la ligne dorée.</string>
+    <string name="coach_tie">Glisse le long de la ligne pointillée pour nouer le cordon.</string>
+    <string name="coach_rotate">Touche ↻ Tourner. Tourner est gratuit.</string>
+    <string name="coach_open">Prêt ! Touche « Dénouer et ouvrir » pour voir ton motif.</string>
+    <string name="coach_wrong">Suis la flèche dorée.</string>
+    <string name="hint_btn">Indice · %1$d</string>
+    <string name="hint_intro">Bloqué ? Touche Indice : une animation te montre le coup suivant. Tu en as 2 gratuits par niveau et, s’il t’en faut plus, tu en gagnes un pour chaque vidéo regardée. Essaie maintenant.</string>
+    <string name="hint_intro_wrong">Touche d’abord Indice (le bouton doré qui brille).</string>
+    <string name="hint_back">Retour au dernier bon pas.</string>
+    <string name="here">jusqu’ici</string>
+    <string name="how_to_play">Comment jouer</string>
+    <string name="tut_watch">Regarde : la main fait chaque étape pour toi.</string>
+    <string name="tut_count">%1$d sur %2$d</string>
+    <string name="tut_try">À moi !</string>
+    <string name="page_range">Niveaux %1$d–%2$d</string>
+    <string name="page_locked">Réussis le niveau %1$d pour ouvrir cette page.</string>
+    <string name="no_rotate_nudge">Le défi de cette commande : sans tourner.</string>
+    <string name="no_rotate_badge">Défi : sans tourner</string>
+    <string-array name="tiers">
+        <item>Apprenti</item><item>Compagnon</item><item>Teinturier</item><item>Maître</item><item>Grand maître</item><item>Intendant</item><item>Maître d’œuvre</item><item>Sage de l’indigo</item><item>Gardien du bleu</item><item>Légende de l’indigo</item>
+    </string-array>
+    <string-array name="tut_d1">
+        <item>Glisse vers le bas : la moitié du haut tombe sur celle du bas. C’est un pli horizontal.</item>
+        <item>Fais glisser le tissu dans la cuve. Une ligne suffit : la teinture traverse les deux couches.</item>
+        <item>Touche « Dénouer et ouvrir ».</item>
+        <item>Deux bandes égales apparaissent, en haut et en bas : le pli les a rendues symétriques.</item>
+    </string-array>
+    <string-array name="tut_d2">
+        <item>Glisse vers la droite : la moitié gauche tombe sur la droite. C’est un pli vertical.</item>
+        <item>Touche ↻ Tourner : le tissu fait un quart de tour. Tourner ne compte pas comme un coup.</item>
+        <item>Maintenant un autre bord est en bas. Plonge une ligne.</item>
+        <item>Touche « Dénouer et ouvrir ».</item>
+        <item>Deux bandes verticales, une de chaque côté.</item>
+    </string-array>
+    <string-array name="tut_d5">
+        <item>Glisse en diagonale : le tissu se plie en triangle.</item>
+        <item>Plonge trois lignes : bleu clair.</item>
+        <item>Plonge encore une ligne : chaque bain fonce le bleu.</item>
+        <item>Touche « Dénouer et ouvrir ».</item>
+        <item>Un motif symétrique en diagonale avec deux tons de bleu.</item>
+    </string-array>
+    <string-array name="tut_d7">
+        <item>Pli vertical : glisse vers la droite.</item>
+        <item>Pli horizontal : glisse vers le bas. Il y a maintenant 4 couches.</item>
+        <item>Nouer : glisse le long du tissu pour nouer un cordon. Là où il serre, la teinture n’entre pas.</item>
+        <item>Plonge tout : tout se teint sauf sous le cordon.</item>
+        <item>Tourne le tissu.</item>
+        <item>Un bain court fonce un seul bord.</item>
+        <item>Touche « Dénouer et ouvrir ».</item>
+        <item>Des bandes blanches du cordon et deux tons de bleu, répétés sur les quatre parties. À toi !</item>
+    </string-array>
+    <string name="reward_ready_home">Tu as une récompense ! Ouvre-la</string>
+    <string name="how_to_play_new">Comment jouer (%1$d nouveau)</string>
+    <string name="map_locked">Termine d’abord le niveau %1$d.</string>
+    <string name="map_bundle_ready">Ouvre-le !</string>
+    <string name="map_bundle_done">Ouvert</string>
+    <string name="reward_ready_bar">Une récompense est prête ! Touche pour l’ouvrir.</string>
+    <string name="reward_next_bar">★ %1$d sur %2$d pour la prochaine récompense.</string>
+    <string name="guide_sub">Le guide de l’atelier : un outil à la fois.</string>
+    <string name="guide_new">Nouveau</string>
+    <string name="guide_locked">S’ouvre quand tu atteins le niveau %1$d.</string>
+    <string name="guide_watch">▶ Voir comment faire</string>
+    <string name="guide_banner">Nouveau dans le guide : %1$s</string>
+    <string name="guide_banner_go">Montre-moi</string>
+    <string name="rewards_title">Récompenses de l’atelier</string>
+    <string name="rewards_sub">Rassemble des étoiles : chaque ballot s’ouvre avec une courte vidéo.</string>
+    <string name="reward_hints">Botte de jiquilite : %1$d indices</string>
+    <string name="reward_hints_desc">Indices de réserve : utilisés quand ceux du niveau sont épuisés.</string>
+    <string name="reward_claimed">Reçu ✓</string>
+    <string name="reward_watch">▶ Regarde une vidéo pour l’obtenir</string>
+    <string name="reward_loading">Chargement de la vidéo…</string>
+    <string name="reward_after_prev">Ouvre d’abord la précédente.</string>
+    <string name="reward_missing">Encore %1$d ★ (s’ouvre à %2$d)</string>
+    <string name="reward_no_video">Aucune vidéo disponible pour l’instant. Vérifie ta connexion et réessaie : la récompense t’attend.</string>
+    <string name="reward_closed">Il faut regarder toute la vidéo pour l’obtenir. Tu peux réessayer.</string>
+    <string name="reward_test_ads">Version de test : les vidéos sont des annonces de test de Google.</string>
+    <string name="close_big_rewards">Fermer</string>
+    <string name="reward_got">Récompense reçue !</string>
+    <string name="reward_got_hints">+%1$d indices de réserve. Tu en as maintenant %2$d.</string>
+    <string name="reward_got_decor">%1$s est maintenant dans ton atelier : cherche-le dans la cour de l’accueil et dans l’atelier.</string>
+    <string name="reward_great">Super !</string>
+    <string name="hint_btn_reserve">Indice · réserve %1$d</string>
+    <string name="res_reward_ready">Tu as réuni les étoiles d’une récompense !</string>
+    <string name="res_reward_open">Ouvrir la récompense</string>
+    <string name="res_stars_gained">+%1$d ★.</string>
+    <string name="res_go_three">Avec 3 étoiles à chaque commande, tu atteins plus vite la suivante.</string>
+    <string-array name="places">
+        <item>Le champ de jiquilite</item>
+        <item>Les bassins de fermentation</item>
+        <item>La rivière du rinçage</item>
+        <item>Les étendoirs</item>
+        <item>La nuit des volcans</item>
+        <item>Le marché du village</item>
+        <item>L’hiver : la saison des pluies</item>
+        <item>Les caféières dans la brume</item>
+        <item>Joya de Cerén : le bleu maya</item>
+        <item>La fête patronale</item>
+    </string-array>
+    <string-array name="decor_names">
+        <item>Le torogoz</item>
+        <item>Le métier à tisser de ceinture</item>
+        <item>La fleur d’izote</item>
+        <item>Le marimba</item>
+    </string-array>
+    <string-array name="decor_desc">
+        <item>L’oiseau national du Salvador visite ton atelier et balance sa queue comme un pendule.</item>
+        <item>Un tissu à moitié tissé, à rayures indigo, est suspendu au mur.</item>
+        <item>La fleur nationale, dans une jarre en terre sur l’étagère.</item>
+        <item>Un marimba à lames de bois ; ses lames s’illuminent quand il joue.</item>
+    </string-array>
+    <string-array name="tut_titles">
+        <item>Teindre</item>
+        <item>Plier</item>
+        <item>Tourner</item>
+        <item>Tons de bleu</item>
+        <item>Nouer</item>
+        <item>Pli en diagonale</item>
+        <item>Teindre entre les plis</item>
+        <item>Tout ensemble</item>
+    </string-array>
+    <string-array name="tut_d0">
+        <item>Touche « Teindre » et fais glisser le tissu dans la cuve, jusqu’à la ligne dorée : deux lignes.</item>
+        <item>Touche « Dénouer et ouvrir ».</item>
+        <item>Ce qui a été mouillé est sorti vert et a bleui à l’air. C’est ainsi que l’indigo s’oxyde !</item>
+    </string-array>
+    <string-array name="tut_d3">
+        <item>Plonge quatre lignes : elles deviennent bleu clair.</item>
+        <item>Plonge encore, seulement deux lignes cette fois : elles foncent.</item>
+        <item>Touche « Dénouer et ouvrir ».</item>
+        <item>Un dégradé : chaque bain fonce le bleu.</item>
+    </string-array>
+    <string-array name="tut_d4">
+        <item>Touche « Nouer » et glisse le long du tissu : le cordon serre une colonne.</item>
+        <item>Plonge tout dans la cuve.</item>
+        <item>Touche « Dénouer et ouvrir » : le cordon s’enlève.</item>
+        <item>Là où le cordon serrait, la teinture n’est pas entrée : une bande blanche.</item>
+    </string-array>
+    <string-array name="tut_d6">
+        <item>Plie vers le bas : deux couches.</item>
+        <item>Teins une ligne : les deux couches se teignent.</item>
+        <item>Plie encore, vers la droite cette fois : quatre couches.</item>
+        <item>Teins une ligne de plus : le bleu s’ajoute là où il y en avait déjà.</item>
+        <item>Touche « Dénouer et ouvrir ».</item>
+        <item>Deux tons répartis sur le tissu : teindre entre les plis donne des motifs plus fins.</item>
+    </string-array>
+    <string-array name="guide_titles">
+        <item>Teindre</item>
+        <item>Dénouer et ouvrir</item>
+        <item>Plier</item>
+        <item>Tourner</item>
+        <item>Indices</item>
+        <item>Étoiles et par</item>
+        <item>Annuler et recommencer</item>
+        <item>Tons de bleu</item>
+        <item>Nouer</item>
+        <item>Pli en diagonale</item>
+        <item>Récompenses d’étoiles</item>
+        <item>Commande du jour</item>
+        <item>Teindre entre les plis</item>
+        <item>Tout ensemble</item>
+        <item>Défi : sans tourner</item>
+    </string-array>
+    <string-array name="guide_bodies">
+        <item>Touche « Teindre » et fais glisser le tissu dans la cuve. Plus tu l’enfonces, plus de lignes se teignent ; la ligne dorée montre jusqu’où. Il sort vert et bleuit à l’air, comme le vrai indigo.</item>
+        <item>Quand tu crois que c’est prêt, touche « Dénouer et ouvrir ». Les cordons s’enlèvent et le tissu se déplie à l’envers. S’il correspond à la commande, c’est gagné !</item>
+        <item>Touche « Plier » et glisse sur le tissu : sur le côté, vers le haut ou vers le bas, il se plie en deux. La teinture traverse toutes les couches, donc un seul bain teint plusieurs parties à la fois.</item>
+        <item>↻ Tourner fait faire un quart de tour au tissu et ne compte pas comme un coup. Sers-t’en pour plonger un autre bord.</item>
+        <item>Chaque niveau a 2 indices gratuits. Touche « Indice » et une main te montre le prochain pas de la maîtresse : quel pli faire, où va le cordon (la ligne ou la colonne s’éclaire en doré) ou combien de fois tourner. Si tu t’es égaré, il te ramène au dernier bon pas. Quand les indices du niveau sont épuisés, on utilise les indices de réserve gagnés avec les étoiles, puis le bouton affiche « ▶ Indice » : chaque vidéo regardée te donne un indice de plus, sans limite.</item>
+        <item>Le par est le nombre de coups de la maîtresse. Au par ou moins : 3 étoiles ; jusqu’à 2 coups de plus : 2 ; au-delà : 1. Tourner est gratuit. Les étoiles ouvrent des récompenses.</item>
+        <item>↶ annule la dernière action, un cordon aussi. ↺ recommence la commande avec un tissu neuf.</item>
+        <item>Chaque bain fonce le bleu : clair, moyen et indigo profond. Plonge une fois profond et une fois court pour faire des dégradés.</item>
+        <item>Touche « Nouer », pose le doigt pile sur la ligne ou la colonne voulue et glisse le long : le fil exact s’éclaire en doré avant que tu lâches. S’il est décalé, attrape le cordon et fais-le glisser : il avance fil par fil, à la vitesse de ton doigt, avec un clic à chaque fil. Là où il serre, la teinture n’entre pas et une bande blanche reste. Une fois noué, on ne peut plus plier : plie d’abord.</item>
+        <item>Glisse en diagonale pour plier le tissu en triangle. Une fois ouvert, le motif est symétrique en diagonale.</item>
+        <item>Chaque étoile compte. Réunis les étoiles que demande chaque ballot de la carte et tu ouvres une récompense : des indices de réserve ou des décorations pour ton atelier, comme le torogoz, un métier à tisser de ceinture, la fleur d’izote et un marimba. Tu l’obtiens en regardant une courte vidéo.</item>
+        <item>Il y a une nouvelle commande chaque jour, la même pour tout le monde. Résous-la plusieurs jours de suite pour faire une série.</item>
+        <item>Tu peux teindre, plier encore et teindre de nouveau. Ce que tu teins avant de plier a moins de couches, ce qui donne des motifs plus fins.</item>
+        <item>Les grandes commandes combinent tout : plier, nouer, teindre, tourner et teindre encore. Pense à l’envers : imagine le tissu une fois ouvert.</item>
+        <item>Sur certaines commandes, le bouton ↻ Tourner est désactivé. Il faudra plier autrement pour amener chaque bord à la cuve.</item>
+    </string-array>
+    <string name="intro_skip">Touche pour passer</string>
+
+    <!-- À propos (v0.6.0) -->
+    <string name="about_title">À propos</string>
+    <string name="about_version">Version %1$s · build %2$d</string>
+    <string name="about_game_desc">Un puzzle de teinture à la main : plie le tissu, noue-le avec des cordons et plonge-le dans la cuve d’indigo pour honorer les commandes de l’atelier. Un hommage à l’indigo (jiquilite) du Salvador.</string>
+    <string name="about_by">UN JEU DE</string>
+    <string name="about_studio_line">Studio indépendant de jeux vidéo, de technologie et de solutions logicielles.</string>
+    <string name="about_country">Salvador</string>
+    <string name="about_design">Conception et développement</string>
+    <string name="about_support">Assistance</string>
+    <string name="about_support_hint">Un bug, une question ou une idée ? Écris-nous.</string>
+    <string name="about_web">Site web</string>
+    <string name="about_privacy_head">Ta vie privée</string>
+    <string name="about_privacy_1">Añil n’a ni comptes ni serveurs propres : ta progression, tes étoiles et tes réglages sont enregistrés uniquement sur ton téléphone.</string>
+    <string name="about_privacy_2">Les vidéos avec récompense sont fournies par Google AdMob et n’apparaissent que lorsque tu les demandes : « Regarde une vidéo » pour une récompense ou « ▶ Indice » pour un indice de plus. Il n’y a pas d’autres publicités ni de statistiques d’utilisation.</string>
+    <string name="about_privacy_full">Lire la politique de confidentialité</string>
+    <string name="about_privacy_web">Voir la politique sur le web</string>
+    <string name="about_privacy_options">Options de confidentialité des annonces</string>
+    <string name="about_credits_head">Crédits et licences</string>
+    <string name="about_licenses_show">Afficher les textes des licences</string>
+    <string name="about_licenses_hide">Masquer les licences</string>
+    <string name="about_rights">© %1$s %2$s. Tous droits réservés.</string>
+    <string-array name="credit_what">
+        <item>Musique, sons, animations et illustrations</item>
+        <item>Polices</item>
+        <item>Vidéos avec récompense</item>
+        <item>Composants Android</item>
+        <item>Indigo</item>
+    </string-array>
+    <string-array name="credit_who">
+        <item>Créés pour Añil par Quintanilla Software, synthétisés et dessinés avec du code.</item>
+        <item>Lexend et Inter, SIL Open Font License 1.1.</item>
+        <item>Google Mobile Ads SDK (AdMob) et Google User Messaging Platform pour le consentement.</item>
+        <item>Jetpack Compose et bibliothèques AndroidX, Apache License 2.0.</item>
+        <item>Inspiré du jiquilite et de la tradition de teinture à la main du Salvador.</item>
+    </string-array>
+    <string name="privacy_title">Politique de confidentialité</string>
+    <string name="privacy_app">Añil : Plier, nouer et teindre · %1$s</string>
+    <string name="privacy_updated">Dernière mise à jour : 13 décembre 2026</string>
+    <string name="privacy_contact">Pour toute question sur la confidentialité, écris-nous :</string>
+    <string-array name="privacy_titles">
+        <item>Qui sommes-nous</item>
+        <item>Résumé</item>
+        <item>Données enregistrées uniquement sur ton téléphone</item>
+        <item>Vidéos avec récompense (Google AdMob)</item>
+        <item>Consentement</item>
+        <item>Ni statistiques ni suivi</item>
+        <item>Autorisations</item>
+        <item>Comment effacer tes données</item>
+        <item>Enfants</item>
+        <item>Tes droits et modifications de cette politique</item>
+    </string-array>
+    <string-array name="privacy_bodies">
+        <item>Añil : Plier, nouer et teindre (« Añil » ou « le jeu ») est une application de Quintanilla Software, un studio indépendant basé au Salvador. Cette politique explique quelles données le jeu utilise, pourquoi, et quels choix tu as.</item>
+        <item>Añil n’a ni comptes, ni inscription, ni serveurs propres. Nous ne te demandons ni ton nom, ni ton e-mail, ni ton numéro de téléphone, ni tes contacts, ta position, tes photos ou ton micro.\n\nTa progression reste sur ton téléphone. Les seules données qui peuvent sortir de l’appareil sont celles dont Google a besoin pour te montrer une vidéo avec récompense quand tu en demandes une.</item>
+        <item>Tes niveaux résolus, coups et étoiles, les récompenses réclamées, tes indices de réserve, la série de commandes du jour et tes réglages.\n\nIls sont enregistrés dans un fichier interne de l’application. Nous ne les envoyons à aucun serveur et nous ne les voyons jamais. Ils peuvent être inclus dans la sauvegarde automatique d’Android sur ton compte Google si tu l’as activée ; Google gère cette sauvegarde selon tes réglages.</item>
+        <item>Añil n’affiche que des vidéos avec récompense, et seulement quand tu le demandes : quand tu touches « Regarde une vidéo » pour recevoir une récompense d’étoiles, ou « ▶ Indice » pour obtenir un indice de plus après avoir utilisé ceux du niveau. Aucune annonce n’apparaît pendant que tu joues ni sans que tu la demandes. Le composant publicitaire de Google ne démarre pas avant ta première récompense ou avant que tu aies épuisé les indices gratuits d’un niveau.\n\nQuand il est utilisé, le SDK Google Mobile Ads peut collecter et envoyer à Google : l’identifiant publicitaire de l’appareil, l’adresse IP (dont on déduit une position approximative), des données techniques sur l’appareil et l’application, tes interactions avec l’annonce et les diagnostics de plantage du SDK lui-même. Ces données sont chiffrées pendant le transfert et Google les traite selon sa politique : policies.google.com/privacy et policies.google.com/technologies/partner-sites.\n\nSans connexion internet, aucune vidéo ne se charge et le jeu fonctionne pareil : la récompense t’attend.</item>
+        <item>Si tu te trouves dans l’Espace économique européen, au Royaume-Uni, en Suisse ou dans une autre région qui l’exige, le jeu te demande ton consentement avec l’outil de Google (UMP) avant d’afficher des annonces personnalisées. Tu peux changer ton choix à tout moment avec le bouton « Options de confidentialité des annonces » dans À propos.\n\nTu peux aussi réinitialiser ou supprimer ton identifiant publicitaire, ou refuser les annonces personnalisées, dans les réglages d’Android (Google → Annonces).</item>
+        <item>Añil n’utilise aucun outil de statistiques ni de suivi et n’envoie tes parties ou tes résultats nulle part. Il n’a pas non plus de fonction pour partager ou publier ta progression.</item>
+        <item>Le jeu ne demande aucune autorisation sensible. Il utilise seulement internet, l’état du réseau et l’identifiant publicitaire, dont le composant de Google a besoin pour les vidéos avec récompense.\n\nSi tu actives le rappel de la Commande du jour dans Réglages, Android te demande l’autorisation d’afficher des notifications. Le rappel est programmé sur ton téléphone et n’envoie rien nulle part.</item>
+        <item>Les données du jeu restent sur ton téléphone tant que l’application est installée. Pour tout effacer : Réglages Android → Applications → Añil → Stockage → Effacer les données, ou désinstalle le jeu.\n\nLes données reçues par Google sont conservées selon sa politique. Si tu nous écris par e-mail, nous utilisons ton message uniquement pour te répondre et le gardons seulement le temps nécessaire pour traiter ta demande.</item>
+        <item>Añil est un puzzle pour tous, mais il ne s’adresse pas aux enfants de moins de 13 ans et nous ne collectons pas sciemment de données d’enfants. Si tu penses qu’un enfant nous a envoyé des données par e-mail, écris-nous et nous les supprimerons.</item>
+        <item>Tu peux nous demander l’accès, la correction ou la suppression de toute donnée que tu nous as envoyée par e-mail, et retirer ton consentement aux annonces personnalisées à tout moment depuis le jeu ou depuis Android.\n\nSi la façon dont le jeu utilise les données change, nous mettrons à jour cette politique et sa date, et nous le signalerons dans les notes de version.</item>
+    </string-array>
+    <!-- v0.6.4: indices par vidéo -->
+    <string name="hint_btn_video">▶ Indice</string>
+    <string name="hint_btn_loading">Chargement…</string>
+    <string name="hint_video_closed">Il faut regarder toute la vidéo pour obtenir l’indice. Tu peux réessayer.</string>
+    <string name="hint_video_none">Aucune vidéo disponible pour l’instant. Vérifie ta connexion et réessaie.</string>
+    <string name="coach_rotate_n">Touche ↻ Tourner %1$d fois de suite. Tourner est gratuit.</string>
+    <!-- v0.7.0: réglages, carnet, succès, partage et accessibilité -->
+    <string name="settings">Réglages</string>
+    <string name="notebook">Carnet</string>
+    <string name="settings_sub">Langue, son et l’atelier à ta façon</string>
+    <string name="set_sound">Son</string>
+    <string name="set_sound_d">Active ou coupe tout le son du jeu.</string>
+    <string name="set_music">Musique et ambiance</string>
+    <string name="set_music_d">L’eau de la cuve et le marimba au loin.</string>
+    <string name="set_sfx">Effets</string>
+    <string name="set_sfx_d">Tissu, eau, cordon et étoiles.</string>
+    <string name="set_haptics">Vibration</string>
+    <string name="set_haptics_d">En pliant, nouant et plongeant le tissu.</string>
+    <string name="set_motion">Réduire les animations</string>
+    <string name="set_motion_d">Fonds plus calmes, sans confettis ni boutons qui battent.</string>
+    <string name="set_contrast">Tissu à fort contraste</string>
+    <string name="set_contrast_d">Chaque carré teint porte 1, 2 ou 3 points selon ses bains. Ainsi les tons se distinguent sans dépendre de la couleur.</string>
+    <string name="set_contrast_sample">Écru · 1 · 2 · 3 bains</string>
+    <string name="set_text">La taille du texte suit celle de ton téléphone (Réglages Android › Affichage).</string>
+    <string name="set_needs_sound">Le son doit être activé.</string>
+    <string name="on">Oui</string>
+    <string name="off">Non</string>
+    <string name="nb_title">Carnet du teinturier</string>
+    <string name="nb_sub">Tes chiffres et tes succès</string>
+    <string name="nb_numbers">Tes chiffres</string>
+    <string name="nb_achievements">Succès · %1$d sur %2$d</string>
+    <string name="ach_new">Nouveau</string>
+    <string name="ach_done">Obtenu</string>
+    <string name="res_ach_one">🏅 Nouveau succès : %1$s</string>
+    <string name="res_ach_many">🏅 %1$d nouveaux succès. Vois-les dans le Carnet.</string>
+    <string-array name="nb_stat_labels">
+        <item>Niveaux gagnés</item><item>Étoiles</item><item>Pars parfaits</item><item>Mieux que la maîtresse</item>
+        <item>Gagnés sans indices</item><item>Commandes du jour</item><item>Série actuelle</item><item>Meilleure série</item>
+        <item>Plis</item><item>Cordons</item><item>Bains</item><item>Indices utilisés</item>
+    </string-array>
+    <string-array name="ach_titles">
+        <item>Première commande</item><item>Apprenti</item><item>Compagnon</item><item>Teinturier</item><item>Maître</item>
+        <item>Par parfait</item><item>Main sûre</item><item>Mieux que la maîtresse</item><item>Sans aide</item>
+        <item>Commande du jour</item><item>Une semaine à la cuve</item><item>Un mois d’indigo</item><item>Sans tourner</item>
+        <item>Maître du cordon</item><item>Cent bains</item><item>Atelier complet</item><item>Ciel étoilé</item>
+    </string-array>
+    <string-array name="ach_descs">
+        <item>Gagne ton premier niveau.</item>
+        <item>Termine la page Apprenti (niveau 30).</item>
+        <item>Termine la page Compagnon (niveau 60).</item>
+        <item>Termine la page Teinturier (niveau 90).</item>
+        <item>Termine la page Maître (niveau 120).</item>
+        <item>Obtiens 3 étoiles sur 10 niveaux.</item>
+        <item>Obtiens 3 étoiles sur 50 niveaux.</item>
+        <item>Gagne une commande en moins de coups que le par.</item>
+        <item>Gagne 10 niveaux sans indices (à partir du niveau 3).</item>
+        <item>Résous ta première Commande du jour.</item>
+        <item>Atteins une série de 7 jours.</item>
+        <item>Atteins une série de 30 jours.</item>
+        <item>Réussis un défi sans tourner.</item>
+        <item>Noue 50 cordons.</item>
+        <item>Plonge le tissu 100 fois.</item>
+        <item>Obtiens les 4 décorations de l’atelier.</item>
+        <item>Rassemble 300 étoiles.</item>
+    </string-array>
+    <string name="share">Partager</string>
+    <string name="share_title">Partager la Commande du jour</string>
+    <string name="share_head">Añil · Commande du jour n° %1$d %2$s</string>
+    <string name="share_moves">%1$d coups (par %2$d)</string>
+    <string name="share_streak">Série : %1$d jours</string>
+    <string name="share_img_title">Commande du jour n° %1$d</string>
+    <string name="share_img_moves">%1$d coups · par %2$d</string>
+    <string name="share_img_foot">Plier, nouer et teindre · Quintanilla Software</string>
+    <string name="a11y_back">Retour</string>
+    <string name="a11y_undo">Annuler</string>
+    <string name="a11y_restart">Recommencer</string>
+    <string name="a11y_close">Fermer</string>
+    <string name="a11y_prev">Exemple précédent</string>
+    <string name="a11y_next">Exemple suivant</string>
+    <string name="a11y_pattern">Motif de tissu %1$d sur %1$d</string>
+    <string name="a11y_order_big">Commande. Touche pour l’agrandir.</string>
+    <string name="a11y_stars">%1$d étoiles sur 3</string>
+    <string name="a11y_map">Carte des niveaux. Tu es au niveau %1$d avec %2$d étoiles.</string>
+    <string name="a11y_map_play">Jouer le niveau %1$d</string>
+    <string name="a11y_cloth">Tissu dans la cuve. Mode %1$s. %2$d coups, par %3$d.</string>
+    <!-- v0.9.0: idioma y ajustes nuevos -->
+    <string name="sec_lang">Langue</string>
+    <string name="set_lang_help">Touche un tissu pour teindre le jeu dans cette langue.</string>
+    <string name="lang_auto">Comme le téléphone</string>
+    <string name="lang_auto_now">Actuelle : %1$s</string>
+    <string name="sec_sound">Son</string>
+    <string name="sec_feel">Toucher et vue</string>
+    <string name="sec_play">Pour jouer</string>
+    <string name="sec_data">Ton atelier</string>
+    <string name="set_music_vol_d">Plonge le tissu plus profond pour monter le son.</string>
+    <string name="set_sfx_vol_d">Tissu, eau, cordon et étoiles.</string>
+    <string name="set_remind">Rappel de la Commande du jour</string>
+    <string name="set_remind_d">Une notification à l’heure choisie. Elle n’arrive pas si tu l’as déjà résolue.</string>
+    <string name="set_remind_denied">Les notifications d’Añil sont désactivées. Active-les dans Réglages Android › Applications › Añil.</string>
+    <string name="remind_channel">Commande du jour</string>
+    <string name="remind_title">La commande du jour t’attend</string>
+    <string name="remind_text">La cuve est prête : viens teindre la Commande du jour.</string>
+    <string name="set_left">Mode gaucher</string>
+    <string name="set_left_d">Les boutons du bas changent de côté : Dénouer et ouvrir passe sous le pouce gauche.</string>
+    <string name="set_awake">Écran toujours allumé</string>
+    <string name="set_awake_d">Le téléphone ne se met pas en veille pendant la teinture.</string>
+    <string name="set_fast">Cuve rapide</string>
+    <string name="set_fast_d">Plier, tourner et ouvrir le tissu vont deux fois plus vite.</string>
+    <string name="set_replay">Revoir l’introduction</string>
+    <string name="set_replay_d">De la plante au bleu, comme au premier jour.</string>
+    <string name="set_reset">Effacer la progression</string>
+    <string name="set_reset_d">Niveaux, étoiles, récompenses, série et carnet. Tes réglages restent.</string>
+    <string name="set_reset_1">Tout effacer ? Touche encore</string>
+    <string name="set_reset_2">Sûr ? C’est définitif. Touche une dernière fois</string>
+    <string name="set_reset_done">Progression effacée ✓</string>
+</resources>

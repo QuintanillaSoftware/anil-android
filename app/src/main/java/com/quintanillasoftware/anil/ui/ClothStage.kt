@@ -106,7 +106,9 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
     LaunchedEffect(a) {
         if (a != null) {
             progress.snapTo(0f)
-            progress.animateTo(1f, tween(a.durationMs, easing = FastOutSlowInEasing))
+            // v0.9.0: "Tina rápida" (no en las demostraciones, que van a su propio ritmo).
+            val ms = if (Prefs.fastVat && !vm.demo) a.durationMs / 2 else a.durationMs
+            progress.animateTo(1f, tween(ms, easing = FastOutSlowInEasing))
             vm.animFinished(a)
         }
     }

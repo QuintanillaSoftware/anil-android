@@ -26,6 +26,7 @@ import com.quintanillasoftware.anil.core.Tutorial
 import com.quintanillasoftware.anil.core.TieLine
 import com.quintanillasoftware.anil.data.SaveData
 import com.quintanillasoftware.anil.data.SaveStore
+import com.quintanillasoftware.anil.data.DailyReminder
 import java.time.LocalDate
 
 enum class Screen { INTRO, HOME, LEVELS, GAME, TUTORIAL, GUIDE, ABOUT, PRIVACY, SETTINGS, NOTEBOOK }
@@ -64,7 +65,11 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     private val store = SaveStore(app)
     var data by mutableStateOf(store.load()); private set
 
-    init { applyPrefs() }
+    init {
+        applyPrefs()
+        // v0.9.0: vuelve a programar el aviso diario (por si cambió la hora del teléfono).
+        runCatching { DailyReminder.schedule(app, data) }
+    }
 
     // ---------------------------------------------------------- Ajustes (v0.7.0)
     /** Pasa los ajustes guardados al sonido y a los dibujos. */
@@ -74,6 +79,11 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         Prefs.haptics = data.haptics
         Prefs.reduceMotion = data.reduceMotion
         Prefs.highContrast = data.highContrast
+        SoundPlayer.musicVol = data.musicVol / 100f
+        SoundPlayer.sfxVol = data.sfxVol / 100f
+        Prefs.leftHanded = data.leftHanded
+        Prefs.fastVat = data.fastVat
+        Prefs.keepAwake = data.keepAwake
     }
 
     private fun setPrefs(d: SaveData) {
@@ -90,6 +100,52 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     fun setHaptics(on: Boolean) = setPrefs(data.copy(haptics = on))
     fun setReduceMotion(on: Boolean) = setPrefs(data.copy(reduceMotion = on))
     fun setHighContrast(on: Boolean) = setPrefs(data.copy(highContrast = on))
+
+    // ---------------------------------------------------------- Ajustes nuevos (v0.9.0)
+    /** Volumen de la música (0–100). En 0 la música queda apagada, como el interruptor de antes. */
+    fun setMusicVol(v: Int) {
+        val on = v > 0
+        val was = data.music
+        setPrefs(data.copy(musicVol = if (on) v else data.musicVol, music = on))
+        if (on && !was && data.sound) SoundPlayer.startAmbient()
+    }
+    fun setSfxVol(v: Int) {
+        setPrefs(data.copy(sfxVol = if (v > 0) v else data.sfxVol, sfx = v > 0))
+    }
+    /** El valor que muestra cada deslizador. */
+    val musicLevel get() = if (data.music) data.musicVol else 0
+    val sfxLevel get() = if (data.sfx) data.sfxVol else 0
+    /** Al soltar el deslizador de efectos suena una muestra con el volumen nuevo. */
+    fun sfxSample() { if (data.sound && data.sfx) SoundPlayer.play(Sfx.TAP) }
+
+    fun setRemind(on: Boolean) { setPrefs(data.copy(remind = on)); DailyReminder.schedule(getApplication<Application>(), data) }
+    fun setRemindHour(h: Int) { setPrefs(data.copy(remindHour = h)); DailyReminder.schedule(getApplication<Application>(), data) }
+    fun setLeftHanded(on: Boolean) = setPrefs(data.copy(leftHanded = on))
+    fun setKeepAwake(on: Boolean) = setPrefs(data.copy(keepAwake = on))
+    fun setFastVat(on: Boolean) = setPrefs(data.copy(fastVat = on))
+
+    /** "Ver la introducción otra vez": la de la mata al azul; al terminar vuelve a Ajustes. */
+    var introReturn = Screen.HOME
+    /** Solo para las capturas: baja Ajustes a este porcentaje (-1 = nada). */
+    var settingsScrollTo by mutableIntStateOf(-1)
+    fun replayIntro() { introReturn = Screen.SETTINGS; screen = Screen.INTRO }
+
+    /**
+     * Borra el progreso (niveles, estrellas, recompensas, racha, cuaderno y logros).
+     * Se conservan los ajustes y que ya vio el tutorial.
+     */
+    fun resetProgress() {
+        val d = data
+        setPrefs(
+            SaveData(
+                sound = d.sound, patterns = d.patterns, tutorialSeen = d.tutorialSeen,
+                music = d.music, sfx = d.sfx, haptics = d.haptics, reduceMotion = d.reduceMotion,
+                highContrast = d.highContrast, reviewAsked = d.reviewAsked,
+                musicVol = d.musicVol, sfxVol = d.sfxVol, remind = d.remind, remindHour = d.remindHour,
+                leftHanded = d.leftHanded, keepAwake = d.keepAwake, fastVat = d.fastVat,
+            ),
+        )
+    }
 
     // ---------------------------------------------------------- Cuaderno del tintorero (v0.7.0)
     val stats: Achievements.Stats
