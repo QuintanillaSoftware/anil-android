@@ -6,27 +6,9 @@ mkdir -p capturas
 shot() { sleep "${2:-3}"; adb exec-out screencap -p > "capturas/$1.png"; echo "captura $1"; }
 snap() { adb exec-out screencap -p > "capturas/$1.png"; echo "captura $1"; }
 link() { adb shell "am start -W -a android.intent.action.VIEW -d '$1' $PKG" >/dev/null; }
-mev() { adb shell input motionevent "$1" "$2" "$3"; }
 SZ=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${SZ%x*}; H=${SZ#*x}
 CX=$((W / 2))
-# Lee del registro dónde quedó la tela y el primer cordón (lo escribe la app en modo debug).
-geo() {
-  sleep 2
-  G=$(adb logcat -d -s AnilGeo:D | grep -oE 'box=[^ ]+ cs=[0-9]+ tie=[^ ]+' | tail -1)
-  echo "geo: $G"
-  BOX=${G#box=}; BOX=${BOX%% *}; IFS=, read BX BY BW BH <<< "$BOX"
-  CS=${G#*cs=}; CS=${CS%% *}
-  TIE=${G#*tie=}; IFS=, read TA TX TY <<< "$TIE"
-}
-# Arrastra el dedo de (x1,y1) a (x2,y2) en pasos, sin soltar.
-slide() { local i; for i in $(seq 1 "$5"); do mev MOVE $(( $1 + ($3 - $1) * i / $5 )) $(( $2 + ($4 - $2) * i / $5 )); done; }
-
-# Portada: el crédito del estudio ahora es un enlace.
-adb shell cmd locale set-app-locales $PKG --locales es-419 || true
-adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null
-sleep 9
-link "anil://debug?pantalla=inicio"; shot 00-portada 3
-# v0.6.4: pistas dinámicas y pistas por video.
+up() { adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 25 / 100)) 500; }
 # Busca un texto en pantalla (uiautomator) y devuelve el centro "x y".
 find_text() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -34,28 +16,39 @@ find_text() {
     | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ' \
     | awk '{ if (NF == 4) print int(($1 + $3) / 2), int(($2 + $4) / 2) }'
 }
-# Pista de doblez (nivel 8, primer paso).
-link "anil://debug?progreso=7&nivel=8&pista=1"; shot 01-pista-doblez 3
-# Pista de girar varias veces: nivel 8 tras teñir pide girar 3 veces; luego 2.
-link "anil://debug?progreso=7&nivel=8&pasos=4&pista=1"; shot 02-pista-girar-3-veces 3
-link "anil://debug?progreso=7&nivel=8&pasos=5&pista=1"; shot 03-pista-girar-2-veces 3
-# Pista de amarre: la fila o columna del cordón se sombrea (nivel 15, antes y después de tocar Amarrar).
-link "anil://debug?progreso=14&nivel=15&pasos=2&pista=1"; shot 04-pista-amarre-sombra 3
-link "anil://debug?progreso=14&nivel=15&pasos=2&pista=1&modo=amarrar"; shot 05-pista-amarre-modo 3
-# Sin pistas gratis: el botón pasa a "▶ Pista" (una por video).
-link "anil://debug?progreso=7&nivel=8&sinpistas=1"; shot 06-boton-pista-video 4
-# Tocar "▶ Pista": carga y muestra un video de PRUEBA de Google (si el emulador tiene internet).
-XY=$(find_text "▶ Pista"); echo "boton video: $XY"
+
+adb shell cmd locale set-app-locales $PKG --locales es-419 || true
+adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null
+sleep 9
+# v0.7.0: portada con los botones nuevos (Cuaderno y Ajustes).
+link "anil://debug?progreso=45&reclamadas=4&numeros=1&pantalla=inicio"; shot 00-portada 4
+up; shot 01-portada-cuaderno-ajustes 2
+# Ajustes, sin y con alto contraste.
+link "anil://debug?pantalla=ajustes"; shot 02-ajustes 3
+link "anil://debug?contraste=1&pantalla=ajustes"; shot 03-ajustes-alto-contraste 3
+# La tela con alto contraste: 1, 2 o 3 puntos según las inmersiones.
+link "anil://debug?nivel=16&pasos=4"; shot 04-tela-alto-contraste 4
+link "anil://debug?nivel=16&resolver=1"; shot 05-resultado-alto-contraste 9
+link "anil://debug?contraste=0&pantalla=inicio"; sleep 2
+# Cuaderno del tintorero: números y logros.
+link "anil://debug?pantalla=cuaderno"; shot 06-cuaderno 3
+up; shot 07-cuaderno-logros 2
+up; shot 08-cuaderno-logros-abajo 2
+# Encargo del día resuelto: botón Compartir, hoja de compartir e imagen que se manda.
+adb logcat -c
+link "anil://debug?nivel=0&resolver=1"; shot 09-encargo-del-dia-resultado 10
+XY=$(find_text "↗ Compartir"); echo "compartir: $XY"
 if [ -n "$XY" ]; then
-  adb shell input tap $XY; shot 07-video-cargando 1
-  shot 08-video-de-prueba 12
-  adb shell input keyevent KEYCODE_BACK; sleep 2; snap 09-despues-del-video
+  adb shell input tap $XY; shot 10-compartir 4
+  adb shell run-as $PKG sh -c 'cat cache/compartir/*.png' > capturas/11-imagen-compartida.png 2>/dev/null || true
+  adb logcat -d -s AnilShare:D | sed 's/^.*AnilShare: //' > capturas/12-texto-compartido.txt || true
+  adb shell input keyevent KEYCODE_BACK; sleep 2
 fi
-# Lo que se ve al ganar la pista con el video (simulado en debug).
-link "anil://debug?progreso=7&nivel=8&pasos=1&sinpistas=1&pista=video"; shot 10-pista-ganada-con-video 3
-# Política de privacidad y Acerca de (texto actualizado).
-link "anil://debug?pantalla=acerca"; sleep 3
-adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 25 / 100)) 500; shot 11-acerca-privacidad 2
-link "anil://debug?pantalla=privacidad"; sleep 3
-adb shell input swipe $CX $((H * 70 / 100)) $CX $((H * 30 / 100)) 400; shot 12-privacidad-videos 2
-link "anil://debug?progreso=40&reclamadas=3&pantalla=guia"; shot 13-guia 3
+# Reducir movimiento (los fondos casi quietos) y la portada.
+link "anil://debug?movimiento=1&pantalla=inicio"; shot 13-portada-reducir-movimiento 5
+link "anil://debug?movimiento=0&pantalla=inicio"; sleep 2
+# Jugador nuevo: al ganar el primer nivel aparece su primer logro.
+adb shell pm clear $PKG >/dev/null
+adb shell cmd locale set-app-locales $PKG --locales es-419 || true
+adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 8
+link "anil://debug?nivel=1&resolver=1"; shot 14-primer-logro 10

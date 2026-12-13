@@ -40,6 +40,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
@@ -116,7 +118,17 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
     val geo = remember { Geo() }
     val splashes = remember { ArrayList<Splash>() }
     val scope = rememberCoroutineScope()
-    val haptic = LocalHapticFeedback.current
+    // v0.7.0: la vibración se puede apagar en Ajustes.
+    val systemHaptic = LocalHapticFeedback.current
+    val haptic = remember(systemHaptic) {
+        object : androidx.compose.ui.hapticfeedback.HapticFeedback {
+            override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
+                if (Prefs.haptics) systemHaptic.performHapticFeedback(hapticFeedbackType)
+            }
+        }
+    }
+    val modeNames = mapOf(Mode.FOLD to stringResource(R.string.mode_fold), Mode.TIE to stringResource(R.string.mode_tie), Mode.DYE to stringResource(R.string.mode_dye))
+    val clothDesc = stringResource(R.string.a11y_cloth, modeNames[vm.mode] ?: "", vm.moves, vm.order?.par ?: 0)
     val measurer = rememberTextMeasurer()
     val rowsOne = stringResource(R.string.rows_one)
     val rowsMany = stringResource(R.string.rows_many, 99)
@@ -137,7 +149,7 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
     }
 
     Canvas(
-        modifier.onGloballyPositioned { geo.origin = it.positionInWindow() }.pointerInput(Unit) {
+        modifier.onGloballyPositioned { geo.origin = it.positionInWindow() }.semantics { contentDescription = clothDesc }.pointerInput(Unit) {
             awaitEachGesture {
                 val down = awaitFirstDown()
                 if (vm.demo || vm.busy || vm.outcome != null) return@awaitEachGesture
@@ -330,7 +342,9 @@ fun ClothStage(vm: GameViewModel, modifier: Modifier = Modifier) {
             }
             for ((cell, st) in stacks) {
                 if (skip != null && cell in skip) continue
-                cellAt(scr(c, cell.x.toFloat(), cell.y.toFloat()), colorOf(st.last()))
+                val tl = scr(c, cell.x.toFloat(), cell.y.toFloat())
+                cellAt(tl, colorOf(st.last()))
+                if (Prefs.highContrast && tl.y + cs <= floorY) drawShadeMark(vm.cloth.shade[st.last()], tl, cs)
             }
         }
 

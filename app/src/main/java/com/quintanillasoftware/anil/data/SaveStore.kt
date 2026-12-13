@@ -27,6 +27,28 @@ data class SaveData(
     val guideSeen: Set<Int> = emptySet(),
     /** Hasta qué nivel llegaba el añil del mapa la última vez (para animar la subida). */
     val mapSeen: Int = 0,
+    // --- v0.7.0: ajustes, cuaderno y logros (campos nuevos; los guardados viejos toman estos valores) ---
+    /** Música y ambiente del taller (agua y marimba lejana). */
+    val music: Boolean = true,
+    /** Efectos de sonido (tela, agua, cuerda, estrellas). */
+    val sfx: Boolean = true,
+    val haptics: Boolean = true,
+    /** Fondos más tranquilos y sin confeti ni destellos que laten. */
+    val reduceMotion: Boolean = false,
+    /** Marcas en la tela: 1, 2 o 3 puntos según las inmersiones de cada cuadro. */
+    val highContrast: Boolean = false,
+    val bestStreak: Int = 0,
+    val folds: Int = 0,
+    val ties: Int = 0,
+    val dips: Int = 0,
+    val hintsUsed: Int = 0,
+    /** Niveles ganados sin pistas (desde el nivel 3) y con menos movidas que el par. */
+    val cleanWins: Int = 0,
+    val underPar: Int = 0,
+    /** Logros ya anunciados (para avisar solo los nuevos). */
+    val achSeen: Set<Int> = emptySet(),
+    /** ¿Ya se pidió la reseña de Google Play? (una sola vez). */
+    val reviewAsked: Boolean = false,
 ) {
     val totalStars: Int get() = stars.values.sum()
 }
@@ -59,6 +81,20 @@ class SaveStore(context: Context) {
             reserveHints = o.optInt("reserveHints", 0),
             guideSeen = o.optString("guideSeen", "").split(',').mapNotNull { it.toIntOrNull() }.toSet(),
             mapSeen = o.optInt("mapSeen", o.optInt("nextLevel", 0)),
+            music = o.optBoolean("music", true),
+            sfx = o.optBoolean("sfx", true),
+            haptics = o.optBoolean("haptics", true),
+            reduceMotion = o.optBoolean("reduceMotion", false),
+            highContrast = o.optBoolean("highContrast", false),
+            bestStreak = maxOf(o.optInt("bestStreak", 0), o.optInt("streak", 0)),
+            folds = o.optInt("folds", 0),
+            ties = o.optInt("ties", 0),
+            dips = o.optInt("dips", 0),
+            hintsUsed = o.optInt("hintsUsed", 0),
+            cleanWins = o.optInt("cleanWins", 0),
+            underPar = o.optInt("underPar", 0),
+            achSeen = o.optString("achSeen", "").split(',').mapNotNull { it.toIntOrNull() }.toSet(),
+            reviewAsked = o.optBoolean("reviewAsked", false),
         )
     }.getOrElse { SaveData() }
 
@@ -78,6 +114,20 @@ class SaveStore(context: Context) {
                 .put("reserveHints", d.reserveHints)
                 .put("guideSeen", d.guideSeen.joinToString(","))
                 .put("mapSeen", d.mapSeen)
+                .put("music", d.music)
+                .put("sfx", d.sfx)
+                .put("haptics", d.haptics)
+                .put("reduceMotion", d.reduceMotion)
+                .put("highContrast", d.highContrast)
+                .put("bestStreak", d.bestStreak)
+                .put("folds", d.folds)
+                .put("ties", d.ties)
+                .put("dips", d.dips)
+                .put("hintsUsed", d.hintsUsed)
+                .put("cleanWins", d.cleanWins)
+                .put("underPar", d.underPar)
+                .put("achSeen", d.achSeen.joinToString(","))
+                .put("reviewAsked", d.reviewAsked)
             val tmp = File(file.parentFile, "save.json.tmp")
             tmp.writeText(o.toString())
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }

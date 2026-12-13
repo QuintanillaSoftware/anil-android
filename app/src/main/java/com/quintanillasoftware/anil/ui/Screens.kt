@@ -62,6 +62,10 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -103,6 +107,8 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
             Screen.GUIDE -> GuideScreen(vm)
             Screen.ABOUT -> AboutScreen(vm, ads, aboutScroll)
             Screen.PRIVACY -> PrivacyScreen(vm)
+            Screen.SETTINGS -> SettingsScreen(vm)
+            Screen.NOTEBOOK -> NotebookScreen(vm)
         }
         if (vm.showRewards || vm.justClaimed != null) RewardsSheet(vm, ads)
     }
@@ -112,7 +118,10 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
 @Composable
 fun Pill(
     text: String, modifier: Modifier = Modifier, primary: Boolean = false, on: Boolean = false,
-    enabled: Boolean = true, glow: Boolean = false, solid: Boolean = false, onClick: () -> Unit,
+    enabled: Boolean = true, glow: Boolean = false, solid: Boolean = false,
+    /** Lo que lee TalkBack cuando el botón es solo un símbolo (‹, ↶, ✕...). */
+    desc: String? = null,
+    onClick: () -> Unit,
 ) {
     val bg = when { primary -> Workshop.Gold; on -> Workshop.Text; solid -> Workshop.Surface; else -> Workshop.Surface.copy(alpha = 0.88f) }
     val fg = if (primary || on) Workshop.BgBottom else Workshop.Text
@@ -123,17 +132,20 @@ fun Pill(
     } else null
     Box(
         modifier
-            .graphicsLayer { val p = pulse?.value ?: 0f; scaleX = 1f + 0.07f * p; scaleY = 1f + 0.07f * p }
-            .then(if (pulse != null) Modifier.border(3.dp, Workshop.Gold.copy(alpha = 0.55f + 0.45f * (pulse.value)), RoundedCornerShape(16.dp)).padding(3.dp) else Modifier)
+            .graphicsLayer { val p = if (Prefs.reduceMotion) 0f else pulse?.value ?: 0f; scaleX = 1f + 0.07f * p; scaleY = 1f + 0.07f * p }
+            .then(if (pulse != null) Modifier.border(3.dp, Workshop.Gold.copy(alpha = if (Prefs.reduceMotion) 1f else 0.55f + 0.45f * (pulse.value)), RoundedCornerShape(16.dp)).padding(3.dp) else Modifier)
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(bg.copy(alpha = if (enabled) bg.alpha else 0.4f))
             .border(1.5.dp, if (primary || on) bg else Workshop.Line, RoundedCornerShape(14.dp))
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = fg.copy(alpha = if (enabled) 1f else 0.6f), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center)
+        Text(
+            text, color = fg.copy(alpha = if (enabled) 1f else 0.6f), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center,
+            modifier = if (desc != null) Modifier.semantics { contentDescription = desc } else Modifier,
+        )
     }
 }
 
@@ -143,13 +155,15 @@ fun DrawScope.drawPattern(shades: List<Int>, n: Int, compare: List<Int>? = null)
     for (i in shades.indices) {
         val tl = Offset((i % n) * z, (i / n) * z)
         drawRect(Indigo.shades[shades[i]], tl, Size(z + 0.5f, z + 0.5f))
+        if (Prefs.highContrast) drawShadeMark(shades[i], tl, z)
         if (compare != null && compare[i] != shades[i]) drawRect(Workshop.Gold, tl + Offset(2f, 2f), Size(z - 4f, z - 4f), style = Stroke(3f))
     }
 }
 
 @Composable
 fun PatternView(shades: List<Int>, n: Int, modifier: Modifier, compare: List<Int>? = null) {
-    Canvas(modifier.aspectRatio(1f).clip(RoundedCornerShape(8.dp))) { drawPattern(shades, n, compare) }
+    val desc = stringResource(R.string.a11y_pattern, n)
+    Canvas(modifier.aspectRatio(1f).clip(RoundedCornerShape(8.dp)).semantics { contentDescription = desc }) { drawPattern(shades, n, compare) }
 }
 
 // ---------------------------------------------------------------- Portada
@@ -217,6 +231,11 @@ fun HomeScreen(vm: GameViewModel) {
                         Pill(stringResource(R.string.levels), Modifier.weight(1f), solid = true) { vm.screen = Screen.LEVELS }
                     }
                     Pill(stringResource(if (d.sound) R.string.sound_on else R.string.sound_off), Modifier.fillMaxWidth(), solid = true) { vm.toggleSound() }
+                    // v0.7.0: el cuaderno (números y logros) y los ajustes.
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Pill(stringResource(R.string.notebook) + if (vm.achNew.isNotEmpty()) " •" else "", Modifier.weight(1f), solid = true, glow = vm.achNew.isNotEmpty()) { vm.screen = Screen.NOTEBOOK }
+                        Pill(stringResource(R.string.settings), Modifier.weight(1f), solid = true) { vm.screen = Screen.SETTINGS }
+                    }
                     Readable(stringResource(R.string.fact), Workshop.Mist, 14)
                     Readable(stringResource(R.string.studio) + "  ›", Workshop.Text, 13) { vm.screen = Screen.ABOUT }
                 }
@@ -273,7 +292,7 @@ fun GameScreen(vm: GameViewModel, ads: AdService) {
                     .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Pill("‹", Modifier.width(48.dp)) { if (!vm.opening) vm.screen = Screen.HOME }
+                Pill("‹", Modifier.width(48.dp), desc = stringResource(R.string.a11y_back)) { if (!vm.opening) vm.screen = Screen.HOME }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -291,7 +310,7 @@ fun GameScreen(vm: GameViewModel, ads: AdService) {
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     // El encargo late suave para invitar a tocarlo.
-                    PatternView(o.target, o.n, Modifier.size(64.dp).graphicsLayer { scaleX = beat; scaleY = beat }.border(2.dp, Workshop.Gold, RoundedCornerShape(8.dp)).clickable { big = true })
+                    PatternView(o.target, o.n, Modifier.size(64.dp).graphicsLayer { val b = if (Prefs.reduceMotion) 1f else beat; scaleX = b; scaleY = b }.border(2.dp, Workshop.Gold, RoundedCornerShape(8.dp)).clickable { big = true })
                     Text(stringResource(R.string.order), color = Workshop.Gold, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
@@ -351,7 +370,7 @@ fun GameScreen(vm: GameViewModel, ads: AdService) {
                     Text(stringResource(R.string.guide_banner, gt[ch]), color = Workshop.Text, fontSize = 14.sp, modifier = Modifier.weight(1f))
                     if (Guide.CHAPTERS[ch].demo >= 0) Pill(stringResource(R.string.guide_banner_go), primary = true) { vm.openChapterDemo(ch, fromGame = true) }
                     Spacer(Modifier.width(6.dp))
-                    Pill("✕", Modifier.width(44.dp)) { vm.markChapterSeen(ch); vm.guideBannerOff = true }
+                    Pill("✕", Modifier.width(44.dp), desc = stringResource(R.string.a11y_close)) { vm.markChapterSeen(ch); vm.guideBannerOff = true }
                 }
             }
             // La tina ocupa todo el fondo; los controles flotan sobre el depósito, como sobre vidrio.
@@ -364,8 +383,8 @@ fun GameScreen(vm: GameViewModel, ads: AdService) {
                         }
                     }
                     Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy && !vm.guided) { vm.undo() }
-                        Pill("↺", Modifier.width(52.dp), enabled = !vm.opening) { vm.restart() }
+                        Pill("↶", Modifier.width(52.dp), enabled = vm.canUndo && !vm.busy && !vm.guided, desc = stringResource(R.string.a11y_undo)) { vm.undo() }
+                        Pill("↺", Modifier.width(52.dp), enabled = !vm.opening, desc = stringResource(R.string.a11y_restart)) { vm.restart() }
                         val turns = if (cOp == Op.Rotate && !vm.hintIntro) vm.coachRotations else 0
                         Pill(
                             stringResource(R.string.rotate) + if (turns >= 2) " ×$turns" else "", Modifier.weight(1f), enabled = !vm.busy && !o.noRotate,
@@ -411,7 +430,7 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
     }
     Box(Modifier.fillMaxSize().background(Color(0xDB0A0E22)), contentAlignment = Alignment.Center) {
         // Confeti de tela: cuadritos índigo y dorados que caen girando (3 estrellas).
-        if (r.ok && r.stars == 3) Canvas(Modifier.fillMaxSize()) {
+        if (r.ok && r.stars == 3 && !Prefs.reduceMotion) Canvas(Modifier.fillMaxSize()) {
             val t = (clock.value - t0 - 1300) / 1000f
             if (t > 0f) for (k in 0 until 70) {
                 val x = (k * 0.618f % 1f) * size.width + sin(t * 2f + k) * 30f
@@ -429,7 +448,8 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
                 stringResource(if (!r.ok) R.string.res_miss else if (r.moves < r.par) R.string.res_better else R.string.res_ok),
                 style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,
             )
-            if (r.ok) Row {
+            val starsDesc = stringResource(R.string.a11y_stars, r.stars)
+            if (r.ok) Row(Modifier.clearAndSetSemantics { contentDescription = starsDesc }) {
                 for (i in 0 until 3) Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
                     val got = i < r.stars
                     if (got) Canvas(Modifier.size(64.dp)) {
@@ -441,7 +461,7 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
                         val breathe = 0.8f + 0.2f * sin(clock.value / 300f)
                         drawCircle(Brush.radialGradient(listOf(Workshop.Gold.copy(alpha = 0.55f * breathe), Color.Transparent), c, size.width * 0.75f), size.width * 0.75f, c)
                         // Anillo que se expande y chispas que salen disparadas.
-                        if (e < 1f) {
+                        if (e < 1f && !Prefs.reduceMotion) {
                             drawCircle(Color.White.copy(alpha = 0.8f * (1 - e)), size.width * (0.3f + e * 0.9f), c, style = Stroke(4f * (1 - e) + 1f))
                             for (k in 0 until 12) {
                                 val a = k * (2 * PI / 12) + i
@@ -477,6 +497,29 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
                 }
             }
             if (r.ok && vm.levelIndex >= 0) ResultRewardLine(vm, r)
+            // v0.7.0: logros recién ganados.
+            if (r.newAch.isNotEmpty()) {
+                val at = stringArrayResource(R.array.ach_titles)
+                Text(
+                    if (r.newAch.size == 1) stringResource(R.string.res_ach_one, at[r.newAch[0]]) else stringResource(R.string.res_ach_many, r.newAch.size),
+                    color = Workshop.Gold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFF16204A)).padding(10.dp),
+                )
+            }
+            // v0.7.0: compartir el Encargo del día (imagen de la tela y cuadritos, como los juegos diarios).
+            if (r.ok && vm.levelIndex < 0) {
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                Pill("↗ " + stringResource(R.string.share), Modifier.fillMaxWidth(), solid = true) { DailyShare.share(ctx, vm, o, r) }
+            }
+            // v0.7.0: la reseña de Google Play se pide una sola vez, cuando ya pasaron las estrellas.
+            if (vm.askReview) {
+                val act = androidx.compose.ui.platform.LocalContext.current.findActivity()
+                LaunchedEffect(Unit) {
+                    kotlinx.coroutines.delay(2600)
+                    vm.askReview = false
+                    if (act != null) ReviewAsk.launch(act)
+                }
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Pill(stringResource(if (r.ok) R.string.again else R.string.try_again), Modifier.weight(1f)) { vm.dismissOutcome(false) }
                 if (r.ok) Pill(

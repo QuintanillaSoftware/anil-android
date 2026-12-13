@@ -1,5 +1,9 @@
 package com.quintanillasoftware.anil.ui
 
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -147,6 +151,8 @@ fun LevelsScreen(vm: GameViewModel) {
     val gateMsg = stringResource(R.string.page_locked, count)
     val readyMsg = stringResource(R.string.map_bundle_ready)
     val doneMsg = stringResource(R.string.map_bundle_done)
+    val mapDesc = stringResource(R.string.a11y_map, d.nextLevel + 1, d.totalStars)
+    val playLabel = stringResource(R.string.a11y_map_play, d.nextLevel + 1)
 
     fun nodeY(s: Float) = totalPx - botPx - (s + 0.5f) * stepPx
     fun nodeXf(s: Float) = 0.5f + 0.27f * sin(s * 0.82f)
@@ -171,7 +177,13 @@ fun LevelsScreen(vm: GameViewModel) {
 
         Box(Modifier.fillMaxSize().verticalScroll(scroll)) {
             Canvas(
-                Modifier.fillMaxWidth().height(totalDp).pointerInput(d) {
+                Modifier.fillMaxWidth().height(totalDp)
+                    // v0.7.0: con TalkBack el mapa se lee y tiene la acción "Jugar el nivel N".
+                    .semantics {
+                        contentDescription = mapDesc
+                        customActions = listOf(CustomAccessibilityAction(playLabel) { vm.openLevel(d.nextLevel); true })
+                    }
+                    .pointerInput(d) {
                     detectTapGestures { p ->
                         val w = size.width.toFloat()
                         val now = nowMs()

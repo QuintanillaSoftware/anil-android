@@ -48,13 +48,14 @@ private fun smooth(t: Float): Float { val c = t.coerceIn(0f, 1f); return c * c *
  */
 @Composable
 fun HomeVat(modifier: Modifier) {
-    val clock = rememberFrameClock()
-    val t0 = remember { nowMs() }
+    // v0.7.0: con "Reducir movimiento" la tina se mueve más despacio.
+    val clock = rememberSceneClock()
+    val t0 = remember { clock.value }
     val taps = remember { mutableStateListOf<VatTap>() }
     Canvas(
         modifier.pointerInput(Unit) {
             detectTapGestures { p ->
-                val now = nowMs()
+                val now = clock.value
                 taps.removeAll { now - it.at > 2500 }
                 if (taps.size < 6) taps += VatTap(p, now)
                 SoundPlayer.play(Sfx.SPLASH)

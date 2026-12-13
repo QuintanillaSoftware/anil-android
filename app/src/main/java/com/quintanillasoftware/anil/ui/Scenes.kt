@@ -31,6 +31,26 @@ fun rememberFrameClock(): State<Long> {
     return f
 }
 
+/**
+ * Reloj de los fondos decorativos (v0.7.0). Con "Reducir movimiento" el tiempo
+ * de la escena corre mucho más lento: el viento, las nubes y las telas se
+ * mueven apenas, sin saltos al cambiar el ajuste.
+ */
+@Composable
+fun rememberSceneClock(): State<Long> {
+    val f = remember { mutableLongStateOf(nowMs()) }
+    LaunchedEffect(Unit) {
+        var last = nowMs()
+        while (true) withFrameMillis {
+            val n = nowMs()
+            val dt = n - last
+            last = n
+            f.longValue += if (Prefs.reduceMotion) dt / 8 else dt
+        }
+    }
+    return f
+}
+
 /** Número pseudoaleatorio fijo para la posición [i] (el dibujo no cambia entre cuadros). */
 private fun h01(i: Int, salt: Int = 0): Float {
     var x = i * 374761393 + salt * 668265263
@@ -46,7 +66,7 @@ private fun h01(i: Int, salt: Int = 0): Float {
  */
 @Composable
 fun WorkshopBackdrop(modifier: Modifier, decor: Set<Int> = emptySet()) {
-    val clock = rememberFrameClock()
+    val clock = rememberSceneClock()
     Canvas(modifier) { drawWorkshop(clock.value, decor) }
 }
 
@@ -223,7 +243,7 @@ private fun DrawScope.drawWorkshopLife(now: Long, w: Float, h: Float, wx: Float,
  */
 @Composable
 fun HomeScene(cloths: List<Order>, modifier: Modifier, decor: Set<Int> = emptySet()) {
-    val clock = rememberFrameClock()
+    val clock = rememberSceneClock()
     Canvas(modifier) { drawHome(clock.value, cloths, decor) }
 }
 

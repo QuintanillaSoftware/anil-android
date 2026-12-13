@@ -22,6 +22,16 @@ object SoundPlayer {
             if (!value) stopAll()
         }
 
+    /** Música y ambiente del taller (ajuste propio desde la v0.7.0). */
+    @Volatile var music: Boolean = true
+        set(value) {
+            field = value
+            if (!value) stopAmbient()
+        }
+
+    /** Efectos de sonido sueltos (ajuste propio desde la v0.7.0). */
+    @Volatile var sfx: Boolean = true
+
     private val lock = Object()
     private val cache = java.util.EnumMap<Sfx, FloatArray>(Sfx::class.java)
 
@@ -53,13 +63,13 @@ object SoundPlayer {
     private class IntArrayVoice(val data: FloatArray, var pos: Int = 0, var delay: Int = 0)
 
     fun play(s: Sfx, delayMs: Int = 0) {
-        if (!enabled) return
+        if (!enabled || !sfx) return
         add(data(s), delayMs)
     }
 
     /** Empieza el fondo ambiental (si ya suena, no hace nada). */
     fun startAmbient(seed: Int = 1) {
-        if (!enabled) return
+        if (!enabled || !music) return
         synchronized(lock) {
             val a = ambient
             if (a != null && !a.fadingOut) return

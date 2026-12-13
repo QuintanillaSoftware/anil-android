@@ -57,7 +57,13 @@ class MainActivity : ComponentActivity() {
         data.getQueryParameter("progreso")?.toIntOrNull()?.let { n ->
             vm.debugProgress(n, data.getQueryParameter("reclamadas")?.toIntOrNull() ?: 0, data.getQueryParameter("visto")?.toIntOrNull() ?: n)
         }
+        if (data.getQueryParameter("numeros") != null) vm.debugNotebook()
+        // v0.7.0: &contraste=1|0 y &movimiento=1|0 (reducir movimiento) para las capturas.
+        data.getQueryParameter("contraste")?.let { vm.setHighContrast(it == "1") }
+        data.getQueryParameter("movimiento")?.let { vm.setReduceMotion(it == "1") }
         when (data.getQueryParameter("pantalla")) {
+            "ajustes" -> { vm.screen = Screen.SETTINGS; return }
+            "cuaderno" -> { vm.screen = Screen.NOTEBOOK; return }
             "tutorial" -> { vm.openIntro(); return }
             "guia" -> { vm.screen = Screen.GUIDE; return }
             "recompensas" -> { vm.showRewards = true; vm.screen = Screen.LEVELS; return }

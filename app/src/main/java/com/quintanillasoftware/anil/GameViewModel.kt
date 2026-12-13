@@ -20,12 +20,15 @@ import com.quintanillasoftware.anil.core.Order
 import com.quintanillasoftware.anil.core.Orders
 import com.quintanillasoftware.anil.core.Guide
 import com.quintanillasoftware.anil.core.Rewards
+import com.quintanillasoftware.anil.core.Achievements
+import com.quintanillasoftware.anil.ui.Prefs
 import com.quintanillasoftware.anil.core.Tutorial
 import com.quintanillasoftware.anil.core.TieLine
+import com.quintanillasoftware.anil.data.SaveData
 import com.quintanillasoftware.anil.data.SaveStore
 import java.time.LocalDate
 
-enum class Screen { INTRO, HOME, LEVELS, GAME, TUTORIAL, GUIDE, ABOUT, PRIVACY }
+enum class Screen { INTRO, HOME, LEVELS, GAME, TUTORIAL, GUIDE, ABOUT, PRIVACY, SETTINGS, NOTEBOOK }
 enum class Mode { FOLD, TIE, DYE }
 
 /** Una animación de la tela. La pantalla la corre de 0 a 1 y avisa al terminar. */
@@ -46,6 +49,8 @@ data class Outcome(
     val ok: Boolean, val stars: Int, val moves: Int, val par: Int, val mine: List<Int>,
     /** Estrellas totales antes y después de este encargo (para la barra de recompensas). */
     val totalBefore: Int = 0, val totalAfter: Int = 0,
+    /** Logros que se acaban de ganar con este encargo (v0.7.0). */
+    val newAch: List<Int> = emptyList(),
 )
 
 const val HINTS_PER_LEVEL = 2
@@ -58,6 +63,76 @@ fun nowMs(): Long = System.nanoTime() / 1_000_000
 class GameViewModel(app: Application) : AndroidViewModel(app) {
     private val store = SaveStore(app)
     var data by mutableStateOf(store.load()); private set
+
+    init { applyPrefs() }
+
+    // ---------------------------------------------------------- Ajustes (v0.7.0)
+    /** Pasa los ajustes guardados al sonido y a los dibujos. */
+    private fun applyPrefs() {
+        SoundPlayer.music = data.music
+        SoundPlayer.sfx = data.sfx
+        Prefs.haptics = data.haptics
+        Prefs.reduceMotion = data.reduceMotion
+        Prefs.highContrast = data.highContrast
+    }
+
+    private fun setPrefs(d: SaveData) {
+        data = d
+        applyPrefs()
+        store.save(data)
+    }
+
+    fun setMusic(on: Boolean) {
+        setPrefs(data.copy(music = on))
+        if (on && data.sound) SoundPlayer.startAmbient()
+    }
+    fun setSfx(on: Boolean) { setPrefs(data.copy(sfx = on)); if (on) SoundPlayer.play(Sfx.TAP) }
+    fun setHaptics(on: Boolean) = setPrefs(data.copy(haptics = on))
+    fun setReduceMotion(on: Boolean) = setPrefs(data.copy(reduceMotion = on))
+    fun setHighContrast(on: Boolean) = setPrefs(data.copy(highContrast = on))
+
+    // ---------------------------------------------------------- Cuaderno del tintorero (v0.7.0)
+    val stats: Achievements.Stats
+        get() {
+            val d = data
+            return Achievements.Stats(
+                reached = d.nextLevel,
+                levelsWon = d.stars.size,
+                totalStars = d.totalStars,
+                perfect = d.stars.values.count { it >= 3 },
+                underPar = d.underPar,
+                cleanWins = d.cleanWins,
+                dailies = d.dailyBest.size,
+                streak = d.streak,
+                bestStreak = maxOf(d.bestStreak, d.streak),
+                noRotateWins = d.stars.keys.count { Orders.isNoRotate(it) },
+                decor = Rewards.decorOwned(d.rewardsClaimed).size,
+                folds = d.folds,
+                ties = d.ties,
+                dips = d.dips,
+                hintsUsed = d.hintsUsed,
+            )
+        }
+
+    /** Logros ganados que aún no se ven en el cuaderno (marca "nuevo"). */
+    var achNew by mutableStateOf<Set<Int>>(emptySet()); private set
+    fun clearAchNew() { achNew = emptySet() }
+
+    /** Avisa una vez, al terminar el encargo, de los logros recién ganados. */
+    private fun announceAchievements(): List<Int> {
+        val fresh = (Achievements.unlocked(stats) - data.achSeen).sorted()
+        if (fresh.isNotEmpty()) {
+            data = data.copy(achSeen = data.achSeen + fresh)
+            achNew = achNew + fresh
+        }
+        return fresh
+    }
+
+    /** Pedir la reseña de Google Play (una sola vez, tras 3 estrellas desde el nivel 12). */
+    var askReview by mutableStateOf(false)
+
+    /** ¿Se usó alguna pista en el nivel actual? (para el logro "Sin ayuda"). */
+    private var hintUsedHere = false
 
     var screen by mutableStateOf(Screen.INTRO)
     var order by mutableStateOf<Order?>(null); private set
@@ -279,6 +354,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             else -> { data = data.copy(reserveHints = data.reserveHints - 1); store.save(data) }
         }
         coachStep = step
+        if (!demo) { hintUsedHere = true; data = data.copy(hintsUsed = data.hintsUsed + 1) }
         SoundPlayer.play(Sfx.TAP)
     }
 
@@ -324,6 +400,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         hintIntro = i == 2
         hintsLeft = if (i in 0..1) 0 else HINTS_PER_LEVEL
         coachStep = if (guided) 0 else null
+        hintUsedHere = false
         screen = Screen.GAME
     }
 
@@ -351,6 +428,12 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         undo += Snap(cloth, log.toList(), moves); canUndo = true
         cloth = res.first
         if (op.counts) moves++
+        if (!demo) when (op) {
+            is Op.Fold -> data = data.copy(folds = data.folds + 1)
+            is Op.Tie -> data = data.copy(ties = data.ties + 1)
+            is Op.Dip -> data = data.copy(dips = data.dips + 1)
+            else -> {}
+        }
         when (val e = res.second) {
             is Effect.Folded -> {
                 log += e
@@ -454,9 +537,21 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
                     lastDaily = d, streak = streak,
                 )
             }
+            // v0.7.0: números del cuaderno, logros y reseña.
+            data = data.copy(
+                bestStreak = maxOf(data.bestStreak, data.streak),
+                cleanWins = data.cleanWins + if (levelIndex >= 2 && !hintUsedHere) 1 else 0,
+                underPar = data.underPar + if (moves < o.par) 1 else 0,
+            )
+            if (stars == 3 && levelIndex >= 11 && !data.reviewAsked) {
+                data = data.copy(reviewAsked = true)
+                askReview = true
+            }
             store.save(data)
         } else SoundPlayer.play(Sfx.MISS)
-        outcome = Outcome(ok, stars, moves, o.par, mine, before, data.totalStars)
+        val fresh = if (ok) announceAchievements() else emptyList()
+        if (fresh.isNotEmpty()) store.save(data)
+        outcome = Outcome(ok, stars, moves, o.par, mine, before, data.totalStars, fresh)
         opening = false
     }
 
@@ -488,6 +583,20 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     fun debugProgress(n: Int, claimed: Int, seen: Int) {
         val st = (0 until n).associateWith { if (it % 7 == 3) 2 else 3 }
         data = data.copy(nextLevel = n, stars = st, rewardsClaimed = claimed, mapSeen = seen, tutorialSeen = true)
+        store.save(data)
+    }
+
+    /** Solo en debug (capturas de la CI): números de ejemplo para ver el cuaderno lleno. */
+    fun debugNotebook() {
+        val n = data.nextLevel
+        val days = (1..9).associate { 20261200 + it to 7 }
+        data = data.copy(
+            folds = n * 3, ties = n, dips = n * 2 + 7, hintsUsed = n / 4, cleanWins = n / 2, underPar = 2,
+            streak = 5, bestStreak = 9, lastDaily = today(), dailyBest = data.dailyBest + days,
+        )
+        val all = Achievements.unlocked(stats)
+        data = data.copy(achSeen = all)
+        achNew = all.sortedDescending().take(3).toSet()
         store.save(data)
     }
 

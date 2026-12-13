@@ -124,7 +124,7 @@ fun TutorialScreen(vm: GameViewModel) {
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Pill("‹", Modifier.width(48.dp)) { leave(false) }
+                Pill("‹", Modifier.width(48.dp), desc = stringResource(R.string.a11y_back)) { leave(false) }
                 Column(Modifier.weight(1f).padding(start = 10.dp)) {
                     Text(stringResource(R.string.how_to_play), style = MaterialTheme.typography.titleMedium)
                     Text(titles[list[ex]], color = Workshop.Gold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
@@ -146,9 +146,9 @@ fun TutorialScreen(vm: GameViewModel) {
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Pill("⏮", Modifier.width(56.dp), enabled = ex > 0) { ex--; playing = true }
+                    Pill("⏮", Modifier.width(56.dp), enabled = ex > 0, desc = stringResource(R.string.a11y_prev)) { ex--; playing = true }
                     Pill(if (playing) "⏸" else "▶", Modifier.width(56.dp)) { playing = !playing; if (playing) run++ }
-                    Pill("⏭", Modifier.width(56.dp), enabled = ex < last) { ex++; playing = true }
+                    Pill("⏭", Modifier.width(56.dp), enabled = ex < last, desc = stringResource(R.string.a11y_next)) { ex++; playing = true }
                     Pill(stringResource(R.string.tut_try), Modifier.weight(1f), primary = true, glow = !playing || ex == last) { leave(true) }
                 }
             }

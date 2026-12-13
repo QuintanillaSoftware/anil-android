@@ -39,7 +39,7 @@ private const val TAU = (2 * PI).toFloat()
  */
 @Composable
 fun AboutBackdrop(modifier: Modifier, scroll: ScrollState) {
-    val clock = rememberFrameClock()
+    val clock = rememberSceneClock()
     Canvas(modifier) {
         val t = (clock.value % 3_600_000L) / 1000f
         val par = scroll.value.toFloat()

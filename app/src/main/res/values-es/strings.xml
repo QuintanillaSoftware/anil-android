@@ -306,4 +306,83 @@
     <string name="hint_video_closed">Para recibir la pista hay que ver el video completo. Puedes intentarlo otra vez.</string>
     <string name="hint_video_none">No hay video disponible ahora. Revisa tu internet e intenta otra vez.</string>
     <string name="coach_rotate_n">Toca ↻ Girar %1$d veces seguidas. Girar es gratis.</string>
+    <!-- v0.7.0: ajustes, cuaderno, logros, compartir y accesibilidad -->
+    <string name="settings">Ajustes</string>
+    <string name="notebook">Cuaderno</string>
+    <string name="settings_sub">Sonido, vibración y accesibilidad</string>
+    <string name="set_sound">Sonido</string>
+    <string name="set_sound_d">Enciende o apaga todo el sonido del juego.</string>
+    <string name="set_music">Música y ambiente</string>
+    <string name="set_music_d">El agua de la tina y la marimba lejana.</string>
+    <string name="set_sfx">Efectos</string>
+    <string name="set_sfx_d">Tela, agua, cordón y estrellas.</string>
+    <string name="set_haptics">Vibración</string>
+    <string name="set_haptics_d">Al doblar, amarrar y hundir la tela.</string>
+    <string name="set_motion">Reducir movimiento</string>
+    <string name="set_motion_d">Fondos más tranquilos, sin confeti ni botones que laten.</string>
+    <string name="set_contrast">Alto contraste en la tela</string>
+    <string name="set_contrast_d">Cada cuadro teñido lleva 1, 2 o 3 puntos según sus inmersiones. Así los tonos se distinguen sin depender del color.</string>
+    <string name="set_contrast_sample">Crudo · 1 · 2 · 3 inmersiones</string>
+    <string name="set_text">El tamaño de la letra sigue el de tu teléfono (Ajustes de Android › Pantalla).</string>
+    <string name="set_needs_sound">Necesita el sonido encendido.</string>
+    <string name="on">Sí</string>
+    <string name="off">No</string>
+    <string name="nb_title">Cuaderno del tintorero</string>
+    <string name="nb_sub">Tus números y tus logros</string>
+    <string name="nb_numbers">Tus números</string>
+    <string name="nb_achievements">Logros · %1$d de %2$d</string>
+    <string name="ach_new">Nuevo</string>
+    <string name="ach_done">Logrado</string>
+    <string name="res_ach_one">🏅 Nuevo logro: %1$s</string>
+    <string name="res_ach_many">🏅 %1$d logros nuevos. Míralos en el Cuaderno.</string>
+    <string-array name="nb_stat_labels">
+        <item>Niveles ganados</item><item>Estrellas</item><item>Pares perfectos</item><item>Mejor que el maestro</item>
+        <item>Ganados sin pistas</item><item>Encargos del día</item><item>Racha actual</item><item>Mejor racha</item>
+        <item>Dobleces</item><item>Cordones</item><item>Inmersiones</item><item>Pistas usadas</item>
+    </string-array>
+    <string-array name="ach_titles">
+        <item>Primer encargo</item><item>Aprendiz</item><item>Oficial</item><item>Tintorero</item><item>Maestro</item>
+        <item>Par perfecto</item><item>Mano firme</item><item>Mejor que el maestro</item><item>Sin ayuda</item>
+        <item>Encargo del día</item><item>Una semana en la tina</item><item>Un mes de añil</item><item>Sin girar</item>
+        <item>Amarrador</item><item>Cien inmersiones</item><item>Taller completo</item><item>Cielo de estrellas</item>
+    </string-array>
+    <string-array name="ach_descs">
+        <item>Gana tu primer nivel.</item>
+        <item>Termina la página Aprendiz (nivel 30).</item>
+        <item>Termina la página Oficial (nivel 60).</item>
+        <item>Termina la página Tintorero (nivel 90).</item>
+        <item>Termina la página Maestro (nivel 120).</item>
+        <item>Logra 10 niveles con 3 estrellas.</item>
+        <item>Logra 50 niveles con 3 estrellas.</item>
+        <item>Gana un encargo con menos movidas que el par.</item>
+        <item>Gana 10 niveles sin usar pistas (desde el nivel 3).</item>
+        <item>Resuelve tu primer Encargo del día.</item>
+        <item>Llega a una racha de 7 días.</item>
+        <item>Llega a una racha de 30 días.</item>
+        <item>Gana un reto sin girar.</item>
+        <item>Amarra 50 cordones.</item>
+        <item>Hunde la tela 100 veces.</item>
+        <item>Consigue los 4 adornos del taller.</item>
+        <item>Junta 300 estrellas.</item>
+    </string-array>
+    <string name="share">Compartir</string>
+    <string name="share_title">Compartir el Encargo del día</string>
+    <string name="share_head">Añil · Encargo del día #%1$d %2$s</string>
+    <string name="share_moves">%1$d movidas (par %2$d)</string>
+    <string name="share_streak">Racha: %1$d días</string>
+    <string name="share_img_title">Encargo del día #%1$d</string>
+    <string name="share_img_moves">%1$d movidas · par %2$d</string>
+    <string name="share_img_foot">Doblar, amarrar y teñir · Quintanilla Software</string>
+    <string name="a11y_back">Volver</string>
+    <string name="a11y_undo">Deshacer</string>
+    <string name="a11y_restart">Reiniciar</string>
+    <string name="a11y_close">Cerrar</string>
+    <string name="a11y_prev">Ejemplo anterior</string>
+    <string name="a11y_next">Ejemplo siguiente</string>
+    <string name="a11y_pattern">Diseño de tela de %1$d por %1$d</string>
+    <string name="a11y_order_big">Encargo. Toca para verlo en grande.</string>
+    <string name="a11y_stars">%1$d de 3 estrellas</string>
+    <string name="a11y_map">Mapa de niveles. Vas en el nivel %1$d y tienes %2$d estrellas.</string>
+    <string name="a11y_map_play">Jugar el nivel %1$d</string>
+    <string name="a11y_cloth">Tela en la tina. Modo %1$s. %2$d movidas, par %3$d.</string>
 </resources>

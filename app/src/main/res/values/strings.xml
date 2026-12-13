@@ -307,4 +307,83 @@
     <string name="hint_video_closed">You need to watch the whole video to get the hint. You can try again.</string>
     <string name="hint_video_none">No video available right now. Check your internet and try again.</string>
     <string name="coach_rotate_n">Tap ↻ Turn %1$d times in a row. Turning is free.</string>
+    <!-- v0.7.0: settings, notebook, achievements, sharing and accessibility -->
+    <string name="settings">Settings</string>
+    <string name="notebook">Notebook</string>
+    <string name="settings_sub">Sound, vibration and accessibility</string>
+    <string name="set_sound">Sound</string>
+    <string name="set_sound_d">Turns all game sound on or off.</string>
+    <string name="set_music">Music and ambience</string>
+    <string name="set_music_d">The water in the vat and the distant marimba.</string>
+    <string name="set_sfx">Effects</string>
+    <string name="set_sfx_d">Cloth, water, cord and stars.</string>
+    <string name="set_haptics">Vibration</string>
+    <string name="set_haptics_d">When you fold, tie and dip the cloth.</string>
+    <string name="set_motion">Reduce motion</string>
+    <string name="set_motion_d">Calmer backgrounds, no confetti or pulsing buttons.</string>
+    <string name="set_contrast">High-contrast cloth</string>
+    <string name="set_contrast_d">Each dyed square shows 1, 2 or 3 dots for its dips, so shades can be told apart without relying on color.</string>
+    <string name="set_contrast_sample">Raw · 1 · 2 · 3 dips</string>
+    <string name="set_text">Text size follows your phone\'s setting (Android Settings › Display).</string>
+    <string name="set_needs_sound">Needs sound turned on.</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="nb_title">Dyer\'s notebook</string>
+    <string name="nb_sub">Your numbers and achievements</string>
+    <string name="nb_numbers">Your numbers</string>
+    <string name="nb_achievements">Achievements · %1$d of %2$d</string>
+    <string name="ach_new">New</string>
+    <string name="ach_done">Done</string>
+    <string name="res_ach_one">🏅 New achievement: %1$s</string>
+    <string name="res_ach_many">🏅 %1$d new achievements. See them in the Notebook.</string>
+    <string-array name="nb_stat_labels">
+        <item>Levels won</item><item>Stars</item><item>Perfect pars</item><item>Better than the master</item>
+        <item>Won without hints</item><item>Daily orders</item><item>Current streak</item><item>Best streak</item>
+        <item>Folds</item><item>Cords</item><item>Dips</item><item>Hints used</item>
+    </string-array>
+    <string-array name="ach_titles">
+        <item>First order</item><item>Apprentice</item><item>Journeyman</item><item>Dyer</item><item>Master</item>
+        <item>Perfect par</item><item>Steady hand</item><item>Better than the master</item><item>No help needed</item>
+        <item>Order of the day</item><item>A week at the vat</item><item>A month of indigo</item><item>No turning</item>
+        <item>Cord master</item><item>A hundred dips</item><item>Full workshop</item><item>Sky of stars</item>
+    </string-array>
+    <string-array name="ach_descs">
+        <item>Win your first level.</item>
+        <item>Finish the Apprentice page (level 30).</item>
+        <item>Finish the Journeyman page (level 60).</item>
+        <item>Finish the Dyer page (level 90).</item>
+        <item>Finish the Master page (level 120).</item>
+        <item>Get 3 stars on 10 levels.</item>
+        <item>Get 3 stars on 50 levels.</item>
+        <item>Win an order in fewer moves than par.</item>
+        <item>Win 10 levels without hints (from level 3).</item>
+        <item>Solve your first Order of the day.</item>
+        <item>Reach a 7-day streak.</item>
+        <item>Reach a 30-day streak.</item>
+        <item>Win a no-turning challenge.</item>
+        <item>Tie 50 cords.</item>
+        <item>Dip the cloth 100 times.</item>
+        <item>Get all 4 workshop decorations.</item>
+        <item>Collect 300 stars.</item>
+    </string-array>
+    <string name="share">Share</string>
+    <string name="share_title">Share the Order of the day</string>
+    <string name="share_head">Añil · Order of the day #%1$d %2$s</string>
+    <string name="share_moves">%1$d moves (par %2$d)</string>
+    <string name="share_streak">Streak: %1$d days</string>
+    <string name="share_img_title">Order of the day #%1$d</string>
+    <string name="share_img_moves">%1$d moves · par %2$d</string>
+    <string name="share_img_foot">Fold, tie and dye · Quintanilla Software</string>
+    <string name="a11y_back">Back</string>
+    <string name="a11y_undo">Undo</string>
+    <string name="a11y_restart">Restart</string>
+    <string name="a11y_close">Close</string>
+    <string name="a11y_prev">Previous example</string>
+    <string name="a11y_next">Next example</string>
+    <string name="a11y_pattern">%1$d by %1$d cloth design</string>
+    <string name="a11y_order_big">Order. Tap to see it large.</string>
+    <string name="a11y_stars">%1$d of 3 stars</string>
+    <string name="a11y_map">Level map. You are on level %1$d with %2$d stars.</string>
+    <string name="a11y_map_play">Play level %1$d</string>
+    <string name="a11y_cloth">Cloth in the vat. %1$s mode. %2$d moves, par %3$d.</string>
 </resources>
