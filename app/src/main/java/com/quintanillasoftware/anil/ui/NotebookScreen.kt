@@ -181,7 +181,7 @@ fun NotebookScreen(vm: GameViewModel) {
             NotebookHeader(vm)
             NotebookPages(vm, clock, scroll)
         }
-        Canvas(Modifier.fillMaxSize()) { drawLampLight(clock.value / 1000f, topInset, fx, origin) }
+        Canvas(Modifier.fillMaxSize()) { drawLampLight(clock.value / 1000f, topInset, scroll.value.toFloat(), fx, origin) }
     }
 }
 
@@ -741,10 +741,11 @@ private fun DrawScope.drawPattern(id: Int, c: Color) {
 /** Dónde cuelga el candil: se mece un poco. */
 private class Lamp(val x: Float, val y: Float, val a: Float)
 
-private fun DrawScope.lamp(t: Float, topInset: Float): Lamp {
+/** El candil sube con la pantalla (más despacio que el texto) para no tapar las hojas. */
+private fun DrawScope.lamp(t: Float, topInset: Float, scroll: Float): Lamp {
     val a = sin(t * 0.7f) * 0.07f + sin(t * 1.9f) * 0.012f
     val len = topInset + 46.dp.toPx()
-    return Lamp(size.width * 0.815f + sin(a) * len, cos(a) * len, a)
+    return Lamp(size.width * 0.815f + sin(a) * len, cos(a) * len - scroll * 0.6f, a)
 }
 
 private fun flicker(t: Float) = 0.75f + 0.25f * sin(t * 13f) * sin(t * 7.3f + 1f)
@@ -773,7 +774,7 @@ private fun DrawScope.drawTable(t: Float, scroll: Float, topInset: Float) {
         val ky = ((h01n(k, 3) * span - scroll * 0.5f) % span + span) % span - 200 * dp
         drawOval(Color(0x66140A05), Offset(x0 + plank * (0.3f + h01n(k, 4) * 0.4f) - 6 * dp, ky - 14 * dp), Size(12 * dp, 28 * dp), style = Stroke(dp))
     }
-    val l = lamp(t, topInset)
+    val l = lamp(t, topInset, scroll)
     val r = 430 * dp * (0.96f + 0.04f * flicker(t))
     drawCircle(Brush.radialGradient(listOf(Color(0x61FFBE6E), Color(0x00FFBE6E)), Offset(l.x, l.y + 30 * dp), r), r, Offset(l.x, l.y + 30 * dp))
 }
@@ -782,15 +783,15 @@ private fun DrawScope.drawTable(t: Float, scroll: Float, topInset: Float) {
  * Encima de todo (sin recibir toques): la luz cálida que respira, el candil de
  * barro con su llama, el polvo dorado, las gotas de añil y las palomillas.
  */
-private fun DrawScope.drawLampLight(t: Float, topInset: Float, fx: NotebookFx, origin: Offset) {
+private fun DrawScope.drawLampLight(t: Float, topInset: Float, scroll: Float, fx: NotebookFx, origin: Offset) {
     val w = size.width; val h = size.height
     val dp = 1.dp.toPx()
-    val l = lamp(t, topInset)
+    val l = lamp(t, topInset, scroll)
     val fl = flicker(t)
-    drawRect(Brush.radialGradient(listOf(Color(0xFFFFC478).copy(alpha = 0.13f * fl), Color(0x00FFC478)), Offset(l.x, l.y + 20 * dp), 560 * dp))
+    drawRect(Brush.radialGradient(listOf(Color(0xFFFFC478).copy(alpha = 0.13f * fl), Color(0x00FFC478)), Offset(l.x, l.y.coerceAtLeast(-150 * dp) + 20 * dp), 560 * dp))
     drawRect(Brush.radialGradient(listOf(Color(0x000A0614), Color(0xFF0A0614).copy(alpha = 0.30f - 0.04f * fl)), Offset(w / 2, h * 0.5f), h * 0.75f))
     // Cordel y candil.
-    drawLine(Workshop.Cord, Offset(w * 0.815f, 0f), Offset(l.x, l.y - 6 * dp), 2 * dp)
+    drawLine(Workshop.Cord, Offset(w * 0.815f, -scroll * 0.6f), Offset(l.x, l.y - 6 * dp), 2 * dp)
     val fpos: Offset
     withTransform({ translate(l.x, l.y); rotate(l.a * 57.3f, Offset.Zero) }) {
         val f = Offset(15 * dp, -9 * dp)

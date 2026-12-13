@@ -39,7 +39,8 @@ tap_part "Estrellas" && { sleep 0.3; snap cuaderno-2-tocar-estrellas; }
 link "anil://debug?pantalla=cuaderno&bajar=30"; shot cuaderno-3-logros 4
 tap_part "Aprendiz" && { sleep 0.25; snap cuaderno-4-tenir-verde; sleep 1.6; snap cuaderno-5-oxidado; }
 link "anil://debug?pantalla=cuaderno&bajar=60"; shot cuaderno-6-medio 4
-adb shell input tap $((W / 2)) $((H * 6 / 100)); sleep 0.5; snap cuaderno-7-gota
+link "anil://debug?pantalla=cuaderno&bajar=0"; sleep 3
+adb shell input tap $((W / 2)) $((H * 13 / 100)); sleep 0.6; snap cuaderno-7-gota
 link "anil://debug?pantalla=cuaderno&bajar=100"; shot cuaderno-8-abajo 4
 link "anil://debug?pantalla=cuaderno&movimiento=1&bajar=0"; shot cuaderno-9-movimiento-reducido 4
 link "anil://debug?movimiento=0&pantalla=inicio"; sleep 2
