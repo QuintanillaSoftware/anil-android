@@ -144,10 +144,23 @@ fun Pill(
             .padding(horizontal = 10.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text, color = fg.copy(alpha = if (enabled) 1f else 0.6f), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center,
-            modifier = if (desc != null) Modifier.semantics { contentDescription = desc } else Modifier,
-        )
+        // v0.9.0: si la palabra más larga no cabe a lo ancho (p. ej. «Tourner» en un teléfono
+        // angosto), la letra se achica un poco en vez de partir la palabra a la mitad.
+        androidx.compose.foundation.layout.BoxWithConstraints(contentAlignment = Alignment.Center) {
+            val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+            val style = androidx.compose.material3.LocalTextStyle.current.merge(
+                androidx.compose.ui.text.TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
+            )
+            val avail = if (constraints.hasBoundedWidth) constraints.maxWidth else Int.MAX_VALUE
+            val widest = remember(text, style) {
+                text.split(' ', '\n').filter { it.isNotEmpty() }.maxOfOrNull { measurer.measure(it, style, softWrap = false).size.width } ?: 0
+            }
+            val fs = if (widest > avail && avail > 0) (15f * avail / widest * 0.97f).coerceAtLeast(11f) else 15f
+            Text(
+                text, color = fg.copy(alpha = if (enabled) 1f else 0.6f), fontWeight = FontWeight.SemiBold, fontSize = fs.sp, textAlign = TextAlign.Center,
+                modifier = if (desc != null) Modifier.semantics { contentDescription = desc } else Modifier,
+            )
+        }
     }
 }
 
