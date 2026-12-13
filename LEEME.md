@@ -5,6 +5,14 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.8.0 (un lugar, un taller y una tela cada 30 niveles)
+
+- **Mapa:** cinco lugares nuevos para que no se repita la noche de volcanes: el tiangue del pueblo (151–180), el invierno con lluvias (181–210), los cafetales de la neblina (211–240), Joya de Cerén y el azul maya (241–270) y las fiestas patronales (271–300). Cada uno con sus colores, su gente y su movimiento. Del 31 al 150 todo sigue igual. Después del 300 se repiten de la noche de volcanes a las fiestas.
+- **Rangos nuevos:** Mayordomo, Maestro mayor, Sabio del añil, Guardián del azul y Leyenda del añil (antes decía «Gran maestro 2, 3…»).
+- **Taller donde se juega:** del nivel 31 en adelante, cada página es otro interior de taller de teñido (junto a las pilas, a la orilla del río, el tendedero, de noche, la tienda del tiangue, en invierno, la hacienda de café, el bajareque maya y el día de fiesta). Por la ventana se ve el lugar del mapa. El taller de los niveles 1–30 no cambia.
+- **Tina y tela:** cada página tiene su tina (pila de piedra, batea, tinaja, peltre, paila de cobre, vasija maya…) y su tipo de tela (dril, lino, rebozo de seda, telar de cintura, colcha de telar de pedal, henequén, yute, algodón de malacate y tela de gala). Los tres azules del tinte son los mismos, así que el juego se lee igual.
+- «Lo lograste en **1 movida**» (antes decía «1 movidas»).
+
 ## Novedades de la v0.6.4 (pistas ilimitadas por video)
 
 - **2 pistas gratis por nivel y después, ilimitadas por video.** Cuando se acaban las 2 del nivel (y las de reserva que se ganan con estrellas), el botón cambia a **▶ Pista**: cada video con recompensa visto completo da una pista más, sin límite y en todos los niveles (también en el Encargo del día). Si cierras el video antes o no hay internet, no se gasta nada y la barra lo dice.
