@@ -5,6 +5,15 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.6.4 (pistas ilimitadas por video)
+
+- **2 pistas gratis por nivel y después, ilimitadas por video.** Cuando se acaban las 2 del nivel (y las de reserva que se ganan con estrellas), el botón cambia a **▶ Pista**: cada video con recompensa visto completo da una pista más, sin límite y en todos los niveles (también en el Encargo del día). Si cierras el video antes o no hay internet, no se gasta nada y la barra lo dice.
+- **No se cobra dos veces la misma pista:** si la pista ya está a la vista, tocar el botón otra vez no gasta otra ni pide otro video.
+- **Pista de girar con el número de giros:** la barra dice «Toca ↻ Girar 3 veces seguidas» y el botón late con **×3**, que baja a ×2 y ×1 con cada toque. Girar es gratis, así que la pista sigue viva durante los giros y luego muestra el movimiento que sigue. Si giraste de más, la pista cuenta cuántos giros faltan para volver.
+- **Pista de amarre sombreada:** la fila o columna donde va el cordón se pinta de dorado (en cualquier modo), además del cordón punteado y el dedo.
+- Política de privacidad y Acerca de actualizadas: los videos solo salen cuando el jugador los pide, ahora también con «▶ Pista».
+- Videos con los **IDs de prueba de Google** (como hasta ahora). Antes de publicar en Play hay que poner los IDs reales de AdMob.
+
 ## Novedades de la v0.6.3 (logo nuevo)
 
 - **Logo «Tela en la tina»:** la tela colgada de su tendedero, teñida a medias en la tina, con la franja blanca del amarre y su moño. Es el ícono de la app (con versión monocroma para Android 13+) y aparece en Acerca de.
