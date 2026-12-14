@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.clipRect
 import com.quintanillasoftware.anil.core.Order
 import com.quintanillasoftware.anil.nowMs
 import kotlin.math.PI
@@ -27,6 +28,26 @@ import kotlin.math.sin
 fun rememberFrameClock(): State<Long> {
     val f = remember { mutableLongStateOf(nowMs()) }
     LaunchedEffect(Unit) { while (true) withFrameMillis { f.longValue = nowMs() } }
+    return f
+}
+
+/**
+ * Reloj de los fondos decorativos (v0.7.0). Con "Reducir movimiento" el tiempo
+ * de la escena corre mucho más lento: el viento, las nubes y las telas se
+ * mueven apenas, sin saltos al cambiar el ajuste.
+ */
+@Composable
+fun rememberSceneClock(): State<Long> {
+    val f = remember { mutableLongStateOf(nowMs()) }
+    LaunchedEffect(Unit) {
+        var last = nowMs()
+        while (true) withFrameMillis {
+            val n = nowMs()
+            val dt = n - last
+            last = n
+            f.longValue += if (Prefs.reduceMotion) dt / 8 else dt
+        }
+    }
     return f
 }
 
@@ -44,12 +65,13 @@ private fun h01(i: Int, salt: Int = 0): Float {
  * se mecen y un estante con cántaros y un manojo de jiquilite.
  */
 @Composable
-fun WorkshopBackdrop(modifier: Modifier) {
-    val clock = rememberFrameClock()
-    Canvas(modifier) { drawWorkshop(clock.value) }
+fun WorkshopBackdrop(modifier: Modifier, decor: Set<Int> = emptySet(), theme: Int = 0) {
+    val clock = rememberSceneClock()
+    // v0.8.0: cada 30 niveles el taller es otro (WorkshopPages.kt); la página 0 es el de siempre.
+    Canvas(modifier) { if (theme in 1..9) drawWorkshopPage(clock.value, theme, decor) else drawWorkshop(clock.value, decor) }
 }
 
-fun DrawScope.drawWorkshop(now: Long) {
+fun DrawScope.drawWorkshop(now: Long, decor: Set<Int> = emptySet()) {
     val w = size.width
     val h = size.height
     // Pared de adobe encalado, cálida.
@@ -78,6 +100,22 @@ fun DrawScope.drawWorkshop(now: Long) {
     val sway = sin(now / 1100f) * 6f
     for (k in 0 until 7) {
         drawOval(Color(0xFF5E8A3E), Offset(wx + ww * 0.55f + k * 9f + sway * (k / 7f), wy + 6f + k * 7f), Size(16f, 8f))
+    }
+    // Afuera: nubes que pasan y, cada tanto, un campesino con su carga de jiquilite.
+    val tt = now / 1000f
+    clipRect(wx, wy, wx + ww, wy + wh) {
+        for (k in 0 until 3) {
+            val cx = wx + ((tt * (6f + k * 3f) + k * 70f) % (ww + 80f)) - 40f
+            val cy = wy + wh * (0.18f + k * 0.15f)
+            drawCircle(Color(0xCCFFFFFF), wh * 0.07f, Offset(cx, cy))
+            drawCircle(Color(0xCCFFFFFF), wh * 0.09f, Offset(cx + wh * 0.08f, cy - wh * 0.02f))
+            drawCircle(Color(0xCCFFFFFF), wh * 0.06f, Offset(cx + wh * 0.17f, cy))
+        }
+        val pass = (tt % 17f) / 17f
+        if (pass < 0.6f) {
+            val px = wx - ww * 0.3f + (ww * 1.6f) * (pass / 0.6f)
+            drawCampesino(Offset(px, wy + wh * 1.05f), wh * 0.028f, 1f, tt * 8f, tt * 3f, Task.CARRY_LEAVES, 1)
+        }
     }
     drawRect(Color(0xFF4A2D1B), Offset(wx, wy), Size(ww, wh), style = Stroke(8f))
     drawLine(Color(0xFF4A2D1B), Offset(wx + ww / 2, wy), Offset(wx + ww / 2, wy + wh), 6f)
@@ -113,6 +151,9 @@ fun DrawScope.drawWorkshop(now: Long) {
             drawRect(Color(0xFFB07A44), Offset(x - 4f, cy - 6f), Size(8f, 14f))
         }
     }
+    // Adornos ganados con estrellas.
+    if (1 in decor) drawTelar(Offset(w * 0.19f, h * 0.19f), w * 0.08f, now)
+    if (0 in decor) drawTorogoz(Offset(w * 0.40f, h * 0.115f - w * 0.035f * 0.85f), w * 0.035f, now)
     // Estante con cántaros de barro y un manojo de jiquilite.
     val sy = h * 0.47f
     drawRect(Color(0xFF4A2D1B), Offset(w * 0.7f, sy), Size(w * 0.3f, 10f))
@@ -130,6 +171,69 @@ fun DrawScope.drawWorkshop(now: Long) {
             drawOval(Color(0xFF4F8A3A), Offset(w * 0.96f - 5f, sy - h * 0.06f), Size(10f, h * 0.05f))
         }
     }
+    if (2 in decor) drawIzote(Offset(w * 0.70f, sy - w * 0.05f * 1.15f), w * 0.05f, now)
+    if (3 in decor) drawMarimba(Offset(w * 0.83f, h * 0.56f), w * 0.05f, now)
+    drawWorkshopLife(now, w, h, wx, wy, ww, wh, sy)
+}
+
+/**
+ * La vida del taller mientras juegas: vapor de los cántaros, un gato en la
+ * ventana que mueve la cola, una golondrina que cruza bajo las vigas y un
+ * ayudante que pasa detrás de la tina con telas o cántaros. Todo se dibuja en
+ * el fondo (no toca el juego) y son pocas figuras, así no lo hace lento.
+ */
+private fun DrawScope.drawWorkshopLife(now: Long, w: Float, h: Float, wx: Float, wy: Float, ww: Float, wh: Float, sy: Float) {
+    val t = now / 1000f
+    // Vapor que sube de los cántaros del estante.
+    for (k in 0 until 6) {
+        val p = ((t * 0.25f + k / 6f) % 1f)
+        val x = w * 0.845f + sin(t * 1.2f + k) * w * 0.012f + p * w * 0.02f
+        val y = sy - h * 0.06f - p * h * 0.12f
+        drawCircle(Color.White.copy(alpha = 0.13f * (1 - p)), w * (0.012f + p * 0.03f), Offset(x, y))
+    }
+    // El gato del taller en el borde de la ventana: cola que se mece y parpadeo.
+    val cx = wx + ww * 0.16f
+    val cy = wy + wh + 2f
+    val cu = w * 0.012f
+    val tail = sin(t * 1.6f) * 30f
+    rotate(tail, Offset(cx + 3 * cu, cy - 1.5f * cu)) {
+        drawLine(Color(0xFF3A2C24), Offset(cx + 3 * cu, cy - 1.5f * cu), Offset(cx + 6.5f * cu, cy - 4.5f * cu), 1.3f * cu, cap = StrokeCap.Round)
+    }
+    drawOval(Color(0xFF3A2C24), Offset(cx - 3 * cu, cy - 5.5f * cu), Size(6 * cu, 5.5f * cu))
+    drawCircle(Color(0xFF3A2C24), 2.2f * cu, Offset(cx - 1.2f * cu, cy - 6.8f * cu))
+    val ear = Path().apply {
+        moveTo(cx - 3 * cu, cy - 7.6f * cu); lineTo(cx - 2.6f * cu, cy - 9.8f * cu); lineTo(cx - 1.6f * cu, cy - 8.4f * cu)
+        moveTo(cx - 0.8f * cu, cy - 8.4f * cu); lineTo(cx + 0.2f * cu, cy - 9.8f * cu); lineTo(cx + 0.6f * cu, cy - 7.6f * cu)
+    }
+    drawPath(ear, Color(0xFF3A2C24))
+    val blink = (t % 4.3f) > 4.15f
+    if (!blink) {
+        drawCircle(Color(0xFFE8C24A), 0.45f * cu, Offset(cx - 2f * cu, cy - 7f * cu))
+        drawCircle(Color(0xFFE8C24A), 0.45f * cu, Offset(cx - 0.4f * cu, cy - 7f * cu))
+    }
+    // Una golondrina cruza bajo las vigas cada tanto.
+    val bp = (t % 11f) / 11f
+    if (bp < 0.35f) {
+        val f = bp / 0.35f
+        val bx = -w * 0.1f + w * 1.2f * f
+        val by = h * (0.36f + 0.05f * sin(f * PI.toFloat() * 2))
+        val flap = sin(t * 18f) * 0.9f * w * 0.015f
+        val b = Path().apply {
+            moveTo(bx - w * 0.03f, by - flap); quadraticTo(bx - w * 0.012f, by - w * 0.004f, bx, by)
+            quadraticTo(bx + w * 0.012f, by - w * 0.004f, bx + w * 0.03f, by - flap)
+        }
+        drawPath(b, Color(0xFF1E2238), style = Stroke(w * 0.006f, cap = StrokeCap.Round))
+        drawLine(Color(0xFF1E2238), Offset(bx, by), Offset(bx - w * 0.02f, by + w * 0.008f), w * 0.004f)
+    }
+    // Un ayudante pasa detrás de la tina (se le ve de la cintura para arriba).
+    val wp = (t % 19f) / 19f
+    if (wp < 0.55f) {
+        val f = wp / 0.55f
+        val right = ((t / 19f).toInt() % 2) == 0
+        val x = if (right) -w * 0.1f + w * 1.2f * f else w * 1.1f - w * 1.2f * f
+        val task = if (right) Task.CARRY_CLOTH else Task.CARRY_JAR
+        drawCampesino(Offset(x, h * 0.78f), w * 0.012f, if (right) 1f else -1f, t * 7f, t * 3f, task, (t / 19f).toInt() % 3, skirt = !right)
+    }
 }
 
 // ====================================================================== Portada
@@ -139,12 +243,12 @@ fun DrawScope.drawWorkshop(now: Long) {
  * recién teñidas en el lazo, y la tina con su flor cobriza.
  */
 @Composable
-fun HomeScene(cloths: List<Order>, modifier: Modifier) {
-    val clock = rememberFrameClock()
-    Canvas(modifier) { drawHome(clock.value, cloths) }
+fun HomeScene(cloths: List<Order>, modifier: Modifier, decor: Set<Int> = emptySet()) {
+    val clock = rememberSceneClock()
+    Canvas(modifier) { drawHome(clock.value, cloths, decor) }
 }
 
-private fun DrawScope.drawHome(now: Long, cloths: List<Order>) {
+private fun DrawScope.drawHome(now: Long, cloths: List<Order>, decor: Set<Int> = emptySet()) {
     val w = size.width
     val h = size.height
     val t = now / 1000f
@@ -241,12 +345,9 @@ private fun DrawScope.drawHome(now: Long, cloths: List<Order>) {
             drawOval(Color(0xFF4F8A3A), Offset(x - 7f, y - 3f), Size(14f, 6f))
         }
     }
-    // La tina del patio con su flor cobriza.
-    val vy = h * 0.9f
-    drawRect(Color(0xFF6B4423), Offset(w * 0.3f, vy - 4f), Size(w * 0.4f, 8f))
-    drawRect(Brush.verticalGradient(listOf(Color(0xFF1C2A6E), Color(0xFF0A1030)), vy, h), Offset(w * 0.32f, vy + 4f), Size(w * 0.36f, h - vy - 4f))
-    for (k in 0 until 9) {
-        val fx = w * 0.34f + ((k * 0.381f) % 1f) * w * 0.32f + sin(t * 0.8f + k) * 4f
-        drawOval(Color(0xFFB06834), Offset(fx - 5f, vy + 3f), Size(10f, 5f))
-    }
+    // Adornos ganados con estrellas: el patio del obraje se va llenando.
+    if (3 in decor) drawMarimba(Offset(w * 0.16f, h * 0.80f), minOf(w, h) * 0.07f, now)
+    if (2 in decor) drawIzote(Offset(w * 0.86f, h * 0.80f), minOf(w, h) * 0.07f, now)
+    if (1 in decor) drawTelar(Offset(w * 0.09f, h * 0.62f), minOf(w, h) * 0.06f, now)
+    if (0 in decor) drawTorogoz(Offset(w * 0.954f, ly - 10f - minOf(w, h) * 0.045f * 0.85f), minOf(w, h) * 0.045f, now)
 }

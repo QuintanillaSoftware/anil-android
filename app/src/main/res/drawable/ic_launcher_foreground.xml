@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icono: tela de algodón teñida de añil por dobleces, con la franja blanca de un amarre y el cordón. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#F1E9D8" android:pathData="M34,32 L74,32 L74,76 L34,76 Z"/>
-    <path android:fillColor="#223A80" android:pathData="M34,32 L74,32 L74,41 L34,41 Z"/>
-    <path android:fillColor="#4D72B9" android:pathData="M34,41 L74,41 L74,48 L34,48 Z"/>
-    <path android:fillColor="#4D72B9" android:pathData="M34,60 L74,60 L74,67 L34,67 Z"/>
-    <path android:fillColor="#223A80" android:pathData="M34,67 L74,67 L74,76 L34,76 Z"/>
-    <path android:fillColor="#93B6DE" android:pathData="M34,48 L50,48 L50,60 L34,60 Z M58,48 L74,48 L74,60 L58,60 Z"/>
-    <path android:strokeColor="#C8955A" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M54,28 L54,80"/>
-    <path android:strokeColor="#C8955A" android:strokeWidth="2.2" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M54,80 Q50,86 52,90 M54,80 Q58,86 57,91"/>
-    <path android:fillColor="#F0B43C" android:pathData="M51,26 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+<!-- Logo «Michi del taller»: el gatito negro del taller con su pañoleta de añil a lunares, amarrada con su nudo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.74" android:scaleY="0.74" android:translateX="17.00" android:translateY="17.74">
+        <path android:fillColor="#FF262338" android:pathData="M22,140 L23.5,80 Q22,62 50,62 Q78,62 76.5,80 L78,140 Z"/>
+        <path android:fillColor="#FF262338" android:pathData="M25,40 L22,14 L42,28 Z M75,40 L78,14 L58,28 Z"/>
+        <path android:fillColor="#CCFF7A6B" android:pathData="M27,34 L25.5,20 L37,28 Z M73,34 L74.5,20 L63,28 Z"/>
+        <path android:fillColor="#FF262338" android:pathData="M22,45 a28,24 0 1,0 56,0 a28,24 0 1,0 -56,0 Z"/>
+        <path android:fillColor="#FFFFC23D" android:pathData="M32,44 a7,8 0 1,0 14,0 a7,8 0 1,0 -14,0 Z M54,44 a7,8 0 1,0 14,0 a7,8 0 1,0 -14,0 Z"/>
+        <path android:fillColor="#FF141226" android:pathData="M36.3,45 a3.2,6 0 1,0 6.4,0 a3.2,6 0 1,0 -6.4,0 Z M57.3,45 a3.2,6 0 1,0 6.4,0 a3.2,6 0 1,0 -6.4,0 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M39.5,41 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 Z M60.5,41 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 Z"/>
+        <path android:fillColor="#FFFF7A6B" android:pathData="M47.5,53 h5 l-2.5,3 Z"/>
+        <path android:fillColor="#00000000" android:strokeColor="#FF8C8AA8" android:strokeWidth="1.1" android:strokeLineCap="round" android:pathData="M50,56 q-2,3 -5,2 M50,56 q2,3 5,2"/>
+        <path android:fillColor="#8CFF7A6B" android:pathData="M28,54 a4,2.4 0 1,0 8,0 a4,2.4 0 1,0 -8,0 Z M64,54 a4,2.4 0 1,0 8,0 a4,2.4 0 1,0 -8,0 Z"/>
+        <path android:pathData="M27,64 Q50,72 73,64 L66,80 Q50,90 34,80 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="0" android:startY="64" android:endX="0" android:endY="88"><item android:offset="0" android:color="#FF4F7FE8"/><item android:offset="1" android:color="#FF1F3480"/></gradient></aapt:attr></path>
+        <group><clip-path android:pathData="M27,64 Q50,72 73,64 L66,80 Q50,90 34,80 Z"/><path android:fillColor="#E6FFF6E6" android:pathData="M22.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M28.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M34.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M40.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M46.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M52.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M58.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M64.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M70.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M76.85,66 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M22.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M28.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M34.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M40.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M46.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M52.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M58.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M64.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M70.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M76.85,72 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M22.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M28.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M34.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M40.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M46.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M52.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M58.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M64.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M70.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M76.85,78 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M22.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M28.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M34.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M40.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M46.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M52.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M58.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M64.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M70.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M76.85,84 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M22.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M28.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M34.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M40.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M46.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M52.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M58.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M64.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M70.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z M76.85,90 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0 Z"/></group>
+        <path android:fillColor="#00000000" android:strokeColor="#80121B4E" android:strokeWidth="1.2" android:strokeLineCap="round" android:pathData="M28,65 Q50,73 72,65"/>
+        <path android:fillColor="#FF3B62C4" android:strokeColor="#FF121B4E" android:strokeWidth="0.7" android:pathData="M64,68 q10,-6 14,0 q-4,6 -14,0 Z"/>
+        <path android:fillColor="#FF1F3480" android:strokeColor="#FF121B4E" android:strokeWidth="0.7" android:pathData="M64,68 q8,8 6,16 q-6,-4 -6,-16 Z"/>
+        <path android:fillColor="#FF1F3480" android:strokeColor="#FF121B4E" android:strokeWidth="0.7" android:pathData="M60.6,68 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0 Z"/>
+    </group>
 </vector>

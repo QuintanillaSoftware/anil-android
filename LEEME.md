@@ -1,9 +1,97 @@
 # Añil: Doblar, amarrar y teñir
 
-Puzle de teñido con añil para Android de **Quintanilla Software** (El Salvador).
+Puzzle de teñido con añil para Android de **Quintanilla Software** (El Salvador).
 Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
+
+## Novedades de la v0.10.1 (una pista por video y «Tapar la tina»)
+
+- **Una pista es un solo movimiento.** Si la pista es girar, la barra dice cuántos giros y el botón late, pero al completar los giros la pista se acaba: ya no muestra después el siguiente paso (teñir, doblar…). Para saber qué sigue hay que pedir otra pista (otro video, cuando ya no quedan gratis). Si la pista era otro movimiento y el jugador gira de más, sigue mostrando ese mismo movimiento, sin adelantar otro.
+- **«Tapar la tina» al terminar un encargo:** tercer botón debajo de «Otra vez» y «Siguiente encargo» para dejar de jugar por ahora; vuelve a la portada con el avance guardado. También aparece si el encargo no salió. En los 4 idiomas.
+
+## Novedades de la v0.10.0 (el Cuaderno del tintorero a la luz del candil)
+
+- **Cuaderno rediseñado:** de noche, sobre la mesa de tablones del taller, el cuaderno son hojas de papel crudo cosidas con hilo de añil. Arriba se mece un candil de barro con su llama; su luz respira sobre el papel, cae polvo dorado y tres palomillas lo rondan. Tocar un espacio vacío deja caer una gota de añil que se abre en anillos (y una palomilla vuela a verla).
+- **Tus números:** cada uno con su dibujo a tinta y su animación propia (la estrella gira, la llama tiembla, la gota cae en la tina, el cordón se amarra, la tela se dobla…). Al tocarlo, el número se vuelve a escribir contando desde 0.
+- **Logros como muestras de tela clavadas con alfiler:** el añil sube en la muestra según el avance (con su ola), el dibujo de amarrado aparece al ganar el logro (antes se ve a lápiz) con costura dorada, y el avance es una costura de hilo con su aguja. Al tocar una muestra a medias se hunde, sale verde y se oxida a azul; una ganada gira y suelta chispas.
+- **Cordel de 17 cuentas** (dorada, azul o cruda según el logro): tocar una cuenta lleva a su logro.
+- Entre las hojas, un lápiz que rueda, un carrete que gira y unas tijeras que cortan. Con «Reducir movimiento» todo va más lento y las hojas no se ladean.
+- Los números, los logros y los textos en los 4 idiomas no cambian.
+
+## Novedades de la v0.8.0 (un lugar, un taller y una tela cada 30 niveles)
+
+- **Mapa:** cinco lugares nuevos para que no se repita la noche de volcanes: el tiangue del pueblo (151–180), el invierno con lluvias (181–210), los cafetales de la neblina (211–240), Joya de Cerén y el azul maya (241–270) y las fiestas patronales (271–300). Cada uno con sus colores, su gente y su movimiento. Del 31 al 150 todo sigue igual. Después del 300 se repiten de la noche de volcanes a las fiestas.
+- **Rangos nuevos:** Mayordomo, Maestro mayor, Sabio del añil, Guardián del azul y Leyenda del añil (antes decía «Gran maestro 2, 3…»).
+- **Taller donde se juega:** del nivel 31 en adelante, cada página es otro interior de taller de teñido (junto a las pilas, a la orilla del río, el tendedero, de noche, la tienda del tiangue, en invierno, la hacienda de café, el bajareque maya y el día de fiesta). Por la ventana se ve el lugar del mapa. El taller de los niveles 1–30 no cambia.
+- **Tina y tela:** cada página tiene su tina (pila de piedra, batea, tinaja, peltre, paila de cobre, vasija maya…) y su tipo de tela (dril, lino, rebozo de seda, telar de cintura, colcha de telar de pedal, henequén, yute, algodón de malacate y tela de gala). Los tres azules del tinte son los mismos, así que el juego se lee igual.
+- «Lo lograste en **1 movida**» (antes decía «1 movidas»).
+
+## Novedades de la v0.6.4 (pistas ilimitadas por video)
+
+- **2 pistas gratis por nivel y después, ilimitadas por video.** Cuando se acaban las 2 del nivel (y las de reserva que se ganan con estrellas), el botón cambia a **▶ Pista**: cada video con recompensa visto completo da una pista más, sin límite y en todos los niveles (también en el Encargo del día). Si cierras el video antes o no hay internet, no se gasta nada y la barra lo dice.
+- **No se cobra dos veces la misma pista:** si la pista ya está a la vista, tocar el botón otra vez no gasta otra ni pide otro video.
+- **Pista de girar con el número de giros:** la barra dice «Toca ↻ Girar 3 veces seguidas» y el botón late con **×3**, que baja a ×2 y ×1 con cada toque. Girar es gratis, así que la pista sigue viva durante los giros y luego muestra el movimiento que sigue. Si giraste de más, la pista cuenta cuántos giros faltan para volver.
+- **Pista de amarre sombreada:** la fila o columna donde va el cordón se pinta de dorado (en cualquier modo), además del cordón punteado y el dedo.
+- Política de privacidad y Acerca de actualizadas: los videos solo salen cuando el jugador los pide, ahora también con «▶ Pista».
+- Videos con los **IDs de prueba de Google** (como hasta ahora). Antes de publicar en Play hay que poner los IDs reales de AdMob.
+
+## Novedades de la v0.6.3 (logo nuevo)
+
+- **Logo «Tela en la tina»:** la tela colgada de su tendedero, teñida a medias en la tina, con la franja blanca del amarre y su moño. Es el ícono de la app (con versión monocroma para Android 13+) y aparece en Acerca de.
+- **El nombre «Añil» sale teñido a medias** en la portada y en Acerca de: arriba crudo, abajo añil, con el borde del tinte ondeando, y la tilde de la ñ es el cordón.
+- La CI graba clips del juego para el video promocional cuando el commit lleva `[video]` (rama `clips-anil`).
+
+## Novedades de la v0.6.2 (amarre preciso, segunda vuelta)
+
+- **La tela ya no se mece en el modo Amarrar.** Ese vaivén torcía un poco la tela y hacía que el cordón cayera un hilo más arriba o más abajo de donde ponías el dedo. Ahora, con Amarrar elegido, la tela queda quieta y derecha.
+- **Se ven las líneas gruesas de cada fila y columna** mientras amarras, así sabes exactamente entre qué líneas cae el cordón.
+- **Primeros niveles (1 al 15): línea punteada dorada donde va cada cordón.** Si pusiste uno en otro hilo, la línea sigue marcando el lugar correcto para que lo arrastres ahí.
+- **Mover un cordón es más fácil y exacto:**
+  - Se agarra tocando **cualquier parte de su fila** (o columna), no solo la cuerda.
+  - Si mueves el dedo de lado a lado del cordón, lo corres; si deslizas a lo largo, haces un cordón nuevo (así puedes cruzar uno sobre otro).
+  - El cordón **va siempre al hilo que queda bajo el dedo**, sin quedar a medias entre dos hilos y sin saltarse ninguno: vibra en cada hilo que pasa.
+  - **Flechas doradas a los dos lados** de la tela marcan el hilo donde caerá, aunque el dedo tape el cordón.
+
+## Novedades de la v0.6.1 (fondo vivo en Acerca de)
+
+- **Acerca de tiene un fondo animado del añil**, elegante y en voz baja para que todo se lea: nubes de tinte que giran despacio en el agua índigo; franjas diagonales que ondulan como el **arashi** (tela amarrada en palo); **gotas de añil que caen y florecen** en anillos y rayos blancos como el amarrado **kumo**, y se apagan; **dos hilos dorados** que se tejen de lado a lado con un brillo que los recorre; **hojas de jiquilite** que bajan girando y pasan de verde a azul; y abajo la **superficie de la tina** con ondas, la flor cobriza y burbujas que suben. El fondo se corre un poco al desplazar la página (paralaje). No cambia nada más del juego.
+
+## Novedades de la v0.6.0 (acerca de y amarre preciso)
+
+- **"Un juego de Quintanilla Software" ahora es un enlace** (abajo en la portada, subrayado y con ›) que abre **Acerca de**:
+  - El juego: nombre, versión y compilación, y qué es Añil.
+  - **La ficha del estudio con la identidad de marca**: logotipo QS oficial sobre Grafito Núcleo, acento Lima Vector, borde Azul Pulso y la tipografía Inter; el lema "Ideas que cobran vida.", la descripción del estudio, El Salvador y "Diseño y desarrollo: Aldo Moisés Quintanilla Quintanilla".
+  - **Soporte** (quintanillasoftware@gmail.com, abre el correo con el asunto "Añil 0.6.0") y **sitio web** (quintanillasoftware.github.io).
+  - **Tu privacidad**: resumen, la **política de privacidad completa dentro del juego** (lo que Google Play pide) y el enlace a la política en la web. Si la ley de tu región lo exige, aparece el botón **"Opciones de privacidad de anuncios"** (formulario de Google UMP).
+  - **Créditos y licencias**: sonidos y dibujos hechos con código por QS, Lexend e Inter (SIL OFL 1.1, con el texto completo de las licencias), Google Mobile Ads y UMP, AndroidX (Apache 2.0) y el homenaje al jiquilite. "© 2026 Quintanilla Software. Todos los derechos reservados."
+- **Amarrar es más preciso.** El hilo lo decide **donde apoyas el dedo**, no el centro del deslizamiento. En cuanto empiezas a deslizar, **la fila o columna exacta se marca en dorado** (en rojo si ahí no se puede) con una vibración corta; si cambias de dirección, cambia la marca. Al soltar, el cordón cae justo ahí.
+- **Los cordones se pueden mover.** Apoya el dedo sobre un cordón puesto y arrástralo: **sigue a tu dedo a la velocidad que tú le des** y una marca dorada muestra el hilo donde caerá; **cada vez que pasa a otro hilo vibra**, así puedes contarlos. Salta los hilos que ya tienen cordón y no se sale de la tela. Al soltar se acomoda en su hilo. Mover un cordón no cuenta como movimiento y se deshace con ↶. (En los niveles guiados no se mueven, para no salirse de la guía.)
+- La guía "Cómo jugar → Amarrar" y la ayuda de la herramienta explican lo nuevo.
+
+## Novedades de la v0.5.0 (introducción, canal de añil, campesinos y taller vivo)
+
+- **Introducción "de la mata al azul"** (unos 7 segundos, cada vez que se abre el juego; un toque la salta). Amanece sobre una pila de piedra; brota una mata de jiquilite que crece y suelta sus hojas; caen al agua y la tiñen de verde; una paleta bate la pila, sube la espuma cobriza y el agua se vuelve azul (la oxidación del añil). El añil se desborda y llena la pantalla con burbujas, y sale una manta con el nombre: las letras salen verdes y se vuelven azules con un destello. Al terminar, la portada sigue con el añil subiendo en la tina.
+- **El mapa ya no es una cinta: es un canal de piedra con pilas.** Cada nivel es una **pila** cuadrada de piedra unida a la siguiente por un canal con su **compuerta de madera**. Al entrar al mapa, **el añil corre por el canal**: sale de la pila madre de abajo, avanza con su corriente, burbujas y espuma cobriza, la compuerta de tu siguiente nivel se levanta y **la pila se llena** (la punta llega verde y se vuelve azul). Si ganaste niveles desde la última vez, corre por todas las pilas nuevas. Las pilas ganadas tienen la tela que teñiste remojando en el añil, con ondas y sus estrellas; las cerradas están secas, agrietadas y con el número tallado.
+- **Campesinos animados en el mapa**, con sombrero de palma, camisa de manta y pantalón (o falda) teñido de añil, distintos en cada lugar: en el campo **cortan jiquilite con el corvo** y lo **cargan a la espalda**; en las pilas **baten el añil con la paleta** y cargan cántaros; en el río **enjuagan telas**; en el tendedero las **cuelgan**; de noche caminan con **farol**. Caminan de ida y vuelta y se dan la vuelta en cada punta.
+- **El taller se mueve mientras juegas:** un ayudante pasa detrás de la tina con telas o un cántaro, un gato en la ventana mueve la cola y parpadea, una golondrina cruza bajo las vigas, sale vapor de los cántaros, pasan nubes por la ventana y, afuera, un campesino con su carga de jiquilite. Es solo el fondo: no toca el juego y son pocas figuras.
+- Arreglo: el mapa a veces abría con tu nivel tapado por la barra de arriba; ahora espera a tener su largo y centra tu pila.
+
+## Novedades de la v0.4.0 (portada viva, mapa de la cinta, guía completa y recompensas)
+
+- **La tina por dentro, en la mitad de abajo de la portada.** Al abrir el juego el añil **sube como un refresco servido**: burbujas en hilera y una corona de espuma cobriza (la "flor" del añil) que se infla y luego se asienta. Después la tina respira: el nivel sube y baja, cada 11 segundos **fermenta** (más burbujas y la flor se esponja), nubes de tinte giran despacio, rayos de luz entran por la superficie, **hojas de jiquilite se hunden soltando su azul** y una **tira de manta baja, se hunde, sale verde y se oxida a azul** con sus gotas. Si tocas el líquido hace onda y suelta burbujas. Los botones son sólidos y los textos pequeños llevan un fondo suave, así todo se lee siempre.
+- **El mapa de niveles es "la cinta del tintorero".** Los niveles están cosidos sobre una cinta de manta que sube serpenteando por los lugares del oficio, cada página con su luz del día: **el campo de jiquilite** (mañana, matas y mariposas), **las pilas de fermento** (tanques que burbujean), **el río del enjuague** (corriente y piedras), **el tendedero del obraje** (atardecer, telas al viento) y **la noche de los volcanes** (estrellas, fumarolas y luciérnagas). Cada lugar empieza con su letrero de madera.
+  - **El añil sube por la cinta conforme avanzas:** al volver de un nivel ganado, el tinte trepa hasta el siguiente botón, la punta sale verde y se vuelve azul, y un brillo recorre lo ya teñido.
+  - Cada nivel ganado muestra **la tela que teñiste** (un muestrario de tus encargos) con sus estrellas. El nivel que toca es tela cruda con borde dorado y **una aguja que cose**. Los cerrados son **botones de madera** cosidos a la cinta. Los retos "sin girar" llevan una etiqueta de barro.
+  - Al tocar un nivel, la tela se hunde y se abre; si está cerrado, el botón tiembla y te dice cuál terminar. Arriba, la página siguiente espera **envuelta y amarrada**.
+- **"Cómo jugar" es ahora la guía del taller:** 15 capítulos, uno por herramienta, cada uno con su dibujo animado: teñir, desatar y abrir, doblar, girar, pistas, estrellas y par, deshacer y reiniciar, tonos de azul, amarrar, doblez en diagonal, recompensas, encargo del día, teñir entre dobleces, todo junto y reto sin girar. **Se van abriendo** al llegar al nivel donde la herramienta empieza a importar, los nuevos se marcan, y 8 de ellos tienen **video** (la mano lo hace por ti; el video recorre todos los que tengas abiertos). Cuando un nivel estrena herramienta, arriba aparece "Nuevo en la guía: amarrar · Ver cómo", y al terminar el video vuelves al mismo nivel.
+- **Las estrellas sirven para algo: recompensas del taller.** Cada cierta cantidad de estrellas se abre un **fardo** (en el mapa, a un lado de la cinta). Se recibe al **ver un video corto**:
+  - 9 ★ manojo de jiquilite (2 pistas de reserva) · 21 ★ **el torogoz** · 36 ★ 3 pistas · 54 ★ **telar de cintura** · 75 ★ 3 pistas · 99 ★ **flor de izote** · 126 ★ 4 pistas · 156 ★ **marimba** · 189 ★ 4 pistas · y luego 5 pistas cada 45 ★.
+  - Los adornos aparecen en el patio de la portada y en el taller, y se mueven: el torogoz mueve la cola como péndulo, la lanzadera del telar va y viene, el izote se mece y las teclas de la marimba se encienden.
+  - Las **pistas de reserva** se usan cuando se acaban las 2 del nivel ("Pista · reserva 3").
+  - Para motivar las 3 estrellas: al ganar, la tarjeta muestra cuánto falta para la siguiente recompensa, y si la alcanzaste te lleva a abrirla. El mapa tiene abajo la barra de estrellas, y la portada avisa "¡Tienes una recompensa!".
+- **Anuncios:** Añil no tenía anuncios. Se agregó el mismo SDK de Constelia (AdMob Next-Gen y aviso de consentimiento UMP), **solo con videos con recompensa** y solo cuando el jugador toca "Mira un video". Usa los **IDs de prueba de Google** (en `ads/AdService.kt` y en `AndroidManifest.xml`): hay que cambiarlos por los de la cuenta de AdMob antes de publicar. Sin internet no hay video y la recompensa espera.
+- La CI también compila las ramas de trabajo (`claude/...`) y deja el APK en la rama `apk-pruebas`; `apk` sigue siendo solo de `main`.
 
 ## Novedades de la v0.3.0 (taller, video tutorial y niveles sin fin)
 

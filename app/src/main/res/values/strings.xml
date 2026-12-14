@@ -19,13 +19,13 @@
     <string name="mode_tie">Tie</string>
     <string name="mode_dye">Dye</string>
     <string name="hint_fold">Swipe across the cloth to fold it: sideways, up, down or diagonally.</string>
-    <string name="hint_tie">Swipe along the cloth to tie a cord on that row or column.</string>
+    <string name="hint_tie">Put your finger on the row or column and swipe along it. Drag a cord to move it thread by thread.</string>
     <string name="hint_dye">Drag the cloth down into the vat. The deeper you dip, the more rows take the dye.</string>
     <string name="tut_0">Drag the cloth into the vat. What gets wet comes out green… and turns blue in the air.</string>
     <string name="tut_1">Fold: swipe down over the cloth. The dye soaks through every layer.</string>
     <string name="tut_2">↻ Turn is free: use it to dye another edge.</string>
     <string name="tut_3">Every dip darkens the blue. Dip deeper or shallower to make gradients.</string>
-    <string name="tut_4">Tie: swipe along the cloth to tie a cord. Where it squeezes, the dye can\'t get in. Once tied, it can\'t be folded.</string>
+    <string name="tut_4">Tie: put your finger on the row or column and swipe along it to tie a cord; drag it to move it. Where it squeezes, the dye can\'t get in. Once tied, it can\'t be folded.</string>
     <string name="tut_5">Swipe diagonally to fold the cloth into a triangle.</string>
     <string name="nudge_tied">It\'s already tied, so it can\'t be folded. Dye it, or undo the cord with ↶.</string>
     <string name="nudge_fold">That fold isn\'t possible right now.</string>
@@ -41,6 +41,8 @@
     <string name="res_better">Better than the master!</string>
     <string name="res_miss">Close… it doesn\'t match</string>
     <string name="res_moves">Done in %1$d moves (par %2$d).</string>
+    <string name="res_moves_one">Done in 1 move (par %1$d).</string>
+    <string name="daily_done_one">Done today in 1 move</string>
     <string name="res_par">Can you do it in %1$d?</string>
     <string name="res_miss_body">The marked squares don\'t have the order\'s shade. The cloth unfolds the way it was folded: think backwards.</string>
     <string name="yours">Your cloth</string>
@@ -48,6 +50,8 @@
     <string name="try_again">Try again</string>
     <string name="next_level">Next order</string>
     <string name="home">Home</string>
+    <string name="cover_vat">Cover the vat</string>
+    <string name="cover_vat_desc">Cover the vat and go back to the home screen</string>
     <string name="close_big">Back to the vat</string>
     <string name="sound_on">Sound: on</string>
     <string name="sound_off">Sound: off</string>
@@ -68,10 +72,9 @@
     <string name="coach_open">Done! Tap “Untie and open” to see your design.</string>
     <string name="coach_wrong">Follow the golden arrow.</string>
     <string name="hint_btn">Hint · %1$d</string>
-    <string name="hint_intro">Stuck? Tap Hint: an animation shows you the next move. You get 2 per level and you decide when to use them. Try it now.</string>
+    <string name="hint_intro">Stuck? Tap Hint: an animation shows you the next move. You get 2 free per level and, if you need more, you earn one for each video you watch. Try it now.</string>
     <string name="hint_intro_wrong">First tap Hint (the glowing golden button).</string>
     <string name="hint_back">Back to the last correct step.</string>
-    <string name="hint_none">No hints left on this level.</string>
     <string name="here">to here</string>
     <string name="how_to_play">How to play</string>
     <string name="tut_watch">Watch: the hand does every step for you.</string>
@@ -82,35 +85,29 @@
     <string name="no_rotate_nudge">This order\'s challenge: no turning.</string>
     <string name="no_rotate_badge">Challenge: no turning</string>
     <string-array name="tiers">
-        <item>Apprentice</item><item>Journeyman</item><item>Dyer</item><item>Master</item><item>Grand master</item>
+        <item>Apprentice</item><item>Journeyman</item><item>Dyer</item><item>Master</item><item>Grand master</item><item>Steward</item><item>Head master</item><item>Indigo sage</item><item>Keeper of the blue</item><item>Indigo legend</item>
     </string-array>
-    <string-array name="tut_titles">
-        <item>Example 1 · Simple: fold and dye</item>
-        <item>Example 2 · Vertical fold and turn</item>
-        <item>Example 3 · Diagonal and two shades</item>
-        <item>Example 4 · Advanced: two folds, a cord and a turn</item>
-    </string-array>
-    <string-array name="tut_ex0">
+    <string-array name="tut_d1">
         <item>Swipe down: the top half falls onto the bottom half. That\'s a horizontal fold.</item>
         <item>Drag the cloth into the vat. One row is enough: the dye soaks through both layers.</item>
         <item>Tap “Untie and open”.</item>
         <item>Two matching stripes appear, top and bottom: the fold made them symmetric.</item>
     </string-array>
-    <string-array name="tut_ex1">
+    <string-array name="tut_d2">
         <item>Swipe right: the left half falls onto the right half. That\'s a vertical fold.</item>
         <item>Tap ↻ Turn: the cloth turns a quarter. Turning doesn\'t count as a move.</item>
         <item>Now a different edge is at the bottom. Dip one row.</item>
         <item>Tap “Untie and open”.</item>
         <item>Two vertical stripes, one on each side.</item>
     </string-array>
-    <string-array name="tut_ex2">
+    <string-array name="tut_d5">
         <item>Swipe diagonally: the cloth folds into a triangle.</item>
         <item>Dip three rows: light blue.</item>
         <item>Dip one row again: every dip darkens the blue.</item>
         <item>Tap “Untie and open”.</item>
         <item>A diagonal symmetric design with two shades of blue.</item>
     </string-array>
-    <string-array name="tut_ex3">
+    <string-array name="tut_d7">
         <item>Vertical fold: swipe right.</item>
         <item>Horizontal fold: swipe down. Now there are 4 layers.</item>
         <item>Tie: swipe along the cloth to tie a cord. Where it squeezes, the dye can\'t get in.</item>
@@ -120,4 +117,315 @@
         <item>Tap “Untie and open”.</item>
         <item>White stripes from the cord and two shades of blue, repeated on all four parts. Your turn!</item>
     </string-array>
+    <string name="reward_ready_home">You have a reward! Open it</string>
+    <string name="how_to_play_new">How to play (%1$d new)</string>
+    <string name="map_locked">Finish level %1$d first.</string>
+    <string name="map_bundle_ready">Open it!</string>
+    <string name="map_bundle_done">Opened</string>
+    <string name="reward_ready_bar">A reward is ready! Tap to open it.</string>
+    <string name="reward_next_bar">★ %1$d of %2$d for the next reward.</string>
+    <string name="guide_sub">The workshop guide: one tool at a time.</string>
+    <string name="guide_new">New</string>
+    <string name="guide_locked">Opens when you reach level %1$d.</string>
+    <string name="guide_watch">▶ See how it\'s done</string>
+    <string name="guide_banner">New in the guide: %1$s</string>
+    <string name="guide_banner_go">Show me</string>
+    <string name="rewards_title">Workshop rewards</string>
+    <string name="rewards_sub">Collect stars: each bundle opens with a short video.</string>
+    <string name="reward_hints">Bunch of jiquilite: %1$d hints</string>
+    <string name="reward_hints_desc">Spare hints: used when the level\'s hints run out.</string>
+    <string name="reward_claimed">Received ✓</string>
+    <string name="reward_watch">▶ Watch a video to get it</string>
+    <string name="reward_loading">Loading the video…</string>
+    <string name="reward_after_prev">Open the previous one first.</string>
+    <string name="reward_missing">%1$d ★ to go (opens at %2$d)</string>
+    <string name="reward_no_video">No video available right now. Check your internet and try again: the reward will wait.</string>
+    <string name="reward_closed">You need to watch the whole video to get it. You can try again.</string>
+    <string name="reward_test_ads">Test build: the videos are Google test ads.</string>
+    <string name="close_big_rewards">Close</string>
+    <string name="reward_got">Reward received!</string>
+    <string name="reward_got_hints">+%1$d spare hints. You now have %2$d.</string>
+    <string name="reward_got_decor">%1$s is now in your workshop: look for it in the yard on the home screen and in the workshop.</string>
+    <string name="reward_great">Great!</string>
+    <string name="hint_btn_reserve">Hint · spare %1$d</string>
+    <string name="res_reward_ready">You collected the stars for a reward!</string>
+    <string name="res_reward_open">Open the reward</string>
+    <string name="res_stars_gained">+%1$d ★.</string>
+    <string name="res_go_three">With 3 stars on every order you reach the next one sooner.</string>
+    <string-array name="places">
+        <item>The jiquilite field</item>
+        <item>The fermenting vats</item>
+        <item>The rinsing river</item>
+        <item>The drying lines</item>
+        <item>The night of the volcanoes</item>
+        <item>The village market</item>
+    <item>Winter: the rainy season</item>
+    <item>The misty coffee farms</item>
+    <item>Joya de Cerén: Maya blue</item>
+    <item>The patron saint festival</item>
+    </string-array>
+    <string-array name="decor_names">
+        <item>The torogoz</item>
+        <item>The backstrap loom</item>
+        <item>The izote flower</item>
+        <item>The marimba</item>
+    </string-array>
+    <string-array name="decor_desc">
+        <item>El Salvador\'s national bird visits your workshop and swings its tail like a pendulum.</item>
+        <item>A half-woven cloth with indigo stripes hangs on the wall.</item>
+        <item>The national flower, in a clay jar on the shelf.</item>
+        <item>A wooden-key marimba; its keys light up as they play.</item>
+    </string-array>
+    <string-array name="tut_titles">
+        <item>Dye</item>
+        <item>Fold</item>
+        <item>Turn</item>
+        <item>Shades of blue</item>
+        <item>Tie</item>
+        <item>Diagonal fold</item>
+        <item>Dye between folds</item>
+        <item>All together</item>
+    </string-array>
+    <string-array name="tut_d0">
+        <item>Tap “Dye” and drag the cloth into the vat, down to the golden line: two rows.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>What got wet came out green and turned blue in the air. That\'s how indigo oxidizes!</item>
+    </string-array>
+    <string-array name="tut_d3">
+        <item>Dip four rows: they turn light blue.</item>
+        <item>Dip again, just two rows this time: those get darker.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>A gradient: every dip darkens the blue.</item>
+    </string-array>
+    <string-array name="tut_d4">
+        <item>Tap “Tie” and swipe along the cloth: the cord squeezes a column.</item>
+        <item>Dip it all into the vat.</item>
+        <item>Tap “Untie and open”: the cord comes off.</item>
+        <item>Where the cord squeezed, the dye couldn\'t get in: a white stripe.</item>
+    </string-array>
+    <string-array name="tut_d6">
+        <item>Fold down: two layers.</item>
+        <item>Dye one row: both layers take the dye.</item>
+        <item>Fold again, to the right this time: four layers.</item>
+        <item>Dye one more row: the blue adds up where there was some already.</item>
+        <item>Tap “Untie and open”.</item>
+        <item>Two shades spread across the cloth: dyeing between folds makes finer designs.</item>
+    </string-array>
+    <string-array name="guide_titles">
+        <item>Dye</item>
+        <item>Untie and open</item>
+        <item>Fold</item>
+        <item>Turn</item>
+        <item>Hints</item>
+        <item>Stars and par</item>
+        <item>Undo and restart</item>
+        <item>Shades of blue</item>
+        <item>Tie</item>
+        <item>Diagonal fold</item>
+        <item>Star rewards</item>
+        <item>Order of the day</item>
+        <item>Dye between folds</item>
+        <item>All together</item>
+        <item>Challenge: no turning</item>
+    </string-array>
+    <string-array name="guide_bodies">
+        <item>Tap “Dye” and drag the cloth into the vat. The deeper you dip, the more rows take the dye; the golden line shows how far. It comes out green and turns blue in the air, like real indigo.</item>
+        <item>When you think it\'s ready, tap “Untie and open”. The cords come off and the cloth unfolds in reverse. If it matches the order, you did it!</item>
+        <item>Tap “Fold” and swipe over the cloth: sideways, up or down folds it in half. The dye soaks through every layer, so one dip dyes several parts at once.</item>
+        <item>↻ Turn gives the cloth a quarter turn and doesn\'t count as a move. Use it to dip another edge.</item>
+        <item>Each level has 2 free hints. Tap “Hint” and a hand shows you the master\'s next step: which fold to make, where the cord goes (the row or column is shaded in gold) or how many times to turn. If you went off track, it takes you back to the last right step. When the level\'s hints run out, the spare hints you earn with stars are used, and after that the button says “▶ Hint”: each video you watch gives you one more hint, with no limit.</item>
+        <item>Par is the master\'s number of moves. Par or less earns 3 stars; up to 2 extra moves, 2; more, 1. Turning is free. Stars open rewards.</item>
+        <item>↶ undoes the last action, a cord too. ↺ starts the order again with fresh cloth.</item>
+        <item>Every dip darkens the blue: light, medium and deep indigo. Dip once deep and once short to make gradients.</item>
+        <item>Tap “Tie”, put your finger right on the row or column you want and swipe along it: the exact thread lights up in gold before you let go. If it\'s off, grab the cord and drag it: it moves thread by thread, at your finger\'s speed, with a tick on each thread. Where it squeezes, the dye can\'t get in and a white stripe stays. Once tied it can\'t be folded: fold first.</item>
+        <item>Swipe diagonally to fold the cloth into a triangle. When opened, the design is diagonally symmetric.</item>
+        <item>Every star counts. Collect the stars each bundle on the map asks for and you open a reward: spare hints or decorations for your workshop, like the torogoz, a backstrap loom, the izote flower and a marimba. You get it by watching a short video.</item>
+        <item>There\'s a new order every day, the same for everyone. Solve it several days in a row to build a streak.</item>
+        <item>You can dye, fold again and dye again. What you dye before folding has fewer layers, which makes finer designs.</item>
+        <item>Big orders combine everything: fold, tie, dye, turn and dye again. Think backwards: picture the cloth when it\'s opened.</item>
+        <item>On some orders the ↻ Turn button is off. You\'ll have to fold differently to bring each edge to the vat.</item>
+    </string-array>
+    <string name="intro_skip">Tap to skip</string>
+
+    <!-- About (v0.6.0) -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s · build %2$d</string>
+    <string name="about_game_desc">A hand-dyeing puzzle: fold the cloth, tie it with cords and dip it in the indigo vat to fill the workshop\'s orders. A tribute to the indigo (jiquilite) of El Salvador.</string>
+    <string name="about_by">A GAME BY</string>
+    <string name="about_studio_line">Independent studio for video games, technology and software solutions.</string>
+    <string name="about_country">El Salvador</string>
+    <string name="about_design">Design and development</string>
+    <string name="about_support">Support</string>
+    <string name="about_support_hint">A bug, a question or an idea? Write to us.</string>
+    <string name="about_web">Website</string>
+    <string name="about_privacy_head">Your privacy</string>
+    <string name="about_privacy_1">Añil has no accounts and no servers of its own: your progress, stars and settings are stored only on your phone.</string>
+    <string name="about_privacy_2">Rewarded videos are served by Google AdMob and only appear when you ask for them: “Watch a video” for a reward or “▶ Hint” for one more hint. There are no other ads and no usage analytics.</string>
+    <string name="about_privacy_full">Read the privacy policy</string>
+    <string name="about_privacy_web">See the policy on the web</string>
+    <string name="about_privacy_options">Ad privacy options</string>
+    <string name="about_credits_head">Credits and licenses</string>
+    <string name="about_licenses_show">Show the license texts</string>
+    <string name="about_licenses_hide">Hide the licenses</string>
+    <string name="about_rights">© %1$s %2$s. All rights reserved.</string>
+    <string-array name="credit_what">
+        <item>Music, sounds, animations and illustrations</item>
+        <item>Fonts</item>
+        <item>Rewarded videos</item>
+        <item>Android components</item>
+        <item>Indigo</item>
+    </string-array>
+    <string-array name="credit_who">
+        <item>Made for Añil by Quintanilla Software, synthesized and drawn with code.</item>
+        <item>Lexend and Inter, SIL Open Font License 1.1.</item>
+        <item>Google Mobile Ads SDK (AdMob) and Google User Messaging Platform for consent.</item>
+        <item>Jetpack Compose and AndroidX libraries, Apache License 2.0.</item>
+        <item>Inspired by jiquilite and the hand-dyeing tradition of El Salvador.</item>
+    </string-array>
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_app">Añil: Fold, tie and dye · %1$s</string>
+    <string name="privacy_updated">Last updated: December 13, 2026</string>
+    <string name="privacy_contact">For any privacy question, write to us:</string>
+    <string-array name="privacy_titles">
+        <item>Who we are</item>
+        <item>Summary</item>
+        <item>Data stored only on your phone</item>
+        <item>Rewarded videos (Google AdMob)</item>
+        <item>Consent</item>
+        <item>No analytics or tracking</item>
+        <item>Permissions</item>
+        <item>How to delete your data</item>
+        <item>Children</item>
+        <item>Your rights and changes to this policy</item>
+    </string-array>
+    <string-array name="privacy_bodies">
+        <item>Añil: Fold, tie and dye (“Añil” or “the game”) is an app by Quintanilla Software, an independent studio based in El Salvador. This policy explains what data the game uses, why, and what choices you have.</item>
+        <item>Añil has no accounts, no sign-up and no servers of its own. We don\'t ask for your name, email, phone number, contacts, location, photos or microphone.\n\nYour progress stays on your phone. The only data that may leave the device is what Google needs to show you a rewarded video when you ask for one.</item>
+        <item>Your solved levels, moves and stars, the rewards you claimed, your reserve hints, the daily order streak and your settings.\n\nThey are stored in an internal app file. We don\'t send them to any server and we never see them. They may be included in Android\'s automatic backup to your Google account if you have it turned on; Google manages that backup according to your settings.</item>
+        <item>Añil only shows rewarded videos, and only when you ask: when you tap “Watch a video” to receive a star reward, or “▶ Hint” to get one more hint after using the level\'s free ones. An ad never appears while you play or without you asking. Google\'s ads component doesn\'t start until you reach your first reward or run out of free hints on a level.\n\nWhen used, the Google Mobile Ads SDK may collect and send to Google: the device\'s advertising ID, the IP address (from which an approximate location is inferred), technical data about the device and app, your interactions with the ad and crash diagnostics of the SDK itself. This data is encrypted in transit and Google handles it under its policy: policies.google.com/privacy and policies.google.com/technologies/partner-sites.\n\nWithout an internet connection no videos load and the game works the same: the reward waits for you.</item>
+        <item>If you are in the European Economic Area, the United Kingdom, Switzerland or another region that requires it, the game asks for your consent with Google\'s tool (UMP) before showing personalized ads. You can change your choice at any time with the “Ad privacy options” button in About.\n\nYou can also reset or delete your advertising ID, or opt out of personalized ads, in Android settings (Google → Ads).</item>
+        <item>Añil uses no analytics or tracking tools and never sends your games or results anywhere on its own. If you tap “Share” on the Order of the day, the game makes an image and a text with your result and hands them to the app you choose; they are only sent if you send them.</item>
+        <item>The game asks for no sensitive permissions. It only uses internet, network state and the advertising ID, which Google\'s component needs for rewarded videos.\n\nIf you turn on the Order of the day reminder in Settings, Android asks your permission to show notifications. The reminder is scheduled on your phone and sends nothing anywhere.</item>
+        <item>Game data stays on your phone while the app is installed. To delete all of it: Android Settings → Apps → Añil → Storage → Clear data, or uninstall the game.\n\nData received by Google is kept according to its policy. If you email us, we use your message only to reply and keep it only as long as needed to handle your case.</item>
+        <item>Añil is a puzzle for everyone, but it is not directed at children under 13 and we don\'t knowingly collect data from children. If you believe a child sent us data by email, write to us and we will delete it.</item>
+        <item>You can ask us for access to, correction or deletion of any data you sent us by email, and withdraw your consent to personalized ads at any time from the game or from Android.\n\nIf the way the game uses data changes, we will update this policy and its date, and mention it in the release notes.</item>
+    </string-array>
+    <!-- v0.6.4: hints by video -->
+    <string name="hint_btn_video">▶ Hint</string>
+    <string name="hint_btn_loading">Loading…</string>
+    <string name="hint_video_closed">You need to watch the whole video to get the hint. You can try again.</string>
+    <string name="hint_video_none">No video available right now. Check your internet and try again.</string>
+    <string name="coach_rotate_n">Tap ↻ Turn %1$d times in a row. Turning is free.</string>
+    <!-- v0.7.0: settings, notebook, achievements, sharing and accessibility -->
+    <string name="settings">Settings</string>
+    <string name="notebook">Notebook</string>
+    <string name="settings_sub">Language, sound and the workshop your way</string>
+    <string name="set_sound">Sound</string>
+    <string name="set_sound_d">Turns all game sound on or off.</string>
+    <string name="set_music">Music and ambience</string>
+    <string name="set_music_d">The water in the vat and the distant marimba.</string>
+    <string name="set_sfx">Effects</string>
+    <string name="set_sfx_d">Cloth, water, cord and stars.</string>
+    <string name="set_haptics">Vibration</string>
+    <string name="set_haptics_d">When you fold, tie and dip the cloth.</string>
+    <string name="set_motion">Reduce motion</string>
+    <string name="set_motion_d">Calmer backgrounds, no confetti or pulsing buttons.</string>
+    <string name="set_contrast">High-contrast cloth</string>
+    <string name="set_contrast_d">Each dyed square shows 1, 2 or 3 dots for its dips, so shades can be told apart without relying on color.</string>
+    <string name="set_contrast_sample">Raw · 1 · 2 · 3 dips</string>
+    <string name="set_text">Text size follows your phone\'s setting (Android Settings › Display).</string>
+    <string name="set_needs_sound">Needs sound turned on.</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="nb_title">Dyer\'s notebook</string>
+    <string name="nb_sub">Your numbers and achievements</string>
+    <string name="nb_numbers">Your numbers</string>
+    <string name="nb_achievements">Achievements · %1$d of %2$d</string>
+    <string name="ach_new">New</string>
+    <string name="ach_done">Done</string>
+    <string name="res_ach_one">🏅 New achievement: %1$s</string>
+    <string name="res_ach_many">🏅 %1$d new achievements. See them in the Notebook.</string>
+    <string-array name="nb_stat_labels">
+        <item>Levels won</item><item>Stars</item><item>Perfect pars</item><item>Better than the master</item>
+        <item>Won without hints</item><item>Daily orders</item><item>Current streak</item><item>Best streak</item>
+        <item>Folds</item><item>Cords</item><item>Dips</item><item>Hints used</item>
+    </string-array>
+    <string-array name="ach_titles">
+        <item>First order</item><item>Apprentice</item><item>Journeyman</item><item>Dyer</item><item>Master</item>
+        <item>Perfect par</item><item>Steady hand</item><item>Better than the master</item><item>No help needed</item>
+        <item>Order of the day</item><item>A week at the vat</item><item>A month of indigo</item><item>No turning</item>
+        <item>Cord master</item><item>A hundred dips</item><item>Full workshop</item><item>Sky of stars</item>
+    </string-array>
+    <string-array name="ach_descs">
+        <item>Win your first level.</item>
+        <item>Finish the Apprentice page (level 30).</item>
+        <item>Finish the Journeyman page (level 60).</item>
+        <item>Finish the Dyer page (level 90).</item>
+        <item>Finish the Master page (level 120).</item>
+        <item>Get 3 stars on 10 levels.</item>
+        <item>Get 3 stars on 50 levels.</item>
+        <item>Win an order in fewer moves than par.</item>
+        <item>Win 10 levels without hints (from level 3).</item>
+        <item>Solve your first Order of the day.</item>
+        <item>Reach a 7-day streak.</item>
+        <item>Reach a 30-day streak.</item>
+        <item>Win a no-turning challenge.</item>
+        <item>Tie 50 cords.</item>
+        <item>Dip the cloth 100 times.</item>
+        <item>Get all 4 workshop decorations.</item>
+        <item>Collect 300 stars.</item>
+    </string-array>
+    <string name="share">Share</string>
+    <string name="share_title">Share the Order of the day</string>
+    <string name="share_head">Añil · Order of the day #%1$d %2$s</string>
+    <string name="share_moves">%1$d moves (par %2$d)</string>
+    <string name="share_streak">Streak: %1$d days</string>
+    <string name="share_img_title">Order of the day #%1$d</string>
+    <string name="share_img_moves">%1$d moves · par %2$d</string>
+    <string name="share_img_foot">Fold, tie and dye · Quintanilla Software</string>
+    <string name="a11y_back">Back</string>
+    <string name="a11y_undo">Undo</string>
+    <string name="a11y_restart">Restart</string>
+    <string name="a11y_close">Close</string>
+    <string name="a11y_prev">Previous example</string>
+    <string name="a11y_next">Next example</string>
+    <string name="a11y_pattern">%1$d by %1$d cloth design</string>
+    <string name="a11y_order_big">Order. Tap to see it large.</string>
+    <string name="a11y_stars">%1$d of 3 stars</string>
+    <string name="a11y_map">Level map. You are on level %1$d with %2$d stars.</string>
+    <string name="a11y_map_play">Play level %1$d</string>
+    <string name="a11y_cloth">Cloth in the vat. %1$s mode. %2$d moves, par %3$d.</string>
+    <!-- v0.9.0: idioma y ajustes nuevos -->
+    <string name="sec_lang">Language</string>
+    <string name="set_lang_help">Tap a cloth to dye the game in that language.</string>
+    <string name="lang_auto">Same as phone</string>
+    <string name="lang_auto_now">Now: %1$s</string>
+    <string name="sec_sound">Sound</string>
+    <string name="sec_feel">Touch and sight</string>
+    <string name="sec_play">For playing</string>
+    <string name="sec_data">Your workshop</string>
+    <string name="set_music_vol_d">Dip the cloth deeper to turn it up.</string>
+    <string name="set_sfx_vol_d">Cloth, water, cord and stars.</string>
+    <string name="set_remind">Order of the day reminder</string>
+    <string name="set_remind_d">A notification at the time you choose. It won\'t come if you already solved it.</string>
+    <string name="set_remind_denied">Notifications are off for Añil. Turn them on in Android Settings › Apps › Añil.</string>
+    <string name="remind_channel">Order of the day</string>
+    <string name="remind_title">Today\'s order is waiting</string>
+    <string name="remind_text">The vat is ready: come dye the Order of the day.</string>
+    <string name="set_left">Left-handed mode</string>
+    <string name="set_left_d">The bottom buttons swap sides: Untie and open sits under your left thumb.</string>
+    <string name="set_awake">Keep screen on</string>
+    <string name="set_awake_d">The phone won\'t sleep while you dye.</string>
+    <string name="set_fast">Quick vat</string>
+    <string name="set_fast_d">Folding, turning and opening the cloth go twice as fast.</string>
+    <string name="set_replay">Watch the intro again</string>
+    <string name="set_replay_d">From plant to blue, like the first day.</string>
+    <string name="set_reset">Erase progress</string>
+    <string name="set_reset_d">Levels, stars, rewards, streak and notebook. Your settings stay.</string>
+    <string name="set_reset_1">Erase everything? Tap again</string>
+    <string name="set_reset_2">Sure? It\'s forever. Tap once more</string>
+    <string name="set_reset_done">Progress erased ✓</string>
+    <!-- v0.11.0: redes del estudio -->
+    <string name="follow_title">Follow us on the clothesline</string>
+    <string name="follow_hint">Tap a cloth to open our TikTok, Instagram, Facebook or YouTube.</string>
 </resources>

@@ -1,24 +1,44 @@
 package com.quintanillasoftware.anil
 
+import android.app.Application
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import com.quintanillasoftware.anil.ads.AdService
 import com.quintanillasoftware.anil.audio.SoundPlayer
 import com.quintanillasoftware.anil.ui.AnilTheme
 import com.quintanillasoftware.anil.ui.AppRoot
 
+/** La aplicación: guarda un único AdService para toda la vida del proceso. */
+class AnilApp : Application() {
+    val ads: AdService by lazy { AdService(this) }
+}
+
 class MainActivity : ComponentActivity() {
     private val vm: GameViewModel by viewModels()
+
+    // v0.9.0: en Android 7–12 el idioma elegido en Ajustes se aplica aquí.
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(com.quintanillasoftware.anil.data.Language.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         SoundPlayer.enabled = vm.data.sound
         SoundPlayer.warmUp()
-        setContent { AnilTheme { AppRoot(vm) } }
+        val ads = (application as AnilApp).ads
+        // Nunca se muestra un anuncio al abrir. Si ya hay recompensas alcanzadas,
+        // el video se precarga en silencio (sin aviso de consentimiento: ese solo
+        // aparece cuando el jugador toca "Mira un video").
+        if (vm.data.totalStars >= com.quintanillasoftware.anil.core.Rewards.at(0).stars) {
+            ads.prepare(this, allowConsentForm = false, mutedAds = !vm.data.sound)
+        }
+        setContent { AnilTheme { AppRoot(vm, ads) } }
         if (savedInstanceState == null) handleDebugLink(intent)
     }
 
@@ -32,25 +52,53 @@ class MainActivity : ComponentActivity() {
      * Solo en la versión debug: anil://debug?nivel=5&pasos=3 abre el nivel 5 con
      * 3 pasos de la solución hechos; &resolver=1 la termina y abre la tela
      * (nivel=0 abre el Encargo del día); &modo=tenir|amarrar|doblar elige el modo
-     * y &pista=1 usa una pista. Lo usan las
+     * y &pista=1 usa una pista (&pista=video, una ganada con video; &sinpistas=1 gasta las gratis). Lo usan las
      * capturas automáticas de la CI. En la versión de Play no hace nada.
      */
     private fun handleDebugLink(intent: Intent?) {
         if (!BuildConfig.DEBUG) return
         val data = intent?.data ?: return
         if (data.scheme != "anil" || data.host != "debug") return
+        vm.showRewards = false; vm.justClaimed = null
+        data.getQueryParameter("progreso")?.toIntOrNull()?.let { n ->
+            vm.debugProgress(n, data.getQueryParameter("reclamadas")?.toIntOrNull() ?: 0, data.getQueryParameter("visto")?.toIntOrNull() ?: n)
+        }
+        if (data.getQueryParameter("numeros") != null) vm.debugNotebook()
+        // v0.7.0: &contraste=1|0 y &movimiento=1|0 (reducir movimiento) para las capturas.
+        data.getQueryParameter("contraste")?.let { vm.setHighContrast(it == "1") }
+        data.getQueryParameter("movimiento")?.let { vm.setReduceMotion(it == "1") }
+        // v0.9.0: &zurdo=1, &rapida=1, &encendida=1, &aviso=1 (sin pedir permiso), &musica=0..100.
+        data.getQueryParameter("zurdo")?.let { vm.setLeftHanded(it == "1") }
+        data.getQueryParameter("rapida")?.let { vm.setFastVat(it == "1") }
+        data.getQueryParameter("encendida")?.let { vm.setKeepAwake(it == "1") }
+        data.getQueryParameter("aviso")?.let { vm.setRemind(it == "1") }
+        data.getQueryParameter("musica")?.toIntOrNull()?.let { vm.setMusicVol(it) }
+        data.getQueryParameter("bajar")?.toIntOrNull()?.let { vm.settingsScrollTo = it }
         when (data.getQueryParameter("pantalla")) {
-            "tutorial" -> { vm.screen = Screen.TUTORIAL; return }
+            "ajustes" -> { vm.screen = Screen.SETTINGS; return }
+            "cuaderno" -> { vm.screen = Screen.NOTEBOOK; return }
+            "tutorial" -> { vm.openIntro(); return }
+            "guia" -> { vm.screen = Screen.GUIDE; return }
+            "recompensas" -> { vm.showRewards = true; vm.screen = Screen.LEVELS; return }
+            "demo" -> { vm.openChapterDemo(data.getQueryParameter("cap")?.toIntOrNull() ?: 0); return }
             "niveles" -> { vm.screen = Screen.LEVELS; return }
             "inicio" -> { vm.screen = Screen.HOME; return }
+            "acerca" -> { vm.screen = Screen.ABOUT; return }
+            "privacidad" -> { vm.screen = Screen.PRIVACY; return }
         }
+        if (data.getQueryParameter("giro") != null) { vm.debugTurnHint(); return }
         val nivel = data.getQueryParameter("nivel")?.toIntOrNull() ?: return
         val pasos = data.getQueryParameter("pasos")?.toIntOrNull() ?: 0
         val resolver = data.getQueryParameter("resolver") != null
         val modo = when (data.getQueryParameter("modo")) { "tenir" -> Mode.DYE; "amarrar" -> Mode.TIE; "doblar" -> Mode.FOLD; else -> null }
         vm.debugOpen(nivel - 1, pasos, resolver)
         modo?.let { vm.mode = it }
-        if (data.getQueryParameter("pista") != null) vm.hint()
+        if (data.getQueryParameter("sinpistas") != null) vm.debugNoHints()
+        when (data.getQueryParameter("pista")) {
+            null -> {}
+            "video" -> vm.hint(fromVideo = true)
+            else -> vm.hint()
+        }
     }
 
     override fun onResume() {

@@ -114,6 +114,37 @@ class OrdersTest {
         }
     }
 
+    @Test fun tieCanBeMovedLineByLine() {
+        val a = Cloth.apply(Cloth.fresh(6), Op.Tie(TieLine(Axis.COL, 1)))!!.first
+        val b = Cloth.apply(a, Op.MoveTie(TieLine(Axis.COL, 1), TieLine(Axis.COL, 4)))!!.first
+        assertEquals(listOf(TieLine(Axis.COL, 4)), b.ties)
+        assertNull(Cloth.apply(b, Op.MoveTie(TieLine(Axis.COL, 4), TieLine(Axis.COL, 6))))
+        assertNull(Cloth.apply(b, Op.MoveTie(TieLine(Axis.COL, 4), TieLine(Axis.ROW, 2))))
+        assertTrue(!Op.MoveTie(TieLine(Axis.COL, 1), TieLine(Axis.COL, 2)).counts)
+        // El cordón movido protege su nueva columna.
+        val d = Cloth.apply(b, Op.Dip(6))!!.first
+        assertEquals(0, d.shade[4]); assertEquals(1, d.shade[1])
+    }
+
+    @Test fun guideChaptersPointToDemos() {
+        for (c in Guide.CHAPTERS) assertTrue(c.demo < Tutorial.EXAMPLES.size)
+        assertTrue(Tutorial.EXAMPLES.indices.all { d -> Guide.CHAPTERS.any { it.demo == d } })
+        assertEquals(-1, Guide.newAt(0))
+        assertTrue(Guide.newAt(4) >= 0)
+    }
+
+    @Test fun rewardsLadder() {
+        assertEquals(0, Rewards.reached(8))
+        assertEquals(1, Rewards.reached(9))
+        assertEquals(2, Rewards.reached(21))
+        var prev = 0
+        for (i in 0 until 30) { val r = Rewards.at(i); assertTrue(r.stars > prev); prev = r.stars }
+        assertEquals(setOf(0, 1, 2, 3), Rewards.decorOwned(30))
+        assertEquals(setOf(0), Rewards.decorOwned(2))
+        // Con 3 estrellas en cada nivel siempre hay una recompensa a la vista.
+        for (lv in 3 until 200) assertTrue(Rewards.reached(lv * 3) >= 1)
+    }
+
     @Test fun levelsAreDeterministicAndGrow() {
         assertEquals(Orders.level(33), Orders.level(33))
         assertEquals(6, Orders.level(10).n)

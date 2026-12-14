@@ -42,6 +42,14 @@ val Lexend = FontFamily(
     Font(R.font.lexend_600, FontWeight.SemiBold),
 )
 
+/** Tipografía de la marca del estudio (manual QS v1.1): solo en la ficha de Quintanilla Software. */
+val Inter = FontFamily(
+    Font(R.font.inter_500, FontWeight.Normal),
+    Font(R.font.inter_500, FontWeight.Medium),
+    Font(R.font.inter_700, FontWeight.SemiBold),
+    Font(R.font.inter_700, FontWeight.Bold),
+)
+
 @Composable
 fun AnilTheme(content: @Composable () -> Unit) {
     val base = TextStyle(fontFamily = Lexend, color = Workshop.Text)

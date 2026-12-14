@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo del ícono: atardecer dorado y coral del taller. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient android:angle="270" android:startColor="#1A2A6C" android:endColor="#0B1233"/>
+    <gradient android:type="radial" android:centerX="0.5" android:centerY="0.4" android:gradientRadius="75%" android:startColor="#FFD27A" android:endColor="#FF8C66"/>
 </shape>

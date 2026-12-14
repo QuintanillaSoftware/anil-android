@@ -42,6 +42,8 @@ sealed interface Op {
     data class Fold(val dir: FoldDir) : Op
     data object Rotate : Op { override val counts get() = false }
     data class Tie(val line: TieLine) : Op
+    /** Correr un cordón ya puesto a otra fila o columna (paralela). Es gratis, como girar. */
+    data class MoveTie(val from: TieLine, val to: TieLine) : Op { override val counts get() = false }
     /** Hundir la tela [depth] filas desde el borde de abajo. */
     data class Dip(val depth: Int) : Op
 }
@@ -126,6 +128,7 @@ object Cloth {
         is Op.Fold -> fold(s, op.dir)
         Op.Rotate -> rotate(s)
         is Op.Tie -> tie(s, op.line)
+        is Op.MoveTie -> moveTie(s, op.from, op.to)
         is Op.Dip -> dip(s, op.depth)
     }
 
@@ -155,6 +158,14 @@ object Cloth {
         val inside = if (line.axis == Axis.ROW) line.v in b.y0..b.y1 else line.v in b.x0..b.x1
         if (!inside || line in s.ties) return null
         return s.copy(ties = s.ties + line) to Effect.Tied
+    }
+
+    private fun moveTie(s: ClothState, from: TieLine, to: TieLine): Pair<ClothState, Effect>? {
+        if (from !in s.ties || from.axis != to.axis || from == to) return null
+        val b = s.box
+        val inside = if (to.axis == Axis.ROW) to.v in b.y0..b.y1 else to.v in b.x0..b.x1
+        if (!inside || to in s.ties) return null
+        return s.copy(ties = s.ties.map { if (it == from) to else it }) to Effect.Tied
     }
 
     private fun dip(s: ClothState, depth: Int): Pair<ClothState, Effect>? {
