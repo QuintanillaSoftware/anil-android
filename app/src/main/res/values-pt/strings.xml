@@ -50,6 +50,8 @@
     <string name="try_again">Tentar de novo</string>
     <string name="next_level">Próxima encomenda</string>
     <string name="home">Início</string>
+    <string name="cover_vat">Tampar a tina</string>
+    <string name="cover_vat_desc">Tampar a tina e voltar ao início</string>
     <string name="close_big">Voltar à tina</string>
     <string name="sound_on">Som: ligado</string>
     <string name="sound_off">Som: desligado</string>

@@ -421,6 +421,23 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         nudge = (if (closedEarly) R.string.hint_video_closed else R.string.hint_video_none) to nowMs()
     }
 
+    /**
+     * Solo depuración (capturas de la CI, v0.10.1): abre el primer nivel desde el 6 cuya
+     * solución gira, justo antes del giro, y da una pista por video (la de girar).
+     */
+    fun debugTurnHint() {
+        for (i in 5 until 300) {
+            val o = Orders.level(i)
+            if (o.noRotate) continue
+            val k = o.solution.indexOfFirst { it == Op.Rotate }
+            if (k < 0) continue
+            debugOpen(i, k, false)
+            debugNoHints()
+            hint(fromVideo = true)
+            return
+        }
+    }
+
     /** Solo depuración: deja el nivel sin pistas gratis (para ver el botón del video). */
     fun debugNoHints() { hintsLeft = 0; hintIntro = false; data = data.copy(reserveHints = 0) }
 
@@ -472,6 +489,8 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             val want = coachOp
             if (op != want) { nudge = (if (hintIntro) R.string.hint_intro_wrong else R.string.coach_wrong) to nowMs(); return false }
         }
+        // v0.10.1: ¿la pista a la vista es de girar? (al completar sus giros se acaba: 1 pista = 1 movimiento)
+        val hintWasTurn = !guided && coachStep?.let { order?.solution?.getOrNull(it) } == Op.Rotate
         val res = Cloth.apply(cloth, op)
         if (res == null) {
             val msg = when {
@@ -516,8 +535,19 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         // La pista dura un movimiento (o los giros que falten para volver al camino).
         if (guided) refreshCoach()
         else if (coachStep != null) coachStep = when {
-            // Girar es gratis: la pista sigue viva durante los giros y muestra el movimiento que sigue.
-            op == Op.Rotate -> stepOf(cloth) ?: coachStep
+            // v0.10.1: una pista es un solo movimiento. Si la pista era girar, sigue viva solo
+            // mientras falten giros; al completarlos se acaba y NO muestra lo que sigue (eso es
+            // otra pista). Si la pista era otra cosa y el jugador giró de más, sigue mostrando
+            // la misma (con los giros para volver), sin adelantar otro paso.
+            op == Op.Rotate && hintWasTurn -> {
+                val ns = stepOf(cloth)
+                when {
+                    ns == null -> coachStep
+                    order?.solution?.getOrNull(ns) == Op.Rotate -> ns
+                    else -> null
+                }
+            }
+            op == Op.Rotate -> coachStep
             else -> null
         }
         return true
@@ -611,6 +641,15 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         if (fresh.isNotEmpty()) store.save(data)
         outcome = Outcome(ok, stars, moves, o.par, mine, before, data.totalStars, fresh)
         opening = false
+    }
+
+    /** v0.10.1: «Tapar la tina»: deja de jugar por ahora y vuelve a la portada (el avance ya quedó guardado). */
+    fun coverVatAndRest() {
+        if (outcome == null) return
+        outcome = null
+        store.save(data)
+        SoundPlayer.play(Sfx.UNFOLD)
+        screen = Screen.HOME
     }
 
     fun dismissOutcome(next: Boolean) {

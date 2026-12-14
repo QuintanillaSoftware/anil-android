@@ -49,6 +49,8 @@
     <string name="try_again">Intentar de nuevo</string>
     <string name="next_level">Siguiente encargo</string>
     <string name="home">Inicio</string>
+    <string name="cover_vat">Tapar la tina</string>
+    <string name="cover_vat_desc">Tapar la tina y volver al inicio</string>
     <string name="close_big">Volver a la tina</string>
     <string name="sound_on">Sonido: sí</string>
     <string name="sound_off">Sonido: no</string>

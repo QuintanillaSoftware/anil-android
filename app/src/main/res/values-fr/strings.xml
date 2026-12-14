@@ -50,6 +50,8 @@
     <string name="try_again">Réessayer</string>
     <string name="next_level">Commande suivante</string>
     <string name="home">Accueil</string>
+    <string name="cover_vat">Couvrir la cuve</string>
+    <string name="cover_vat_desc">Couvrir la cuve et revenir à l\'accueil</string>
     <string name="close_big">Retour à la cuve</string>
     <string name="sound_on">Son : activé</string>
     <string name="sound_off">Son : coupé</string>

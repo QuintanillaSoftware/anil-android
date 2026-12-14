@@ -476,7 +476,9 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
             }
         }
         Column(
-            Modifier.padding(20.dp).widthIn(max = 420.dp).clip(RoundedCornerShape(20.dp)).background(Workshop.Surface).padding(20.dp),
+            // v0.10.1: con el tercer botón puede no caber en teléfonos bajitos: se desliza.
+            Modifier.padding(20.dp).widthIn(max = 420.dp).clip(RoundedCornerShape(20.dp)).background(Workshop.Surface)
+                .verticalScroll(rememberScrollState()).padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
@@ -561,6 +563,11 @@ private fun ResultCard(vm: GameViewModel, r: com.quintanillasoftware.anil.Outcom
                     stringResource(if (vm.levelIndex >= 0) R.string.next_level else R.string.home), Modifier.weight(1f), primary = true,
                 ) { vm.dismissOutcome(true) }
             }
+            // v0.10.1: tercer botón para dejar de jugar por ahora: se tapa la tina y se vuelve a la portada.
+            if (!(r.ok && vm.levelIndex < 0)) Pill(
+                stringResource(R.string.cover_vat), Modifier.fillMaxWidth(), solid = true,
+                desc = stringResource(R.string.cover_vat_desc),
+            ) { vm.coverVatAndRest() }
         }
     }
 }

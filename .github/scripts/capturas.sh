@@ -19,19 +19,33 @@ find_text() {
     | awk '{ if (NF == 4) print int(($1 + $3) / 2), int(($2 + $4) / 2) }'
 }
 tap_text() { local p; p=$(find_text "$1"); [ -n "$p" ] && adb shell input tap $p && return 0; echo "no se encontró: $1"; return 1; }
-lang() { adb shell cmd locale set-app-locales $PKG --locales "$1" || true; sleep 3; }
-start() { adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 9; }
-
-# --- v0.10.0: el Cuaderno del tintorero a la luz del candil ---
 # Toca el primer elemento cuyo texto o descripción contenga $1 (los del cuaderno juntan número y nombre).
 tap_part() {
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   local p
-  p=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -E "(text|content-desc)=\"[^\"]*$1" | head -1 \
+  # Con «@» delante, el texto tiene que empezar así (p. ej. el botón «↻ Girar», no la barra «Toca ↻ Girar»).
+  local rx="(text|content-desc)=\"[^\"]*$1"; [ "${1:0:1}" = "@" ] && rx="(text|content-desc)=\"${1:1}"
+  p=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -E "$rx" | head -1 \
     | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ' \
     | awk '{ if (NF == 4) print int(($1 + $3) / 2), int(($2 + $4) / 2) }')
   [ -n "$p" ] && adb shell input tap $p && return 0; echo "no se encontró: $1"; return 1
 }
+lang() { adb shell cmd locale set-app-locales $PKG --locales "$1" || true; sleep 3; }
+start() { adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 9; }
+
+# --- v0.10.1: la pista de girar por video es solo girar; y el botón «Tapar la tina» al terminar ---
+lang es-419
+start
+link "anil://debug?progreso=40&giro=1"; shot pista-giro-1-pista 6
+tap_part "@↻ Girar" && shot pista-giro-2-girado 3
+tap_part "@↻ Girar" && shot pista-giro-3-otro-giro 3
+link "anil://debug?nivel=12&resolver=1"; shot resultado-tapar-la-tina 10
+tap_text "Tapar la tina" && shot tapar-la-tina-portada 4
+link "anil://debug?nivel=12&pasos=0"; sleep 4
+for L in en fr pt; do lang $L; start; link "anil://debug?nivel=12&resolver=1"; shot "resultado-tapar-$L" 10; done
+lang es-419
+
+# --- v0.10.0: el Cuaderno del tintorero a la luz del candil ---
 lang es-419
 start
 link "anil://debug?progreso=12&numeros=1&pantalla=cuaderno"; shot cuaderno-1-arriba 5

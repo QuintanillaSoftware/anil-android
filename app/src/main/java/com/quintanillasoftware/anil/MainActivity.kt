@@ -86,6 +86,7 @@ class MainActivity : ComponentActivity() {
             "acerca" -> { vm.screen = Screen.ABOUT; return }
             "privacidad" -> { vm.screen = Screen.PRIVACY; return }
         }
+        if (data.getQueryParameter("giro") != null) { vm.debugTurnHint(); return }
         val nivel = data.getQueryParameter("nivel")?.toIntOrNull() ?: return
         val pasos = data.getQueryParameter("pasos")?.toIntOrNull() ?: 0
         val resolver = data.getQueryParameter("resolver") != null

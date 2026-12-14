@@ -50,6 +50,8 @@
     <string name="try_again">Try again</string>
     <string name="next_level">Next order</string>
     <string name="home">Home</string>
+    <string name="cover_vat">Cover the vat</string>
+    <string name="cover_vat_desc">Cover the vat and go back to the home screen</string>
     <string name="close_big">Back to the vat</string>
     <string name="sound_on">Sound: on</string>
     <string name="sound_off">Sound: off</string>

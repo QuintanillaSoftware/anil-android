@@ -5,6 +5,11 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.10.1 (una pista por video y «Tapar la tina»)
+
+- **Una pista es un solo movimiento.** Si la pista es girar, la barra dice cuántos giros y el botón late, pero al completar los giros la pista se acaba: ya no muestra después el siguiente paso (teñir, doblar…). Para saber qué sigue hay que pedir otra pista (otro video, cuando ya no quedan gratis). Si la pista era otro movimiento y el jugador gira de más, sigue mostrando ese mismo movimiento, sin adelantar otro.
+- **«Tapar la tina» al terminar un encargo:** tercer botón debajo de «Otra vez» y «Siguiente encargo» para dejar de jugar por ahora; vuelve a la portada con el avance guardado. También aparece si el encargo no salió. En los 4 idiomas.
+
 ## Novedades de la v0.10.0 (el Cuaderno del tintorero a la luz del candil)
 
 - **Cuaderno rediseñado:** de noche, sobre la mesa de tablones del taller, el cuaderno son hojas de papel crudo cosidas con hilo de añil. Arriba se mece un candil de barro con su llama; su luz respira sobre el papel, cae polvo dorado y tres palomillas lo rondan. Tocar un espacio vacío deja caer una gota de añil que se abre en anillos (y una palomilla vuela a verla).
