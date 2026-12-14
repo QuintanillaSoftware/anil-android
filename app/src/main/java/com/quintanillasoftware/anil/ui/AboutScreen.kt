@@ -144,6 +144,10 @@ fun AboutScreen(vm: GameViewModel, ads: AdService, scroll: ScrollState) {
                 BrandLink(Studio.WEB.removePrefix("https://")) { ctx.openUrl(Studio.WEB) }
             }
 
+            // --- Redes del estudio (v0.11.0)
+            Spacer(Modifier.height(18.dp))
+            SocialClothesline(Modifier.fillMaxWidth())
+
             // --- Privacidad
             Section(stringResource(R.string.about_privacy_head))
             Para(stringResource(R.string.about_privacy_1))

@@ -425,4 +425,7 @@
     <string name="set_reset_1">Tout effacer ? Touche encore</string>
     <string name="set_reset_2">Sûr ? C’est définitif. Touche une dernière fois</string>
     <string name="set_reset_done">Progression effacée ✓</string>
+    <!-- v0.11.0: redes del estudio -->
+    <string name="follow_title">Suivez-nous sur l’étendoir</string>
+    <string name="follow_hint">Touchez un tissu pour ouvrir notre TikTok, Instagram, Facebook ou YouTube.</string>
 </resources>

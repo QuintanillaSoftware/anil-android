@@ -33,6 +33,19 @@ tap_part() {
 lang() { adb shell cmd locale set-app-locales $PKG --locales "$1" || true; sleep 3; }
 start() { adb shell am force-stop $PKG; adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 9; }
 
+# --- v0.11.0: redes del estudio en el tendedero (portada y Acerca de) ---
+lang es-419
+start
+link "anil://debug?progreso=12&pantalla=inicio"; sleep 4
+adb shell input swipe $CX $((H * 85 / 100)) $CX $((H * 10 / 100)) 400; sleep 1
+adb shell input swipe $CX $((H * 85 / 100)) $CX $((H * 10 / 100)) 400; shot redes-portada 3
+tap_part "Instagram" && { sleep 0.15; snap redes-portada-sacude; }
+sleep 4; adb shell input keyevent KEYCODE_BACK; sleep 2
+link "anil://debug?pantalla=acerca"; sleep 4
+adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 40 / 100)) 500; shot redes-acerca 3
+for L in en fr pt; do lang $L; start; link "anil://debug?pantalla=acerca"; sleep 4; adb shell input swipe $CX $((H * 80 / 100)) $CX $((H * 40 / 100)) 500; shot "redes-acerca-$L" 3; done
+lang es-419
+
 # --- v0.10.1: la pista de girar por video es solo girar; y el botón «Tapar la tina» al terminar ---
 lang es-419
 start

@@ -425,4 +425,7 @@
     <string name="set_reset_1">Erase everything? Tap again</string>
     <string name="set_reset_2">Sure? It\'s forever. Tap once more</string>
     <string name="set_reset_done">Progress erased ✓</string>
+    <!-- v0.11.0: redes del estudio -->
+    <string name="follow_title">Follow us on the clothesline</string>
+    <string name="follow_hint">Tap a cloth to open our TikTok, Instagram, Facebook or YouTube.</string>
 </resources>

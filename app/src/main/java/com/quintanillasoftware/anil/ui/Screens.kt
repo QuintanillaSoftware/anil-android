@@ -263,6 +263,8 @@ fun HomeScreen(vm: GameViewModel) {
                     }
                     Readable(stringResource(R.string.fact), Workshop.Mist, 14)
                     Readable(stringResource(R.string.studio) + "  ›", Workshop.Text, 13) { vm.screen = Screen.ABOUT }
+                    // v0.11.0: las redes del estudio, colgadas en el tendedero del taller.
+                    SocialClothesline(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xB3131A3A)).padding(vertical = 10.dp, horizontal = 6.dp), clothW = 54.dp)
                 }
             }
         }

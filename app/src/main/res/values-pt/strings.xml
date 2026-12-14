@@ -425,4 +425,7 @@
     <string name="set_reset_1">Apagar tudo? Toque de novo</string>
     <string name="set_reset_2">Certeza? É para sempre. Toque mais uma vez</string>
     <string name="set_reset_done">Progresso apagado ✓</string>
+    <!-- v0.11.0: redes del estudio -->
+    <string name="follow_title">Siga-nos no varal</string>
+    <string name="follow_hint">Toque num pano para abrir o nosso TikTok, Instagram, Facebook ou YouTube.</string>
 </resources>

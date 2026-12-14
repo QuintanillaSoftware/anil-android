@@ -424,4 +424,7 @@
     <string name="set_reset_1">¿Borrar todo? Toca otra vez</string>
     <string name="set_reset_2">¿Seguro? Es para siempre. Toca una vez más</string>
     <string name="set_reset_done">Progreso borrado ✓</string>
+    <!-- v0.11.0: redes del estudio -->
+    <string name="follow_title">Síguenos en el tendedero</string>
+    <string name="follow_hint">Toca una tela para abrir nuestro TikTok, Instagram, Facebook o YouTube.</string>
 </resources>
