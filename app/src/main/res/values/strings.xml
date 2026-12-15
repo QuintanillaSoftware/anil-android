@@ -260,7 +260,7 @@
     <string name="about_web">Website</string>
     <string name="about_privacy_head">Your privacy</string>
     <string name="about_privacy_1">Añil has no accounts and no servers of its own: your progress, stars and settings are stored only on your phone.</string>
-    <string name="about_privacy_2">Rewarded videos are served by Google AdMob and only appear when you ask for them: “Watch a video” for a reward or “▶ Hint” for one more hint. There are no other ads and no usage analytics.</string>
+    <string name="about_privacy_2">Rewarded videos are served by Google AdMob and only appear when you ask for them: “Watch a video” for a reward or “▶ Hint” for one more hint. There are no other ads. To improve the game we use Google Firebase for anonymous play statistics (levels, stars, hints) and crash reports.</string>
     <string name="about_privacy_full">Read the privacy policy</string>
     <string name="about_privacy_web">See the policy on the web</string>
     <string name="about_privacy_options">Ad privacy options</string>
@@ -278,13 +278,13 @@
     <string-array name="credit_who">
         <item>Made for Añil by Quintanilla Software, synthesized and drawn with code.</item>
         <item>Lexend and Inter, SIL Open Font License 1.1.</item>
-        <item>Google Mobile Ads SDK (AdMob) and Google User Messaging Platform for consent.</item>
+        <item>Google Mobile Ads SDK (AdMob) and Google User Messaging Platform for consent; Google Firebase (Analytics and Crashlytics) for statistics and crash reports.</item>
         <item>Jetpack Compose and AndroidX libraries, Apache License 2.0.</item>
         <item>Inspired by jiquilite and the hand-dyeing tradition of El Salvador.</item>
     </string-array>
     <string name="privacy_title">Privacy policy</string>
     <string name="privacy_app">Añil: Fold, tie and dye · %1$s</string>
-    <string name="privacy_updated">Last updated: December 13, 2026</string>
+    <string name="privacy_updated">Last updated: December 15, 2026</string>
     <string name="privacy_contact">For any privacy question, write to us:</string>
     <string-array name="privacy_titles">
         <item>Who we are</item>
@@ -292,7 +292,7 @@
         <item>Data stored only on your phone</item>
         <item>Rewarded videos (Google AdMob)</item>
         <item>Consent</item>
-        <item>No analytics or tracking</item>
+        <item>Game statistics and crash reports (Firebase)</item>
         <item>Permissions</item>
         <item>How to delete your data</item>
         <item>Children</item>
@@ -300,13 +300,13 @@
     </string-array>
     <string-array name="privacy_bodies">
         <item>Añil: Fold, tie and dye (“Añil” or “the game”) is an app by Quintanilla Software, an independent studio based in El Salvador. This policy explains what data the game uses, why, and what choices you have.</item>
-        <item>Añil has no accounts, no sign-up and no servers of its own. We don\'t ask for your name, email, phone number, contacts, location, photos or microphone.\n\nYour progress stays on your phone. The only data that may leave the device is what Google needs to show you a rewarded video when you ask for one.</item>
+        <item>Añil has no accounts, no sign-up and no servers of its own. We don\'t ask for your name, email, phone number, contacts, location, photos or microphone.\n\nYour progress stays on your phone. What leaves the device is what Google needs to show you a rewarded video when you ask for one, and anonymous play statistics and crash reports sent to Google Firebase.</item>
         <item>Your solved levels, moves and stars, the rewards you claimed, your reserve hints, the daily order streak and your settings.\n\nThey are stored in an internal app file. We don\'t send them to any server and we never see them. They may be included in Android\'s automatic backup to your Google account if you have it turned on; Google manages that backup according to your settings.</item>
         <item>Añil only shows rewarded videos, and only when you ask: when you tap “Watch a video” to receive a star reward, or “▶ Hint” to get one more hint after using the level\'s free ones. An ad never appears while you play or without you asking. Google\'s ads component doesn\'t start until you reach your first reward or run out of free hints on a level.\n\nWhen used, the Google Mobile Ads SDK may collect and send to Google: the device\'s advertising ID, the IP address (from which an approximate location is inferred), technical data about the device and app, your interactions with the ad and crash diagnostics of the SDK itself. This data is encrypted in transit and Google handles it under its policy: policies.google.com/privacy and policies.google.com/technologies/partner-sites.\n\nWithout an internet connection no videos load and the game works the same: the reward waits for you.</item>
         <item>If you are in the European Economic Area, the United Kingdom, Switzerland or another region that requires it, the game asks for your consent with Google\'s tool (UMP) before showing personalized ads. You can change your choice at any time with the “Ad privacy options” button in About.\n\nYou can also reset or delete your advertising ID, or opt out of personalized ads, in Android settings (Google → Ads).</item>
-        <item>Añil uses no analytics or tracking tools and never sends your games or results anywhere on its own. If you tap “Share” on the Order of the day, the game makes an image and a text with your result and hands them to the app you choose; they are only sent if you send them.</item>
+        <item>To find out which levels are too hard and fix errors, Añil uses two Google Firebase tools:\n\n• Google Analytics for Firebase: records anonymous play events (level opened, whether it was solved, stars, moves, hints used and whether a rewarded video was watched), the game language and technical data such as device model, Android version, country and an app instance ID. It doesn\'t include your name or anything you write.\n• Firebase Crashlytics: if the game closes unexpectedly, it sends a technical report (where in the code it failed, device model, Android version and the level being played).\n\nGoogle processes this data on our behalf under its terms: firebase.google.com/support/privacy. If you tap “Share” on the Order of the day, the game makes an image and a text with your result and hands them to the app you choose; they are only sent if you send them.</item>
         <item>The game asks for no sensitive permissions. It only uses internet, network state and the advertising ID, which Google\'s component needs for rewarded videos.\n\nIf you turn on the Order of the day reminder in Settings, Android asks your permission to show notifications. The reminder is scheduled on your phone and sends nothing anywhere.</item>
-        <item>Game data stays on your phone while the app is installed. To delete all of it: Android Settings → Apps → Añil → Storage → Clear data, or uninstall the game.\n\nData received by Google is kept according to its policy. If you email us, we use your message only to reply and keep it only as long as needed to handle your case.</item>
+        <item>Game data stays on your phone while the app is installed. To delete all of it: Android Settings → Apps → Añil → Storage → Clear data, or uninstall the game.\n\nFirebase keeps play statistics for up to 14 months and crash reports for up to 90 days. Data received by Google is kept according to its policy. If you email us, we use your message only to reply and keep it only as long as needed to handle your case.</item>
         <item>Añil is a puzzle for everyone, but it is not directed at children under 13 and we don\'t knowingly collect data from children. If you believe a child sent us data by email, write to us and we will delete it.</item>
         <item>You can ask us for access to, correction or deletion of any data you sent us by email, and withdraw your consent to personalized ads at any time from the game or from Android.\n\nIf the way the game uses data changes, we will update this policy and its date, and mention it in the release notes.</item>
     </string-array>

@@ -307,7 +307,7 @@ fun GameScreen(vm: GameViewModel, ads: AdService) {
             while (!ads.rewardedReady() && waited < 10_000) { kotlinx.coroutines.delay(250); waited += 250 }
             if (!ads.rewardedReady()) { videoLoading = false; vm.hintVideoFailed(closedEarly = false); return@launch }
             SoundPlayer.stopAmbient()
-            ads.showRewarded(act) { res ->
+            ads.showRewarded(act, "pista") { res ->
                 videoLoading = false
                 when (res) {
                     AdService.RewardResult.EARNED -> vm.hint(fromVideo = true)

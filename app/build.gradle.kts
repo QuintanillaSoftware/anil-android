@@ -6,6 +6,25 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Firebase (Analytics + Crashlytics): se enciende solo cuando está app/google-services.json
+// (se descarga de la consola de Firebase). Sin ese archivo el juego compila y funciona
+// igual, solo que no manda estadísticas ni informes de cierres.
+val firebaseConfigured = file("google-services.json").exists()
+if (firebaseConfigured) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
+
+// IDs de AdMob. Los APK de prueba (debug) SIEMPRE usan los IDs de prueba de Google,
+// para no tocar nunca los anuncios reales. La versión de Play (release) usa los
+// reales de gradle.properties (admob.*) cuando ya están puestos.
+val testAdmob = mapOf(
+    "appId" to "ca-app-pub-3940256099942544~3347511713",
+    "rewarded" to "ca-app-pub-3940256099942544/5224354917",
+)
+fun realAdmob(key: String): String =
+    (project.findProperty("admob.$key") as String?)?.trim()?.takeIf { it.isNotEmpty() } ?: testAdmob.getValue(key)
+
 android {
     namespace = "com.quintanillasoftware.anil"
     // Compose 1.13 exige compilar con la API 37.1 (igual que Constelia).
@@ -23,7 +42,7 @@ android {
         // En GitHub cada compilación sube el número solo, para instalar ENCIMA del anterior.
         versionCode = System.getenv("VERSION_CODE")?.toIntOrNull()
             ?: System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()?.plus(100) ?: 2
-        versionName = "0.11.0"   // súbelo en cada entrega
+        versionName = "0.12.0"   // súbelo en cada entrega
     }
 
     // Llave de DEPURACIÓN fija (app/debug.keystore): todos los APK de prueba se
@@ -40,8 +59,14 @@ android {
     buildTypes {
         debug {
             signingConfig = signingConfigs.getByName("debug")
+            manifestPlaceholders["admobAppId"] = testAdmob.getValue("appId")
+            buildConfigField("String", "ADMOB_APP_ID", "\"${testAdmob.getValue("appId")}\"")
+            buildConfigField("String", "ADMOB_REWARDED_ID", "\"${testAdmob.getValue("rewarded")}\"")
         }
         release {
+            manifestPlaceholders["admobAppId"] = realAdmob("appId")
+            buildConfigField("String", "ADMOB_APP_ID", "\"${realAdmob("appId")}\"")
+            buildConfigField("String", "ADMOB_REWARDED_ID", "\"${realAdmob("rewarded")}\"")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -79,6 +104,10 @@ dependencies {
     implementation(libs.ump)
     implementation(libs.androidx.core)
     implementation(libs.play.review)
+    // Estadísticas de juego y cierres inesperados (ver Telemetry.kt).
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
     debugImplementation(libs.androidx.ui.tooling)
 
     testImplementation(libs.junit)

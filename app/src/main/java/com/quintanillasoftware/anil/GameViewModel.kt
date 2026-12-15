@@ -26,6 +26,7 @@ import com.quintanillasoftware.anil.core.Tutorial
 import com.quintanillasoftware.anil.core.TieLine
 import com.quintanillasoftware.anil.data.SaveData
 import com.quintanillasoftware.anil.data.SaveStore
+import com.quintanillasoftware.anil.data.Telemetry
 import com.quintanillasoftware.anil.data.DailyReminder
 import java.time.LocalDate
 
@@ -405,12 +406,13 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         if (step == null) return
-        when {
-            fromVideo -> {}
-            hintIntro -> hintIntro = false
-            hintsLeft > 0 -> hintsLeft--
-            else -> { data = data.copy(reserveHints = data.reserveHints - 1); store.save(data) }
+        val origen = when {
+            fromVideo -> "video"
+            hintIntro -> { hintIntro = false; "gratis" }
+            hintsLeft > 0 -> { hintsLeft--; "gratis" }
+            else -> { data = data.copy(reserveHints = data.reserveHints - 1); store.save(data); "reserva" }
         }
+        if (!demo) Telemetry.hint(levelIndex + 1, origen)
         coachStep = step
         if (!demo) { hintUsedHere = true; data = data.copy(hintsUsed = data.hintsUsed + 1) }
         SoundPlayer.play(Sfx.TAP)
@@ -477,6 +479,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         coachStep = if (guided) 0 else null
         hintUsedHere = false
         screen = Screen.GAME
+        if (!demo) Telemetry.levelStart(i + 1)
     }
 
     fun restart() { if (!opening) order?.let { load(levelIndex, it) } }
@@ -641,6 +644,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         if (fresh.isNotEmpty()) store.save(data)
         outcome = Outcome(ok, stars, moves, o.par, mine, before, data.totalStars, fresh)
         opening = false
+        Telemetry.levelEnd(levelIndex + 1, ok, stars, moves, o.par, hintUsedHere)
     }
 
     /** v0.10.1: «Tapar la tina»: deja de jugar por ahora y vuelve a la portada (el avance ya quedó guardado). */

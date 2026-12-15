@@ -16,6 +16,13 @@ import com.quintanillasoftware.anil.ui.AppRoot
 /** La aplicación: guarda un único AdService para toda la vida del proceso. */
 class AnilApp : Application() {
     val ads: AdService by lazy { AdService(this) }
+
+    override fun onCreate() {
+        super.onCreate()
+        // Firebase (si el APK trae google-services.json): estadísticas y cierres inesperados.
+        com.quintanillasoftware.anil.data.Telemetry.init(this)
+        runCatching { com.quintanillasoftware.anil.data.Telemetry.setLanguage(com.quintanillasoftware.anil.data.Language.shown(this)) }
+    }
 }
 
 class MainActivity : ComponentActivity() {

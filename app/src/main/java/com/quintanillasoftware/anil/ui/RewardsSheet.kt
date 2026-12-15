@@ -105,7 +105,7 @@ fun RewardsSheet(vm: GameViewModel, ads: AdService) {
             while (!ads.rewardedReady() && waited < 10_000) { delay(250); waited += 250 }
             if (!ads.rewardedReady()) { loading = false; msg = R.string.reward_no_video; return@launch }
             SoundPlayer.stopAmbient()
-            ads.showRewarded(act) { res ->
+            ads.showRewarded(act, "recompensa") { res ->
                 loading = false
                 when (res) {
                     AdService.RewardResult.EARNED -> vm.claimNextReward()

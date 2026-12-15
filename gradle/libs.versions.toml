@@ -10,6 +10,10 @@ ump = "4.0.0"                 # Aviso de consentimiento (User Messaging Platform
 junit = "4.13.2"
 coreAndroidx = "1.17.0"      # FileProvider (compartir el Encargo del día)
 playReview = "2.0.2"          # Reseña dentro del juego (In-App Review)
+# Firebase (verificadas el 15-dic-2026: BoM 35.3.0 del 9-dic-2026)
+firebaseBom = "35.3.0"        # Analytics + Crashlytics
+googleServices = "4.6.0"      # Lee app/google-services.json
+crashlyticsPlugin = "3.0.8"   # Sube el mapa de R8 para leer los cierres
 
 [libraries]
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
@@ -26,9 +30,14 @@ ads-mobile-sdk = { group = "com.google.android.libraries.ads.mobile.sdk", name =
 ump = { group = "com.google.android.ump", name = "user-messaging-platform", version.ref = "ump" }
 androidx-core = { group = "androidx.core", name = "core", version.ref = "coreAndroidx" }
 play-review = { group = "com.google.android.play", name = "review", version.ref = "playReview" }
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
+firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "crashlyticsPlugin" }
