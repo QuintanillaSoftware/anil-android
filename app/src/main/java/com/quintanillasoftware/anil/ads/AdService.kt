@@ -5,6 +5,8 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.quintanillasoftware.anil.BuildConfig
+import com.quintanillasoftware.anil.data.Telemetry
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
@@ -34,12 +36,11 @@ class AdService(context: Context) {
 
     companion object {
         private const val TAG = "AdService"
-        // ====== IDs DE PRUEBA DE GOOGLE ======
-        // Antes de publicar en Play, reemplázalos por los de la cuenta de AdMob
-        // (y también el de AndroidManifest.xml). Con estos se ven videos de
-        // prueba de Google y no se cobra nada.
-        const val APP_ID = "ca-app-pub-3940256099942544~3347511713"
-        const val REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
+        // IDs de AdMob: vienen de app/build.gradle.kts. En los APK de prueba son
+        // siempre los de prueba de Google; en la versión de Play, los reales
+        // (gradle.properties → admob.appId y admob.rewarded).
+        val APP_ID: String = BuildConfig.ADMOB_APP_ID
+        val REWARDED_ID: String = BuildConfig.ADMOB_REWARDED_ID
     }
 
     enum class RewardResult { EARNED, CLOSED_EARLY, UNAVAILABLE }
@@ -142,13 +143,18 @@ class AdService(context: Context) {
      * Muestra el video con recompensa. La recompensa se entrega solo si AdMob
      * avisa que se vio completo.
      */
-    fun showRewarded(activity: Activity, onResult: (RewardResult) -> Unit) {
+    fun showRewarded(activity: Activity, placement: String, onResult: (RewardResult) -> Unit) {
         val ad = rewarded
-        if (!sdkReady || ad == null) { loadRewarded(); onResult(RewardResult.UNAVAILABLE); return }
+        if (!sdkReady || ad == null) { loadRewarded(); Telemetry.rewarded(placement, "sin_video"); onResult(RewardResult.UNAVAILABLE); return }
         rewarded = null
         var earned = false
         var finished = false
-        fun finish(r: RewardResult) { if (!finished) { finished = true; onResult(r); loadRewarded() } }
+        fun finish(r: RewardResult) {
+            if (finished) return
+            finished = true
+            Telemetry.rewarded(placement, when (r) { RewardResult.EARNED -> "completo"; RewardResult.CLOSED_EARLY -> "cerrado"; RewardResult.UNAVAILABLE -> "sin_video" })
+            onResult(r); loadRewarded()
+        }
         ad.adEventCallback = object : RewardedAdEventCallback {
             override fun onAdDismissedFullScreenContent() {
                 main.post { finish(if (earned) RewardResult.EARNED else RewardResult.CLOSED_EARLY) }

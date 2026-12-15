@@ -5,6 +5,13 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.12.0 (AdMob listo para Play y Firebase)
+
+- **IDs de AdMob en un solo lugar.** Los APK de prueba usan siempre los IDs de prueba de Google (así nunca se tocan los anuncios reales). La versión de Play toma los reales de `gradle.properties`: `admob.appId` y `admob.rewarded`. Si aún no están, sigue con los de prueba.
+- **Firebase Analytics y Crashlytics.** Eventos anónimos de juego: `level_start`, `level_end` (salió o no, estrellas, movidas, par, si usó pistas), `pista` (gratis, reserva o video) y `video_recompensa` (pista o recompensa; completo, cerrado o sin video), más el idioma. Crashlytics manda los cierres inesperados con el nivel que se jugaba.
+- **Se enciende solo con `app/google-services.json`** (se baja de la consola de Firebase). Sin ese archivo el juego compila y funciona igual, sin mandar nada.
+- **Política de privacidad y Acerca de al día** en los 4 idiomas: ya dice que se usan estadísticas anónimas e informes de cierres de Firebase.
+
 ## Novedades de la v0.10.1 (una pista por video y «Tapar la tina»)
 
 - **Una pista es un solo movimiento.** Si la pista es girar, la barra dice cuántos giros y el botón late, pero al completar los giros la pista se acaba: ya no muestra después el siguiente paso (teñir, doblar…). Para saber qué sigue hay que pedir otra pista (otro video, cuando ya no quedan gratis). Si la pista era otro movimiento y el jugador gira de más, sigue mostrando ese mismo movimiento, sin adelantar otro.

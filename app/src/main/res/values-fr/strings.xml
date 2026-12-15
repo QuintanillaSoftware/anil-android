@@ -260,7 +260,7 @@
     <string name="about_web">Site web</string>
     <string name="about_privacy_head">Ta vie privée</string>
     <string name="about_privacy_1">Añil n’a ni comptes ni serveurs propres : ta progression, tes étoiles et tes réglages sont enregistrés uniquement sur ton téléphone.</string>
-    <string name="about_privacy_2">Les vidéos avec récompense sont fournies par Google AdMob et n’apparaissent que lorsque tu les demandes : « Regarde une vidéo » pour une récompense ou « ▶ Indice » pour un indice de plus. Il n’y a pas d’autres publicités ni de statistiques d’utilisation.</string>
+    <string name="about_privacy_2">Les vidéos avec récompense sont fournies par Google AdMob et n’apparaissent que lorsque tu les demandes : « Regarde une vidéo » pour une récompense ou « ▶ Indice » pour un indice de plus. Il n’y a pas d’autres publicités. Pour améliorer le jeu, nous utilisons Google Firebase pour des statistiques de jeu anonymes (niveaux, étoiles, indices) et des rapports de plantage.</string>
     <string name="about_privacy_full">Lire la politique de confidentialité</string>
     <string name="about_privacy_web">Voir la politique sur le web</string>
     <string name="about_privacy_options">Options de confidentialité des annonces</string>
@@ -278,13 +278,13 @@
     <string-array name="credit_who">
         <item>Créés pour Añil par Quintanilla Software, synthétisés et dessinés avec du code.</item>
         <item>Lexend et Inter, SIL Open Font License 1.1.</item>
-        <item>Google Mobile Ads SDK (AdMob) et Google User Messaging Platform pour le consentement.</item>
+        <item>Google Mobile Ads SDK (AdMob) et Google User Messaging Platform pour le consentement ; Google Firebase (Analytics et Crashlytics) pour les statistiques et les rapports de plantage.</item>
         <item>Jetpack Compose et bibliothèques AndroidX, Apache License 2.0.</item>
         <item>Inspiré du jiquilite et de la tradition de teinture à la main du Salvador.</item>
     </string-array>
     <string name="privacy_title">Politique de confidentialité</string>
     <string name="privacy_app">Añil : Plier, nouer et teindre · %1$s</string>
-    <string name="privacy_updated">Dernière mise à jour : 13 décembre 2026</string>
+    <string name="privacy_updated">Dernière mise à jour : 15 décembre 2026</string>
     <string name="privacy_contact">Pour toute question sur la confidentialité, écris-nous :</string>
     <string-array name="privacy_titles">
         <item>Qui sommes-nous</item>
@@ -292,7 +292,7 @@
         <item>Données enregistrées uniquement sur ton téléphone</item>
         <item>Vidéos avec récompense (Google AdMob)</item>
         <item>Consentement</item>
-        <item>Ni statistiques ni suivi</item>
+        <item>Statistiques de jeu et rapports de plantage (Firebase)</item>
         <item>Autorisations</item>
         <item>Comment effacer tes données</item>
         <item>Enfants</item>
@@ -300,13 +300,13 @@
     </string-array>
     <string-array name="privacy_bodies">
         <item>Añil : Plier, nouer et teindre (« Añil » ou « le jeu ») est une application de Quintanilla Software, un studio indépendant basé au Salvador. Cette politique explique quelles données le jeu utilise, pourquoi, et quels choix tu as.</item>
-        <item>Añil n’a ni comptes, ni inscription, ni serveurs propres. Nous ne te demandons ni ton nom, ni ton e-mail, ni ton numéro de téléphone, ni tes contacts, ta position, tes photos ou ton micro.\n\nTa progression reste sur ton téléphone. Les seules données qui peuvent sortir de l’appareil sont celles dont Google a besoin pour te montrer une vidéo avec récompense quand tu en demandes une.</item>
+        <item>Añil n’a ni comptes, ni inscription, ni serveurs à lui. Nous ne te demandons ni ton nom, ni ton e-mail, ni ton téléphone, tes contacts, ta position, tes photos ou ton micro.\n\nTa progression reste sur ton téléphone. Ce qui quitte l’appareil, c’est ce dont Google a besoin pour te montrer une vidéo avec récompense quand tu la demandes, ainsi que des statistiques de jeu anonymes et des rapports de plantage envoyés à Google Firebase.</item>
         <item>Tes niveaux résolus, coups et étoiles, les récompenses réclamées, tes indices de réserve, la série de commandes du jour et tes réglages.\n\nIls sont enregistrés dans un fichier interne de l’application. Nous ne les envoyons à aucun serveur et nous ne les voyons jamais. Ils peuvent être inclus dans la sauvegarde automatique d’Android sur ton compte Google si tu l’as activée ; Google gère cette sauvegarde selon tes réglages.</item>
         <item>Añil n’affiche que des vidéos avec récompense, et seulement quand tu le demandes : quand tu touches « Regarde une vidéo » pour recevoir une récompense d’étoiles, ou « ▶ Indice » pour obtenir un indice de plus après avoir utilisé ceux du niveau. Aucune annonce n’apparaît pendant que tu joues ni sans que tu la demandes. Le composant publicitaire de Google ne démarre pas avant ta première récompense ou avant que tu aies épuisé les indices gratuits d’un niveau.\n\nQuand il est utilisé, le SDK Google Mobile Ads peut collecter et envoyer à Google : l’identifiant publicitaire de l’appareil, l’adresse IP (dont on déduit une position approximative), des données techniques sur l’appareil et l’application, tes interactions avec l’annonce et les diagnostics de plantage du SDK lui-même. Ces données sont chiffrées pendant le transfert et Google les traite selon sa politique : policies.google.com/privacy et policies.google.com/technologies/partner-sites.\n\nSans connexion internet, aucune vidéo ne se charge et le jeu fonctionne pareil : la récompense t’attend.</item>
         <item>Si tu te trouves dans l’Espace économique européen, au Royaume-Uni, en Suisse ou dans une autre région qui l’exige, le jeu te demande ton consentement avec l’outil de Google (UMP) avant d’afficher des annonces personnalisées. Tu peux changer ton choix à tout moment avec le bouton « Options de confidentialité des annonces » dans À propos.\n\nTu peux aussi réinitialiser ou supprimer ton identifiant publicitaire, ou refuser les annonces personnalisées, dans les réglages d’Android (Google → Annonces).</item>
-        <item>Añil n’utilise aucun outil de statistiques ni de suivi et n’envoie jamais tes parties ou tes résultats de lui-même. Si tu touches « Partager » sur la Commande du jour, le jeu prépare une image et un texte avec ton résultat et les confie à l’application que tu choisis ; ils ne partent que si tu les envoies.</item>
+        <item>Pour savoir quels niveaux sont trop difficiles et corriger les erreurs, Añil utilise deux outils de Google Firebase :\n\n• Google Analytics pour Firebase : enregistre des événements de jeu anonymes (niveau ouvert, réussi ou non, étoiles, coups, indices utilisés et si une vidéo avec récompense a été vue), la langue du jeu et des données techniques comme le modèle de l’appareil, la version d’Android, le pays et un identifiant d’installation de l’app. Il n’inclut ni ton nom ni rien de ce que tu écris.\n• Firebase Crashlytics : si le jeu se ferme brusquement, il envoie un rapport technique (où le code a échoué, modèle de l’appareil, version d’Android et niveau en cours).\n\nGoogle traite ces données pour notre compte selon ses conditions : firebase.google.com/support/privacy. Si tu touches « Partager » dans la Commande du jour, le jeu crée une image et un texte avec ton résultat et les transmet à l’app que tu choisis ; ils ne sont envoyés que si tu les envoies.</item>
         <item>Le jeu ne demande aucune autorisation sensible. Il utilise seulement internet, l’état du réseau et l’identifiant publicitaire, dont le composant de Google a besoin pour les vidéos avec récompense.\n\nSi tu actives le rappel de la Commande du jour dans Réglages, Android te demande l’autorisation d’afficher des notifications. Le rappel est programmé sur ton téléphone et n’envoie rien nulle part.</item>
-        <item>Les données du jeu restent sur ton téléphone tant que l’application est installée. Pour tout effacer : Réglages Android → Applications → Añil → Stockage → Effacer les données, ou désinstalle le jeu.\n\nLes données reçues par Google sont conservées selon sa politique. Si tu nous écris par e-mail, nous utilisons ton message uniquement pour te répondre et le gardons seulement le temps nécessaire pour traiter ta demande.</item>
+        <item>Les données du jeu restent sur ton téléphone tant que l’app est installée. Pour tout effacer : Paramètres Android → Applications → Añil → Stockage → Effacer les données, ou désinstalle le jeu.\n\nFirebase conserve les statistiques de jeu jusqu’à 14 mois et les rapports de plantage jusqu’à 90 jours. Les données reçues par Google sont conservées selon sa politique. Si tu nous écris par e-mail, nous utilisons ton message uniquement pour te répondre et le gardons seulement le temps nécessaire.</item>
         <item>Añil est un puzzle pour tous, mais il ne s’adresse pas aux enfants de moins de 13 ans et nous ne collectons pas sciemment de données d’enfants. Si tu penses qu’un enfant nous a envoyé des données par e-mail, écris-nous et nous les supprimerons.</item>
         <item>Tu peux nous demander l’accès, la correction ou la suppression de toute donnée que tu nous as envoyée par e-mail, et retirer ton consentement aux annonces personnalisées à tout moment depuis le jeu ou depuis Android.\n\nSi la façon dont le jeu utilise les données change, nous mettrons à jour cette politique et sa date, et nous le signalerons dans les notes de version.</item>
     </string-array>

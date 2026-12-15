@@ -259,7 +259,7 @@
     <string name="about_web">Sitio web</string>
     <string name="about_privacy_head">Tu privacidad</string>
     <string name="about_privacy_1">Añil no tiene cuentas ni servidores propios: tu progreso, tus estrellas y tus ajustes se guardan solo en tu teléfono.</string>
-    <string name="about_privacy_2">Los videos con recompensa los sirve Google AdMob y solo aparecen cuando tú los pides: «Mira un video» para una recompensa o «▶ Pista» para una pista más. No hay otros anuncios ni estadísticas de uso.</string>
+    <string name="about_privacy_2">Los videos con recompensa los sirve Google AdMob y solo aparecen cuando tú los pides: «Mira un video» para una recompensa o «▶ Pista» para una pista más. No hay otros anuncios. Para mejorar el juego usamos Google Firebase con estadísticas de juego anónimas (niveles, estrellas, pistas) e informes de cierres inesperados.</string>
     <string name="about_privacy_full">Leer la política de privacidad</string>
     <string name="about_privacy_web">Ver la política en la web</string>
     <string name="about_privacy_options">Opciones de privacidad de anuncios</string>
@@ -277,13 +277,13 @@
     <string-array name="credit_who">
         <item>Creados para Añil por Quintanilla Software, sintetizados y dibujados con código.</item>
         <item>Lexend e Inter, licencia SIL Open Font License 1.1.</item>
-        <item>Google Mobile Ads SDK (AdMob) y Google User Messaging Platform para el consentimiento.</item>
+        <item>Google Mobile Ads SDK (AdMob) y Google User Messaging Platform para el consentimiento; Google Firebase (Analytics y Crashlytics) para estadísticas e informes de cierres.</item>
         <item>Jetpack Compose y bibliotecas de AndroidX, licencia Apache 2.0.</item>
         <item>Inspirado en el jiquilite y en el teñido artesanal de El Salvador.</item>
     </string-array>
     <string name="privacy_title">Política de privacidad</string>
     <string name="privacy_app">Añil: Doblar, amarrar y teñir · %1$s</string>
-    <string name="privacy_updated">Última actualización: 13 de diciembre de 2026</string>
+    <string name="privacy_updated">Última actualización: 15 de diciembre de 2026</string>
     <string name="privacy_contact">Para cualquier pregunta sobre privacidad, escríbenos:</string>
     <string-array name="privacy_titles">
         <item>Quiénes somos</item>
@@ -291,7 +291,7 @@
         <item>Datos que se guardan solo en tu teléfono</item>
         <item>Videos con recompensa (Google AdMob)</item>
         <item>Consentimiento</item>
-        <item>Sin estadísticas ni rastreo</item>
+        <item>Estadísticas de juego e informes de cierres (Firebase)</item>
         <item>Permisos</item>
         <item>Cómo borrar tus datos</item>
         <item>Niñas, niños y adolescentes</item>
@@ -299,13 +299,13 @@
     </string-array>
     <string-array name="privacy_bodies">
         <item>Añil: Doblar, amarrar y teñir («Añil» o «el juego») es una aplicación de Quintanilla Software, estudio independiente con sede en El Salvador. Esta política explica qué datos usa el juego, para qué y qué opciones tienes.</item>
-        <item>Añil no tiene cuentas, ni registro, ni servidores propios. No pedimos tu nombre, tu correo, tu teléfono, tus contactos, tu ubicación, tus fotos ni tu micrófono.\n\nTu progreso se queda en tu teléfono. Lo único que puede salir del dispositivo son los datos que Google necesita para mostrarte un video con recompensa cuando tú lo pides.</item>
+        <item>Añil no tiene cuentas, ni registro, ni servidores propios. No te pedimos nombre, correo, teléfono, contactos, ubicación, fotos ni micrófono.\n\nTu avance se queda en tu teléfono. Lo que sale del aparato es lo que Google necesita para mostrarte un video con recompensa cuando lo pides, y estadísticas de juego anónimas e informes de cierres que van a Google Firebase.</item>
         <item>Tus niveles resueltos, movimientos y estrellas, las recompensas que reclamaste, tus pistas de reserva, la racha del encargo del día y tus ajustes.\n\nSe guardan en un archivo interno de la app. No los enviamos a ningún servidor ni los vemos. Pueden entrar en la copia de seguridad automática de Android de tu cuenta de Google si la tienes activada; esa copia la gestiona Google según tu configuración.</item>
         <item>Añil solo muestra videos con recompensa, y solo cuando tú lo pides: al tocar «Mira un video» para recibir una recompensa de estrellas, o «▶ Pista» para recibir una pista más cuando ya usaste las gratis del nivel. Nunca aparece un anuncio mientras juegas ni sin que lo pidas. El componente de anuncios de Google no se inicia hasta que alcanzas tu primera recompensa o se te acaban las pistas gratis de un nivel.\n\nCuando se usa, el SDK de Google Mobile Ads puede recoger y enviar a Google: el identificador de publicidad del dispositivo, la dirección IP (de la que se deduce una ubicación aproximada), datos técnicos del dispositivo y de la app, tus interacciones con el anuncio y diagnósticos de fallos del propio SDK. Estos datos viajan cifrados y Google los trata conforme a su política: policies.google.com/privacy y policies.google.com/technologies/partner-sites.\n\nSin conexión a internet no se cargan videos y el juego funciona igual: la recompensa te espera.</item>
         <item>Si estás en el Espacio Económico Europeo, el Reino Unido, Suiza u otra región que lo exija, el juego te pide tu consentimiento con la herramienta de Google (UMP) antes de mostrar anuncios personalizados. Puedes cambiar tu elección cuando quieras con el botón «Opciones de privacidad de anuncios» en Acerca de.\n\nTambién puedes restablecer o eliminar tu identificador de publicidad, o pedir que no se use para anuncios personalizados, en los ajustes de Android (Google → Anuncios).</item>
-        <item>Añil no usa herramientas de analítica ni de seguimiento, y nunca envía tus partidas ni tus resultados por su cuenta. Si tocas «Compartir» en el Encargo del día, el juego prepara una imagen y un texto con tu resultado y los entrega a la app que tú elijas; solo se envían si tú los mandas.</item>
+        <item>Para saber qué niveles cuestan demasiado y arreglar errores, Añil usa dos herramientas de Google Firebase:\n\n• Google Analytics para Firebase: anota eventos de juego anónimos (nivel abierto, si salió, estrellas, movidas, pistas usadas y si se vio un video con recompensa), el idioma del juego y datos técnicos como el modelo del teléfono, la versión de Android, el país y un identificador de instalación de la app. No incluye tu nombre ni nada que escribas.\n• Firebase Crashlytics: si el juego se cierra de golpe, manda un informe técnico (en qué parte del código falló, modelo del teléfono, versión de Android y el nivel que se jugaba).\n\nGoogle trata estos datos por encargo nuestro y según sus condiciones: firebase.google.com/support/privacy. Si tocas «Compartir» en el Encargo del día, el juego arma una imagen y un texto con tu resultado y se los pasa a la app que elijas; solo se envían si tú los mandas.</item>
         <item>El juego no pide permisos sensibles. Solo usa internet, el estado de la red y el identificador de publicidad, que necesita el componente de Google para los videos con recompensa.\n\nSi enciendes el Aviso del Encargo del día en Ajustes, Android te pide permiso para mostrar notificaciones. El aviso se programa en tu teléfono y no envía nada a ningún lado.</item>
-        <item>Los datos del juego se guardan en tu teléfono mientras tengas la app instalada. Para borrarlos todos: Ajustes de Android → Aplicaciones → Añil → Almacenamiento → Borrar datos, o desinstala el juego.\n\nLos datos que recibe Google se conservan según su política. Si nos escribes por correo, usamos tu mensaje solo para responderte y lo conservamos el tiempo necesario para atender tu caso.</item>
+        <item>Los datos del juego se quedan en tu teléfono mientras la app esté instalada. Para borrarlos todos: Ajustes de Android → Apps → Añil → Almacenamiento → Borrar datos, o desinstala el juego.\n\nFirebase guarda las estadísticas de juego hasta 14 meses y los informes de cierres hasta 90 días. Los datos que recibe Google se guardan según su política. Si nos escribes por correo, usamos tu mensaje solo para responderte y lo guardamos solo el tiempo necesario para atender tu caso.</item>
         <item>Añil es un puzzle para todo público, pero no está dirigido a menores de 13 años y no recogemos a sabiendas datos de menores. Si crees que un menor nos envió datos por correo, escríbenos y los eliminaremos.</item>
         <item>Puedes pedirnos información, corrección o eliminación de cualquier dato que nos hayas enviado por correo, y retirar tu consentimiento de anuncios personalizados en cualquier momento desde el juego o desde Android.\n\nSi cambia la forma en que el juego usa los datos, actualizaremos esta política y su fecha, y lo diremos en las novedades de la versión.</item>
     </string-array>
