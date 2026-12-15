@@ -10,8 +10,8 @@ ump = "4.0.0"                 # Aviso de consentimiento (User Messaging Platform
 junit = "4.13.2"
 coreAndroidx = "1.17.0"      # FileProvider (compartir el Encargo del día)
 playReview = "2.0.2"          # Reseña dentro del juego (In-App Review)
-# Firebase (verificadas el 15-dic-2026: BoM 35.3.0 del 9-dic-2026)
-firebaseBom = "35.3.0"        # Analytics + Crashlytics
+# Firebase (15-dic-2026). La última BoM es 35.3.0, pero exige Kotlin 2.4.
+firebaseBom = "34.19.0"       # Analytics + Crashlytics. NO subir a 35.x mientras Kotlin sea 2.2 (35.x viene compilada con Kotlin 2.4)
 googleServices = "4.6.0"      # Lee app/google-services.json
 crashlyticsPlugin = "3.0.8"   # Sube el mapa de R8 para leer los cierres
 
