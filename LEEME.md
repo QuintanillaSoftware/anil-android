@@ -5,6 +5,10 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.12.1 (Firebase encendido)
+
+- Llega `app/google-services.json` del proyecto de Firebase **quintanilla-software**: desde esta versión el juego manda las estadísticas anónimas y los informes de cierres. Este archivo no es secreto (sus datos van dentro de cada APK), por eso está en el repositorio.
+
 ## Novedades de la v0.12.0 (AdMob listo para Play y Firebase)
 
 - **IDs de AdMob en un solo lugar.** Los APK de prueba usan siempre los IDs de prueba de Google (así nunca se tocan los anuncios reales). La versión de Play toma los reales de `gradle.properties`: `admob.appId` y `admob.rewarded`. Si aún no están, sigue con los de prueba.
