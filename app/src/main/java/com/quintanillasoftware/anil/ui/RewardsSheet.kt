@@ -57,7 +57,6 @@ import com.quintanillasoftware.anil.ads.AdService
 import com.quintanillasoftware.anil.audio.SoundPlayer
 import com.quintanillasoftware.anil.core.Rewards
 import com.quintanillasoftware.anil.nowMs
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.sin
 
@@ -101,16 +100,15 @@ fun RewardsSheet(vm: GameViewModel, ads: AdService) {
         loading = true; msg = null
         ads.prepare(act, allowConsentForm = true, mutedAds = !d.sound)
         scope.launch {
-            var waited = 0
-            while (!ads.rewardedReady() && waited < 10_000) { delay(250); waited += 250 }
-            if (!ads.rewardedReady()) { loading = false; msg = R.string.reward_no_video; return@launch }
+            // Sin video disponible, la recompensa va por nuestra cuenta (v0.12.2).
+            if (!ads.awaitRewarded()) { loading = false; vm.claimNextReward(); msg = R.string.reward_no_video; return@launch }
             SoundPlayer.stopAmbient()
             ads.showRewarded(act, "recompensa") { res ->
                 loading = false
                 when (res) {
                     AdService.RewardResult.EARNED -> vm.claimNextReward()
                     AdService.RewardResult.CLOSED_EARLY -> msg = R.string.reward_closed
-                    AdService.RewardResult.UNAVAILABLE -> msg = R.string.reward_no_video
+                    AdService.RewardResult.UNAVAILABLE -> { vm.claimNextReward(); msg = R.string.reward_no_video }
                 }
                 if (vm.data.sound) SoundPlayer.startAmbient()
             }

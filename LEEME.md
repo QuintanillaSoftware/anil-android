@@ -5,6 +5,13 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.12.2 (recompensas aunque no haya video)
+
+- **Pistas y recompensas de estrellas.** Si AdMob no tiene video, no hay internet o el video no se puede mostrar, el juego da la pista o la recompensa igual, gratis y sin límite. Antes esperaba hasta 10 segundos y no daba nada.
+- **Menos espera:** deja de esperar en cuanto AdMob dice que no hay video, y como máximo 5 segundos.
+- Si el jugador cierra antes del final un video que sí se mostró, sigue sin recibirla.
+- **Prueba en el emulador** (`.github/scripts/sinvideo.sh`): sin internet, pide una pista por video y una recompensa, y comprueba que llegan.
+
 ## Novedades de la v0.12.1 (Firebase encendido)
 
 - Llega `app/google-services.json` del proyecto de Firebase **quintanilla-software**: desde esta versión el juego manda las estadísticas anónimas y los informes de cierres. Este archivo no es secreto (sus datos van dentro de cada APK), por eso está en el repositorio.

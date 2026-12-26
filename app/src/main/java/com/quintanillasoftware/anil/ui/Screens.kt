@@ -303,16 +303,14 @@ fun GameScreen(vm: GameViewModel, ads: AdService) {
         videoLoading = true
         ads.prepare(act, allowConsentForm = true, mutedAds = !vm.data.sound)
         scope.launch {
-            var waited = 0
-            while (!ads.rewardedReady() && waited < 10_000) { kotlinx.coroutines.delay(250); waited += 250 }
-            if (!ads.rewardedReady()) { videoLoading = false; vm.hintVideoFailed(closedEarly = false); return@launch }
+            if (!ads.awaitRewarded()) { videoLoading = false; vm.hintWithoutVideo(); return@launch }
             SoundPlayer.stopAmbient()
             ads.showRewarded(act, "pista") { res ->
                 videoLoading = false
                 when (res) {
                     AdService.RewardResult.EARNED -> vm.hint(fromVideo = true)
-                    AdService.RewardResult.CLOSED_EARLY -> vm.hintVideoFailed(closedEarly = true)
-                    AdService.RewardResult.UNAVAILABLE -> vm.hintVideoFailed(closedEarly = false)
+                    AdService.RewardResult.CLOSED_EARLY -> vm.hintVideoClosed()
+                    AdService.RewardResult.UNAVAILABLE -> vm.hintWithoutVideo()
                 }
                 if (vm.data.sound) SoundPlayer.startAmbient()
             }

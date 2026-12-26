@@ -287,7 +287,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     val rewardsReady: Int get() = (Rewards.reached(data.totalStars) - data.rewardsClaimed).coerceAtLeast(0)
     val decor: Set<Int> get() = Rewards.decorOwned(data.rewardsClaimed)
 
-    /** El jugador vio el video completo: recibe la siguiente recompensa. */
+    /** El jugador vio el video completo (o no había video): recibe la siguiente recompensa. */
     fun claimNextReward() {
         if (rewardsReady <= 0) return
         val i = data.rewardsClaimed
@@ -385,13 +385,14 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * Usa una pista: muestra con animación el siguiente movimiento del maestro.
      * Primero las 2 gratis del nivel, luego las de reserva; después, una por video
-     * ([fromVideo] = true cuando AdMob avisó que el video se vio completo).
+     * ([fromVideo] = true cuando AdMob avisó que el video se vio completo;
+     * [noVideo] = true cuando no había video y la pista va gratis).
      */
-    fun hint(fromVideo: Boolean = false) {
+    fun hint(fromVideo: Boolean = false, noVideo: Boolean = false) {
         if (busy || outcome != null) return
         // Si la pista ya se está mostrando, no se gasta otra.
         if (hintShowing) { SoundPlayer.play(Sfx.TAP); return }
-        if (!fromVideo && hintNeedsVideo) return
+        if (!fromVideo && !noVideo && hintNeedsVideo) return
         var step = stepOf(cloth)
         if (step == null) {
             // Te desviaste: vuelve al último estado que sí iba por el camino del maestro.
@@ -408,6 +409,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         if (step == null) return
         val origen = when {
             fromVideo -> "video"
+            noVideo -> "sin_video"
             hintIntro -> { hintIntro = false; "gratis" }
             hintsLeft > 0 -> { hintsLeft--; "gratis" }
             else -> { data = data.copy(reserveHints = data.reserveHints - 1); store.save(data); "reserva" }
@@ -418,9 +420,14 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         SoundPlayer.play(Sfx.TAP)
     }
 
-    /** Pista por video: avisa en la barra si el video no se pudo ver completo. */
-    fun hintVideoFailed(closedEarly: Boolean) {
-        nudge = (if (closedEarly) R.string.hint_video_closed else R.string.hint_video_none) to nowMs()
+    /** Pista por video: avisa en la barra si el jugador cerró el video antes del final. */
+    fun hintVideoClosed() { nudge = R.string.hint_video_closed to nowMs() }
+
+    /** No había video (sin internet o sin anuncio): la pista se da igual, gratis (v0.12.2). */
+    fun hintWithoutVideo() {
+        if (busy || outcome != null) return
+        nudge = R.string.hint_video_none to nowMs()
+        hint(noVideo = true)
     }
 
     /**
