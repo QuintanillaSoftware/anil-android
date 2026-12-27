@@ -101,12 +101,14 @@ object WorkshopNotices {
         val token = NoticeClock.token(NoticeClock.dayKey(c), slot)
         val tooSoon = now - p.getLong("lastShown", 0L) in 0 until NoticeClock.MIN_GAP_MIN * 60_000L
         if (slot >= 0 && token != p.getInt("lastToken", 0) && !tooSoon) {
+            // El siguiente queda programado antes de mostrar este: si Android cierra la app a medias, la cadena sigue.
+            p.edit().putInt("lastToken", token).commit()
+            schedule(ctx, true)
             // Con el juego en pantalla no hace falta invitar a jugar: ese aviso se salta.
             if (!MainActivity.visible && canNotify(ctx)) {
                 show(ctx, slot, d)
                 p.edit().putLong("lastShown", now).commit()
             }
-            p.edit().putInt("lastToken", token).commit()
         }
         schedule(ctx, true)
     }
