@@ -19,6 +19,17 @@ tap() {
   echo "AVISOS: no encontré '$1'"; dump | grep -o 'text="[^"]\+"' | head -20; return 1
 }
 
+# Todo lo que hace falta para saber por qué un aviso no sonó.
+diagnostico() {
+  adb logcat -d -s AnilAvisos | tail
+  adb shell date; adb shell dumpsys alarm | grep -A4 NoticeReceiver | head -30
+  pid=$(adb shell pidof $PKG); echo "proceso: ${pid:-ninguno}"
+  adb shell dumpsys activity broadcasts | grep -B3 -A12 NoticeReceiver | head -80
+  # Qué está haciendo cada hilo de la app.
+  [ -n "$pid" ] && { adb shell kill -3 $pid; sleep 4; adb shell 'cat $(ls -t /data/anr/trace* | head -1)' | grep -A25 -E '^"(main|Thread-)' | head -160; }
+  adb logcat -d | grep -E "$PKG|AndroidRuntime|ANR in|am_proc| ${pid:-xxxxx} " | tail -80
+}
+
 adb root >/dev/null; adb wait-for-device; sleep 3
 # Pantalla de un teléfono común (la del emulador es diminuta).
 adb shell wm size 1080x2340; adb shell wm density 420; sleep 2
@@ -60,7 +71,7 @@ for k in 1 2 3 4 5 6; do
     [ -n "$at" ] && [ "$at" -ge "$next" ] && break
     shown=""; sleep 2
   done
-  [ -n "$shown" ] || { echo "AVISOS: el n.º $k no sonó (tocaba $next)"; adb logcat -d -s AnilAvisos | tail; adb shell dumpsys alarm | grep -A4 NoticeReceiver | head -30; exit 1; }
+  [ -n "$shown" ] || { echo "AVISOS: el n.º $k no sonó (tocaba $next)"; diagnostico; exit 1; }
   adb shell dumpsys notification --noredact | grep -q "pkg=$PKG" || { echo "AVISOS: el n.º $k no quedó en la barra"; exit 1; }
   hm=$(TZ=America/El_Salvador date -d "@$(( at / 1000 ))" +%H%M); min=$(( 10#${hm:0:2} * 60 + 10#${hm:2:2} ))
   if ! { [ $min -ge 360 ] && [ $min -le 660 ]; } && ! { [ $min -ge 720 ] && [ $min -le 1260 ]; }; then echo "AVISOS: el n.º $k salió fuera de franja ($hm)"; exit 1; fi
