@@ -116,6 +116,38 @@ fun AppRoot(vm: GameViewModel, ads: AdService) {
             Screen.NOTEBOOK -> NotebookScreen(vm)
         }
         if (vm.showRewards || vm.justClaimed != null) RewardsSheet(vm, ads)
+        if (vm.screen == Screen.HOME && vm.offerNotices) NoticesOffer(vm)
+    }
+}
+
+/** v0.13.0: la portada ofrece una vez los avisos del taller y, si hace falta, pide el permiso de Android. */
+@Composable
+private fun NoticesOffer(vm: GameViewModel) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val ask = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+    ) { ok -> vm.setNotices(ok) }
+    BackHandler { vm.setNotices(false) }
+    Box(
+        Modifier.fillMaxSize().background(Color(0xE60A0E22))
+            .clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier.padding(20.dp).widthIn(max = 420.dp).clip(RoundedCornerShape(20.dp)).background(Workshop.Surface)
+                .border(1.5.dp, Workshop.Line, RoundedCornerShape(20.dp)).verticalScroll(rememberScrollState()).padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Image(painterResource(R.drawable.logo_anil), contentDescription = null, modifier = Modifier.size(72.dp).clip(RoundedCornerShape(16.dp)))
+            Text(stringResource(R.string.offer_title), style = MaterialTheme.typography.titleLarge, color = Workshop.Text, textAlign = TextAlign.Center)
+            Text(stringResource(R.string.offer_text), color = Workshop.Mist, fontSize = 15.sp, textAlign = TextAlign.Center)
+            Pill(stringResource(R.string.offer_yes), Modifier.fillMaxWidth(), primary = true) {
+                if (com.quintanillasoftware.anil.data.DailyReminder.needsPermission(ctx)) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                else vm.setNotices(true)
+            }
+            Pill(stringResource(R.string.offer_no), Modifier.fillMaxWidth(), solid = true) { vm.setNotices(false) }
+        }
     }
 }
 

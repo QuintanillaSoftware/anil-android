@@ -5,6 +5,15 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.13.0 (avisos del taller)
+
+- **Hasta 3 notificaciones temáticas al día**, a horas sorpresa: una entre 6 y 11 a. m., una entre 12 y 6 p. m. y una entre 6 y 9 p. m., siempre con 4 horas o más entre una y otra. Cada teléfono tiene sus propias horas.
+- **Todas distintas:** encargos curiosos de los clientes, historias reales del añil, técnicas de amarrado del mundo, la hora en las ciudades del azul, adivinanzas, refranes, el Michi, fechas señaladas, el día, el mes, la Luna y el avance del jugador. Una prueba recorre un año entero (1.095 avisos) sin que se repita ninguno, en los 4 idiomas.
+- El icono grande es cada vez una **tela teñida distinta** (o el Michi). Al tocar el aviso se abre el Encargo del día.
+- **Permiso:** la portada los ofrece una sola vez, al ganar el primer nivel. Se apagan en Ajustes. Con ellos encendidos, el Aviso del Encargo del día no suena.
+- Sin servidores: horas en `core/notify/Notices.kt`, textos en `NoticeTexts.kt` y `NoticeCraft.kt`, alarmas en `data/WorkshopNotices.kt`.
+- **Prueba en el emulador** (`.github/scripts/avisos.sh`): 6 avisos reales seguidos en dos días simulados. Capturas en la rama `avisos-pruebas`.
+
 ## Novedades de la v0.12.2 (recompensas aunque no haya video)
 
 - **Pistas y recompensas de estrellas.** Si AdMob no tiene video, no hay internet o el video no se puede mostrar, el juego da la pista o la recompensa igual, gratis y sin límite. Antes esperaba hasta 10 segundos y no daba nada.

@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- v0.9.0: aviso diario del Encargo del día (solo si el jugador lo enciende en Ajustes). -->
+    <!-- Avisos del taller (v0.13.0) y del Encargo del día. En Android 13+ el juego pide el permiso. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -41,8 +41,11 @@
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+        <receiver android:name=".data.NoticeReceiver" android:exported="false" />
 
         <activity
             android:name=".MainActivity"

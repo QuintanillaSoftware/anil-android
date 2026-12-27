@@ -27,7 +27,7 @@ import com.quintanillasoftware.anil.core.TieLine
 import com.quintanillasoftware.anil.data.SaveData
 import com.quintanillasoftware.anil.data.SaveStore
 import com.quintanillasoftware.anil.data.Telemetry
-import com.quintanillasoftware.anil.data.DailyReminder
+import com.quintanillasoftware.anil.data.Alerts
 import java.time.LocalDate
 
 enum class Screen { INTRO, HOME, LEVELS, GAME, TUTORIAL, GUIDE, ABOUT, PRIVACY, SETTINGS, NOTEBOOK }
@@ -68,8 +68,8 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         applyPrefs()
-        // v0.9.0: vuelve a programar el aviso diario (por si cambió la hora del teléfono).
-        runCatching { DailyReminder.schedule(app, data) }
+        // Vuelve a programar los avisos (por si cambió la hora del teléfono).
+        Alerts.schedule(app, data)
     }
 
     // ---------------------------------------------------------- Ajustes (v0.7.0)
@@ -119,8 +119,14 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /** Al soltar el deslizador de efectos suena una muestra con el volumen nuevo. */
     fun sfxSample() { if (data.sound && data.sfx) SoundPlayer.play(Sfx.TAP) }
 
-    fun setRemind(on: Boolean) { setPrefs(data.copy(remind = on)); DailyReminder.schedule(getApplication<Application>(), data) }
-    fun setRemindHour(h: Int) { setPrefs(data.copy(remindHour = h)); DailyReminder.schedule(getApplication<Application>(), data) }
+    fun setRemind(on: Boolean) { setPrefs(data.copy(remind = on)); Alerts.schedule(getApplication<Application>(), data) }
+    fun setRemindHour(h: Int) { setPrefs(data.copy(remindHour = h)); Alerts.schedule(getApplication<Application>(), data) }
+    /** v0.13.0: avisos del taller. Encenderlos o apagarlos también cuenta como respuesta a la oferta de la portada. */
+    fun setNotices(on: Boolean) { setPrefs(data.copy(notices = on, noticesAsked = true)); Alerts.schedule(getApplication<Application>(), data) }
+    /** La portada los ofrece una vez, cuando ya se ganó el primer nivel. */
+    val offerNotices: Boolean get() = !data.noticesAsked && data.nextLevel > 0 && !showRewards && justClaimed == null
+    /** Solo para las pruebas de la CI: con false, la portada vuelve a ofrecerlos. */
+    fun debugNoticesAsked(asked: Boolean) = setPrefs(data.copy(noticesAsked = asked))
     fun setLeftHanded(on: Boolean) = setPrefs(data.copy(leftHanded = on))
     fun setKeepAwake(on: Boolean) = setPrefs(data.copy(keepAwake = on))
     fun setFastVat(on: Boolean) = setPrefs(data.copy(fastVat = on))
@@ -144,6 +150,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
                 highContrast = d.highContrast, reviewAsked = d.reviewAsked,
                 musicVol = d.musicVol, sfxVol = d.sfxVol, remind = d.remind, remindHour = d.remindHour,
                 leftHanded = d.leftHanded, keepAwake = d.keepAwake, fastVat = d.fastVat,
+                notices = d.notices, noticesAsked = d.noticesAsked,
             ),
         )
     }

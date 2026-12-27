@@ -20,7 +20,8 @@ import java.time.ZoneId
  * v0.9.0: aviso diario del Encargo del día. Viene apagado; se enciende en Ajustes.
  *
  * Una alarma no exacta (no pide el permiso de alarmas exactas) suena cerca de la
- * hora elegida. Si ese día ya se resolvió el encargo, no avisa. Se vuelve a
+ * hora elegida. Desde la v0.13.0 solo suena si los avisos del taller ([WorkshopNotices])
+ * están apagados. Si ese día ya se resolvió el encargo, no avisa. Se vuelve a
  * programar al abrir el juego, al reiniciar el teléfono y después de cada aviso.
  */
 object DailyReminder {
@@ -31,7 +32,7 @@ object DailyReminder {
         val am = ctx.getSystemService(AlarmManager::class.java) ?: return
         val pi = pending(ctx)
         am.cancel(pi)
-        if (!d.remind) return
+        if (!d.remind || d.notices) return // los avisos del taller ya lo cuentan
         val now = LocalDateTime.now()
         var at = now.toLocalDate().atTime(d.remindHour, 0)
         if (!at.isAfter(now)) at = at.plusDays(1)
@@ -64,7 +65,7 @@ object DailyReminder {
         )
         @Suppress("DEPRECATION")
         val b = if (Build.VERSION.SDK_INT >= 26) android.app.Notification.Builder(ctx, CHANNEL) else android.app.Notification.Builder(ctx)
-        val n = b.setSmallIcon(R.drawable.ic_launcher_monochrome)
+        val n = b.setSmallIcon(R.drawable.ic_stat_michi)
             .setContentTitle(ctx.getString(R.string.remind_title))
             .setContentText(ctx.getString(R.string.remind_text))
             .setContentIntent(open)
@@ -76,13 +77,15 @@ object DailyReminder {
     fun today(): Int = LocalDate.now().let { it.year * 10000 + it.monthValue * 100 + it.dayOfMonth }
 }
 
-/** Suena la alarma (o se reinició el teléfono): avisa si hace falta y programa la siguiente. */
+/**
+ * Suena la alarma: avisa si hace falta y programa la siguiente. También llega aquí cuando se
+ * reinicia el teléfono, se actualiza el juego o cambia la zona horaria: solo se vuelve a programar todo.
+ */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val d = SaveStore(ctx).load()
-        if (!d.remind) return
-        val boot = intent.action == Intent.ACTION_BOOT_COMPLETED
-        if (!boot && d.lastDaily != DailyReminder.today()) DailyReminder.notifyNow(ctx)
-        DailyReminder.schedule(ctx, d)
+        val alarm = intent.action == null
+        if (alarm && d.remind && !d.notices && d.lastDaily != DailyReminder.today()) DailyReminder.notifyNow(ctx)
+        Alerts.schedule(ctx, d)
     }
 }
