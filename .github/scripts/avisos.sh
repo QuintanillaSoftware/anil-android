@@ -81,4 +81,19 @@ for k in 1 2 3 4 5 6; do
   sleep 3
 done
 adb shell cmd statusbar expand-notifications; sleep 3; shot 44-aviso-real
+adb shell cmd statusbar collapse
+
+# Una vez, el primer aviso después de abrir y cerrar el juego no sonó: se repite ese caso con la app recién instalada.
+for k in $(seq 1 10); do
+  adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null; adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
+  adb logcat -c
+  link "progreso=5&pantalla=inicio"; sleep 5; adb shell input keyevent 3; sleep 2
+  next=$(adb logcat -d -s AnilAvisos | grep -o 'proximo=[0-9]*' | tail -1 | cut -d= -f2)
+  [ -n "$next" ] || { echo "AVISOS: no hay ninguno programado (vuelta $k)"; exit 1; }
+  adb shell cmd alarm set-time $(( next + 585000 )) >/dev/null
+  shown=""
+  for _ in $(seq 1 20); do shown=$(adb logcat -d -s AnilAvisos | grep -o 'mostrado=.*' | tail -1); [ -n "$shown" ] && break; sleep 2; done
+  [ -n "$shown" ] || { echo "AVISOS: el primero no sonó (vuelta $k, tocaba $next)"; diagnostico; exit 1; }
+  echo "AVISOS: primer aviso bien, vuelta $k, ${shown#* }"
+done
 echo "AVISOS: bien, 6 avisos seguidos en su horario"
