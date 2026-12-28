@@ -26,6 +26,14 @@ class NoticesTest {
         hourText = { t, z -> Calendar.getInstance(z).apply { timeInMillis = t }.get(Calendar.HOUR_OF_DAY).toString() + ":00" },
     )
 
+    /** Android puede entregar la alarma justo al final de su margen: aun así debe caer dentro de la franja. */
+    @Test fun lateAlarmStillFitsItsSlot() {
+        for (seed in 0L until 300L) for (day in 20270101..20270131) {
+            val p = NoticeClock.plan(day, seed)
+            for (s in 0..2) assertEquals(s, NoticeClock.slotAt(p[s] + NoticeClock.WINDOW_MIN))
+        }
+    }
+
     @Test fun `el plan cae en cada franja con mas de 4 horas entre avisos`() {
         for (seed in 0L until 200L) for (d in 0 until 365) {
             val p = NoticeClock.plan(20260101 + d, seed)
