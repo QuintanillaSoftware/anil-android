@@ -435,13 +435,26 @@ private fun PlayCard(vm: GameViewModel) {
         denied = !ok
         vm.setRemind(ok)
     }
+    var noticesDenied by remember { mutableStateOf(false) }
+    val askNotices = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        noticesDenied = !ok
+        vm.setNotices(ok)
+    }
     SettingsCard(stringResource(R.string.sec_play)) {
-        CordToggle(stringResource(R.string.set_remind), stringResource(R.string.set_remind_d), d.remind) { on ->
+        // v0.13.0: avisos del taller. Sin el permiso se ven apagados, porque no van a llegar.
+        CordToggle(stringResource(R.string.set_notices), stringResource(R.string.set_notices_d), d.notices && !DailyReminder.needsPermission(ctx)) { on ->
+            if (on && DailyReminder.needsPermission(ctx)) askNotices.launch(Manifest.permission.POST_NOTIFICATIONS)
+            else { noticesDenied = false; vm.setNotices(on) }
+        }
+        if (noticesDenied) Text(stringResource(R.string.set_remind_denied), color = Danger, fontSize = 13.sp)
+        // El del Encargo del día solo hace falta con los del taller apagados.
+        val remindOn = d.remind && !d.notices
+        if (!d.notices) CordToggle(stringResource(R.string.set_remind), stringResource(R.string.set_remind_d), remindOn) { on ->
             if (on && DailyReminder.needsPermission(ctx)) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
             else { denied = false; vm.setRemind(on) }
         }
         if (denied) Text(stringResource(R.string.set_remind_denied), color = Danger, fontSize = 13.sp)
-        if (d.remind) {
+        if (remindOn) {
             val fmt = remember { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (h in listOf(8, 12, 19)) {

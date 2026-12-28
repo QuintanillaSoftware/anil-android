@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de la barra de estado: la cabeza del michi (la misma del ícono monocromo) a tamaño completo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="60" android:viewportHeight="60">
+    <group android:translateX="-20" android:translateY="-12">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M25,40 L22,14 L42,28 Z M75,40 L78,14 L58,28 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M22,45 a28,24 0 1,0 56,0 a28,24 0 1,0 -56,0 Z M32,44 a7,8 0 1,0 14,0 a7,8 0 1,0 -14,0 Z M54,44 a7,8 0 1,0 14,0 a7,8 0 1,0 -14,0 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M36.3,45 a3.2,6 0 1,0 6.4,0 a3.2,6 0 1,0 -6.4,0 Z M57.3,45 a3.2,6 0 1,0 6.4,0 a3.2,6 0 1,0 -6.4,0 Z"/>
+    </group>
+</vector>

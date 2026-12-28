@@ -28,6 +28,13 @@ class AnilApp : Application() {
 class MainActivity : ComponentActivity() {
     private val vm: GameViewModel by viewModels()
 
+    companion object {
+        /** ¿El juego está en pantalla? Entonces no hace falta avisar. */
+        @Volatile var visible = false; private set
+        /** Extra de los avisos del taller: abrir directo el Encargo del día. */
+        const val EXTRA_DAILY = "encargo_del_dia"
+    }
+
     // v0.9.0: en Android 7–12 el idioma elegido en Ajustes se aplica aquí.
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(com.quintanillasoftware.anil.data.Language.wrap(newBase))
@@ -46,13 +53,21 @@ class MainActivity : ComponentActivity() {
             ads.prepare(this, allowConsentForm = false, mutedAds = !vm.data.sound)
         }
         setContent { AnilTheme { AppRoot(vm, ads) } }
-        if (savedInstanceState == null) handleDebugLink(intent)
+        if (savedInstanceState == null) { handleNotice(intent); handleDebugLink(intent) }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        handleNotice(intent)
         handleDebugLink(intent)
+    }
+
+    /** Se tocó un aviso del taller: abre el Encargo del día, sin quitar un nivel a medias. */
+    private fun handleNotice(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_DAILY, false) != true) return
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        if (vm.data.tutorialSeen && (vm.screen == Screen.INTRO || vm.screen == Screen.HOME)) vm.openDaily()
     }
 
     /**
@@ -67,6 +82,11 @@ class MainActivity : ComponentActivity() {
         val data = intent?.data ?: return
         if (data.scheme != "anil" || data.host != "debug") return
         vm.showRewards = false; vm.justClaimed = null
+        // v0.13.0: &oferta=1 vuelve a ofrecer los avisos en la portada; &notificar=0..2 muestra uno de esa franja.
+        vm.debugNoticesAsked(data.getQueryParameter("oferta") == null)
+        data.getQueryParameter("notificar")?.toIntOrNull()?.takeIf { it in 0..2 }?.let {
+            com.quintanillasoftware.anil.data.WorkshopNotices.show(this, it, vm.data); return
+        }
         data.getQueryParameter("progreso")?.toIntOrNull()?.let { n ->
             vm.debugProgress(n, data.getQueryParameter("reclamadas")?.toIntOrNull() ?: 0, data.getQueryParameter("visto")?.toIntOrNull() ?: n)
         }
@@ -78,7 +98,7 @@ class MainActivity : ComponentActivity() {
         data.getQueryParameter("zurdo")?.let { vm.setLeftHanded(it == "1") }
         data.getQueryParameter("rapida")?.let { vm.setFastVat(it == "1") }
         data.getQueryParameter("encendida")?.let { vm.setKeepAwake(it == "1") }
-        data.getQueryParameter("aviso")?.let { vm.setRemind(it == "1") }
+        data.getQueryParameter("aviso")?.let { vm.setRemind(it == "1"); vm.setNotices(it != "1") }
         data.getQueryParameter("musica")?.toIntOrNull()?.let { vm.setMusicVol(it) }
         data.getQueryParameter("bajar")?.toIntOrNull()?.let { vm.settingsScrollTo = it }
         when (data.getQueryParameter("pantalla")) {
@@ -110,10 +130,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        visible = true
+        com.quintanillasoftware.anil.data.WorkshopNotices.opened(this)
         vm.onResume()
     }
 
     override fun onPause() {
+        visible = false
         // Guardado inmediato: el progreso sobrevive a llamadas o a que Android cierre la app.
         vm.onPause()
         super.onPause()

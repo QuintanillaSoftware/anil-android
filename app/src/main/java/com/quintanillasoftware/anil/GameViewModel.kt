@@ -27,7 +27,7 @@ import com.quintanillasoftware.anil.core.TieLine
 import com.quintanillasoftware.anil.data.SaveData
 import com.quintanillasoftware.anil.data.SaveStore
 import com.quintanillasoftware.anil.data.Telemetry
-import com.quintanillasoftware.anil.data.DailyReminder
+import com.quintanillasoftware.anil.data.Alerts
 import java.time.LocalDate
 
 enum class Screen { INTRO, HOME, LEVELS, GAME, TUTORIAL, GUIDE, ABOUT, PRIVACY, SETTINGS, NOTEBOOK }
@@ -68,8 +68,8 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         applyPrefs()
-        // v0.9.0: vuelve a programar el aviso diario (por si cambió la hora del teléfono).
-        runCatching { DailyReminder.schedule(app, data) }
+        // Vuelve a programar los avisos (por si cambió la hora del teléfono).
+        Alerts.schedule(app, data)
     }
 
     // ---------------------------------------------------------- Ajustes (v0.7.0)
@@ -119,8 +119,14 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /** Al soltar el deslizador de efectos suena una muestra con el volumen nuevo. */
     fun sfxSample() { if (data.sound && data.sfx) SoundPlayer.play(Sfx.TAP) }
 
-    fun setRemind(on: Boolean) { setPrefs(data.copy(remind = on)); DailyReminder.schedule(getApplication<Application>(), data) }
-    fun setRemindHour(h: Int) { setPrefs(data.copy(remindHour = h)); DailyReminder.schedule(getApplication<Application>(), data) }
+    fun setRemind(on: Boolean) { setPrefs(data.copy(remind = on)); Alerts.schedule(getApplication<Application>(), data) }
+    fun setRemindHour(h: Int) { setPrefs(data.copy(remindHour = h)); Alerts.schedule(getApplication<Application>(), data) }
+    /** v0.13.0: avisos del taller. Encenderlos o apagarlos también cuenta como respuesta a la oferta de la portada. */
+    fun setNotices(on: Boolean) { setPrefs(data.copy(notices = on, noticesAsked = true)); Alerts.schedule(getApplication<Application>(), data) }
+    /** La portada los ofrece una vez, cuando ya se ganó el primer nivel. */
+    val offerNotices: Boolean get() = !data.noticesAsked && data.nextLevel > 0 && !showRewards && justClaimed == null
+    /** Solo para las pruebas de la CI: con false, la portada vuelve a ofrecerlos. */
+    fun debugNoticesAsked(asked: Boolean) = setPrefs(data.copy(noticesAsked = asked))
     fun setLeftHanded(on: Boolean) = setPrefs(data.copy(leftHanded = on))
     fun setKeepAwake(on: Boolean) = setPrefs(data.copy(keepAwake = on))
     fun setFastVat(on: Boolean) = setPrefs(data.copy(fastVat = on))
@@ -144,6 +150,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
                 highContrast = d.highContrast, reviewAsked = d.reviewAsked,
                 musicVol = d.musicVol, sfxVol = d.sfxVol, remind = d.remind, remindHour = d.remindHour,
                 leftHanded = d.leftHanded, keepAwake = d.keepAwake, fastVat = d.fastVat,
+                notices = d.notices, noticesAsked = d.noticesAsked,
             ),
         )
     }
@@ -287,7 +294,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     val rewardsReady: Int get() = (Rewards.reached(data.totalStars) - data.rewardsClaimed).coerceAtLeast(0)
     val decor: Set<Int> get() = Rewards.decorOwned(data.rewardsClaimed)
 
-    /** El jugador vio el video completo: recibe la siguiente recompensa. */
+    /** El jugador vio el video completo (o no había video): recibe la siguiente recompensa. */
     fun claimNextReward() {
         if (rewardsReady <= 0) return
         val i = data.rewardsClaimed
@@ -385,13 +392,14 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * Usa una pista: muestra con animación el siguiente movimiento del maestro.
      * Primero las 2 gratis del nivel, luego las de reserva; después, una por video
-     * ([fromVideo] = true cuando AdMob avisó que el video se vio completo).
+     * ([fromVideo] = true cuando AdMob avisó que el video se vio completo;
+     * [noVideo] = true cuando no había video y la pista va gratis).
      */
-    fun hint(fromVideo: Boolean = false) {
+    fun hint(fromVideo: Boolean = false, noVideo: Boolean = false) {
         if (busy || outcome != null) return
         // Si la pista ya se está mostrando, no se gasta otra.
         if (hintShowing) { SoundPlayer.play(Sfx.TAP); return }
-        if (!fromVideo && hintNeedsVideo) return
+        if (!fromVideo && !noVideo && hintNeedsVideo) return
         var step = stepOf(cloth)
         if (step == null) {
             // Te desviaste: vuelve al último estado que sí iba por el camino del maestro.
@@ -408,6 +416,7 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         if (step == null) return
         val origen = when {
             fromVideo -> "video"
+            noVideo -> "sin_video"
             hintIntro -> { hintIntro = false; "gratis" }
             hintsLeft > 0 -> { hintsLeft--; "gratis" }
             else -> { data = data.copy(reserveHints = data.reserveHints - 1); store.save(data); "reserva" }
@@ -418,9 +427,14 @@ class GameViewModel(app: Application) : AndroidViewModel(app) {
         SoundPlayer.play(Sfx.TAP)
     }
 
-    /** Pista por video: avisa en la barra si el video no se pudo ver completo. */
-    fun hintVideoFailed(closedEarly: Boolean) {
-        nudge = (if (closedEarly) R.string.hint_video_closed else R.string.hint_video_none) to nowMs()
+    /** Pista por video: avisa en la barra si el jugador cerró el video antes del final. */
+    fun hintVideoClosed() { nudge = R.string.hint_video_closed to nowMs() }
+
+    /** No había video (sin internet o sin anuncio): la pista se da igual, gratis (v0.12.2). */
+    fun hintWithoutVideo() {
+        if (busy || outcome != null) return
+        nudge = R.string.hint_video_none to nowMs()
+        hint(noVideo = true)
     }
 
     /**

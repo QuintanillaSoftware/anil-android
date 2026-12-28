@@ -19,6 +19,7 @@ import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import java.util.concurrent.Executors
+import kotlinx.coroutines.delay
 
 /**
  * Único punto de contacto con AdMob (GMA Next-Gen SDK, el mismo de Constelia)
@@ -29,13 +30,15 @@ import java.util.concurrent.Executors
  *
  *  - El SDK no se inicia hasta que el jugador alcanza su primera recompensa
  *    o se le acaban las pistas gratis de un nivel.
- *  - Sin internet simplemente no hay video (la recompensa espera).
+ *  - Sin video disponible (sin internet o sin anuncio), el juego da la pista o la
+ *    recompensa igual, gratis (v0.12.2).
  *  - Los callbacks del SDK pueden llegar en otro hilo: todo pasa al hilo principal.
  */
 class AdService(context: Context) {
 
     companion object {
         private const val TAG = "AdService"
+        private const val MAX_WAIT_MS = 5_000L
         // IDs de AdMob: vienen de app/build.gradle.kts. En los APK de prueba son
         // siempre los de prueba de Google; en la versión de Play, los reales
         // (gradle.properties → admob.appId y admob.rewarded).
@@ -55,6 +58,8 @@ class AdService(context: Context) {
     private var initStarted = false
     private var rewarded: RewardedAd? = null
     private var loadingRewarded = false
+    /** La última carga terminó sin video: no vale la pena seguir esperando. */
+    private var loadFailed = false
     private var muted = false
 
     /** ¿La ley pide ofrecer el botón "Opciones de privacidad"? (lo decide Google UMP según la región). */
@@ -123,6 +128,7 @@ class AdService(context: Context) {
     private fun loadRewarded() {
         if (!sdkReady || rewarded != null || loadingRewarded) return
         loadingRewarded = true
+        loadFailed = false
         RewardedAd.load(
             AdRequest.Builder(REWARDED_ID).build(),
             object : AdLoadCallback<RewardedAd> {
@@ -130,7 +136,7 @@ class AdService(context: Context) {
                     main.post { rewarded = ad; loadingRewarded = false }
                 }
                 override fun onAdFailedToLoad(adError: LoadAdError) {
-                    main.post { loadingRewarded = false }
+                    main.post { loadingRewarded = false; loadFailed = true }
                     Log.i(TAG, "Video no cargó: ${adError.message}")
                 }
             },
@@ -140,8 +146,19 @@ class AdService(context: Context) {
     fun rewardedReady(): Boolean = sdkReady && rewarded != null
 
     /**
+     * Espera a que el video esté listo, sin dejar al jugador colgado: termina en
+     * cuanto carga, en cuanto AdMob dice que no hay, o a los [MAX_WAIT_MS].
+     */
+    suspend fun awaitRewarded(): Boolean {
+        var waited = 0L
+        while (!rewardedReady() && !(loadFailed && !loadingRewarded) && waited < MAX_WAIT_MS) { delay(250); waited += 250 }
+        return rewardedReady()
+    }
+
+    /**
      * Muestra el video con recompensa. La recompensa se entrega solo si AdMob
-     * avisa que se vio completo.
+     * avisa que se vio completo; si no hay video, se devuelve UNAVAILABLE y el
+     * juego la da gratis.
      */
     fun showRewarded(activity: Activity, placement: String, onResult: (RewardResult) -> Unit) {
         val ad = rewarded

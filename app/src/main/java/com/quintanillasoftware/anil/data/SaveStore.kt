@@ -62,6 +62,11 @@ data class SaveData(
     val keepAwake: Boolean = false,
     /** Tina rápida: doblar, girar y abrir duran la mitad. */
     val fastVat: Boolean = false,
+    // --- v0.13.0: avisos del taller ---
+    /** Hasta 3 avisos temáticos al día, a horas sorpresa. */
+    val notices: Boolean = true,
+    /** ¿Ya se ofrecieron en la portada? (una sola vez). */
+    val noticesAsked: Boolean = false,
 ) {
     val totalStars: Int get() = stars.values.sum()
 }
@@ -115,6 +120,8 @@ class SaveStore(context: Context) {
             leftHanded = o.optBoolean("leftHanded", false),
             keepAwake = o.optBoolean("keepAwake", false),
             fastVat = o.optBoolean("fastVat", false),
+            notices = o.optBoolean("notices", true),
+            noticesAsked = o.optBoolean("noticesAsked", false),
         )
     }.getOrElse { SaveData() }
 
@@ -155,6 +162,8 @@ class SaveStore(context: Context) {
                 .put("leftHanded", d.leftHanded)
                 .put("keepAwake", d.keepAwake)
                 .put("fastVat", d.fastVat)
+                .put("notices", d.notices)
+                .put("noticesAsked", d.noticesAsked)
             val tmp = File(file.parentFile, "save.json.tmp")
             tmp.writeText(o.toString())
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }

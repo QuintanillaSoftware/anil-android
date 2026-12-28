@@ -139,7 +139,7 @@
     <string name="reward_loading">Carregando o vídeo…</string>
     <string name="reward_after_prev">Abra a anterior primeiro.</string>
     <string name="reward_missing">Faltam %1$d ★ (abre com %2$d)</string>
-    <string name="reward_no_video">Nenhum vídeo disponível agora. Verifique sua internet e tente de novo: a recompensa espera por você.</string>
+    <string name="reward_no_video">O vídeo não carregou: a recompensa é por nossa conta.</string>
     <string name="reward_closed">É preciso assistir ao vídeo inteiro para ganhar. Você pode tentar de novo.</string>
     <string name="reward_test_ads">Versão de teste: os vídeos são anúncios de teste do Google.</string>
     <string name="close_big_rewards">Fechar</string>
@@ -302,10 +302,10 @@
         <item>Añil: Dobrar, amarrar e tingir (“Añil” ou “o jogo”) é um app da Quintanilla Software, um estúdio independente com sede em El Salvador. Esta política explica quais dados o jogo usa, para quê e quais escolhas você tem.</item>
         <item>O Añil não tem contas, cadastro nem servidores próprios. Não pedimos seu nome, e-mail, telefone, contatos, localização, fotos nem microfone.\n\nSeu progresso fica no seu celular. O que sai do aparelho é o que o Google precisa para mostrar um vídeo com recompensa quando você pede, além de estatísticas de jogo anônimas e relatórios de falhas enviados ao Google Firebase.</item>
         <item>Seus níveis resolvidos, jogadas e estrelas, as recompensas resgatadas, suas dicas de reserva, a sequência de encomendas do dia e seus ajustes.\n\nEles ficam num arquivo interno do app. Não os enviamos a nenhum servidor e nunca os vemos. Podem ser incluídos no backup automático do Android na sua conta Google, se você o tiver ativado; o Google gerencia esse backup conforme suas configurações.</item>
-        <item>Añil só mostra vídeos com recompensa, e só quando você pede: ao tocar em “Assista a um vídeo” para receber uma recompensa de estrelas, ou em “▶ Dica” para ganhar mais uma dica depois de usar as grátis do nível. Nunca aparece um anúncio enquanto você joga nem sem você pedir. O componente de anúncios do Google não é iniciado até você chegar à primeira recompensa ou acabar as dicas grátis de um nível.\n\nQuando usado, o Google Mobile Ads SDK pode coletar e enviar ao Google: o ID de publicidade do aparelho, o endereço IP (do qual se deduz uma localização aproximada), dados técnicos do aparelho e do app, suas interações com o anúncio e diagnósticos de falhas do próprio SDK. Esses dados são criptografados em trânsito e o Google os trata conforme sua política: policies.google.com/privacy e policies.google.com/technologies/partner-sites.\n\nSem conexão com a internet nenhum vídeo carrega e o jogo funciona igual: a recompensa espera por você.</item>
+        <item>Añil só mostra vídeos com recompensa, e só quando você pede: ao tocar em “Assista a um vídeo” para receber uma recompensa de estrelas, ou em “▶ Dica” para ganhar mais uma dica depois de usar as grátis do nível. Nunca aparece um anúncio enquanto você joga nem sem você pedir. O componente de anúncios do Google não é iniciado até você chegar à primeira recompensa ou acabar as dicas grátis de um nível.\n\nQuando usado, o Google Mobile Ads SDK pode coletar e enviar ao Google: o ID de publicidade do aparelho, o endereço IP (do qual se deduz uma localização aproximada), dados técnicos do aparelho e do app, suas interações com o anúncio e diagnósticos de falhas do próprio SDK. Esses dados são criptografados em trânsito e o Google os trata conforme sua política: policies.google.com/privacy e policies.google.com/technologies/partner-sites.\n\nSem conexão com a internet nenhum vídeo carrega e o jogo funciona igual: se não houver vídeo, você recebe a dica ou a recompensa mesmo assim.</item>
         <item>Se você estiver no Espaço Econômico Europeu, no Reino Unido, na Suíça ou em outra região que exija, o jogo pede seu consentimento com a ferramenta do Google (UMP) antes de mostrar anúncios personalizados. Você pode mudar sua escolha a qualquer momento com o botão “Opções de privacidade de anúncios” em Sobre.\n\nVocê também pode redefinir ou excluir seu ID de publicidade, ou desativar os anúncios personalizados, nas configurações do Android (Google → Anúncios).</item>
         <item>Para saber quais níveis estão difíceis demais e corrigir erros, o Añil usa duas ferramentas do Google Firebase:\n\n• Google Analytics para Firebase: registra eventos de jogo anônimos (nível aberto, se deu certo, estrelas, jogadas, dicas usadas e se um vídeo com recompensa foi assistido), o idioma do jogo e dados técnicos como modelo do aparelho, versão do Android, país e um identificador de instalação do app. Não inclui seu nome nem nada que você escreva.\n• Firebase Crashlytics: se o jogo fechar de repente, envia um relatório técnico (onde o código falhou, modelo do aparelho, versão do Android e o nível em jogo).\n\nO Google trata esses dados em nosso nome segundo os termos dele: firebase.google.com/support/privacy. Se você tocar em “Compartilhar” na Encomenda do dia, o jogo cria uma imagem e um texto com seu resultado e os entrega ao app que você escolher; eles só são enviados se você enviar.</item>
-        <item>O jogo não pede permissões sensíveis. Usa só internet, o estado da rede e o ID de publicidade, que o componente do Google precisa para os vídeos com recompensa.\n\nSe você ligar o Lembrete da Encomenda do dia em Ajustes, o Android pede permissão para mostrar notificações. O lembrete é programado no seu telefone e não envia nada a lugar nenhum.</item>
+        <item>O jogo não pede permissões sensíveis. Usa só internet, o estado da rede e o ID de publicidade, que o componente do Google precisa para os vídeos com recompensa.\n\nSe você aceitar os avisos da oficina (até 3 por dia) ou ligar o Lembrete da Encomenda do dia em Ajustes, o Android pode pedir permissão para mostrar notificações. Os avisos são escolhidos e programados no seu telefone, não enviam nada a lugar nenhum e podem ser desligados em Ajustes.</item>
         <item>Os dados do jogo ficam no seu celular enquanto o app estiver instalado. Para apagar tudo: Configurações do Android → Apps → Añil → Armazenamento → Limpar dados, ou desinstale o jogo.\n\nO Firebase guarda as estatísticas de jogo por até 14 meses e os relatórios de falhas por até 90 dias. Os dados recebidos pelo Google são mantidos conforme a política dele. Se você nos escrever por e-mail, usamos sua mensagem só para responder e a guardamos apenas pelo tempo necessário.</item>
         <item>Añil é um quebra-cabeça para todos, mas não é dirigido a menores de 13 anos e não coletamos dados de crianças de propósito. Se você acha que uma criança nos enviou dados por e-mail, escreva para nós e vamos apagá-los.</item>
         <item>Você pode nos pedir acesso, correção ou exclusão de qualquer dado que nos enviou por e-mail, e retirar seu consentimento para anúncios personalizados a qualquer momento pelo jogo ou pelo Android.\n\nSe a forma como o jogo usa os dados mudar, vamos atualizar esta política e sua data, e avisar nas notas da versão.</item>
@@ -314,7 +314,7 @@
     <string name="hint_btn_video">▶ Dica</string>
     <string name="hint_btn_loading">Carregando…</string>
     <string name="hint_video_closed">É preciso assistir ao vídeo inteiro para ganhar a dica. Você pode tentar de novo.</string>
-    <string name="hint_video_none">Nenhum vídeo disponível agora. Verifique sua internet e tente de novo.</string>
+    <string name="hint_video_none">O vídeo não carregou: a dica é por nossa conta.</string>
     <string name="coach_rotate_n">Toque em ↻ Girar %1$d vezes seguidas. Girar é grátis.</string>
     <!-- v0.7.0: ajustes, caderno, conquistas, compartilhar e acessibilidade -->
     <string name="settings">Ajustes</string>
@@ -406,6 +406,13 @@
     <string name="sec_data">Sua oficina</string>
     <string name="set_music_vol_d">Mergulhe o tecido mais fundo para aumentar.</string>
     <string name="set_sfx_vol_d">Tecido, água, cordão e estrelas.</string>
+    <!-- v0.13.0: avisos del taller -->
+    <string name="set_notices">Avisos da oficina</string>
+    <string name="set_notices_d">Até 3 por dia, em horas surpresa: manhã, tarde e noite.</string>
+    <string name="offer_title">Quer notícias da oficina?</string>
+    <string name="offer_text">Até 3 mensagens por dia, em horas surpresa: encomendas curiosas, histórias do anil e travessuras do Michi. Desligue quando quiser em Ajustes.</string>
+    <string name="offer_yes">Sim, me avise</string>
+    <string name="offer_no">Agora não</string>
     <string name="set_remind">Lembrete da Encomenda do dia</string>
     <string name="set_remind_d">Uma notificação na hora que você escolher. Não chega se você já resolveu.</string>
     <string name="set_remind_denied">As notificações do Añil estão desligadas. Ative em Configurações do Android › Apps › Añil.</string>
