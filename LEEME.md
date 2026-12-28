@@ -5,6 +5,12 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.13.1 (avisos de Play Console)
+
+- **androidx.fragment 1.9.2.** Los SDK de Google traían la 1.1.0, que Play Console marca como obsoleta. Se sube con una restricción en `app/build.gradle.kts`.
+- **Google Play Juegos:** inicio de sesión automático (`play/PlayGames.kt`, ID del proyecto en `res/values/games-ids.xml`). El juego no pide nada ni guarda datos del perfil. Con el APK de prueba no conecta, porque su firma no está registrada en Play Console.
+- Política de privacidad con el apartado de Play Juegos, en los 4 idiomas.
+
 ## Novedades de la v0.13.0 (avisos del taller)
 
 - **Hasta 3 notificaciones temáticas al día**, a horas sorpresa: una entre 6 y 11 a. m., una entre 12 y 6 p. m. y una entre 6 y 9 p. m., siempre con 4 horas o más entre una y otra. Cada teléfono tiene sus propias horas.

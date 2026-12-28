@@ -25,6 +25,11 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="${admobAppId}" />
 
+        <!-- Google Play Juegos: ID del proyecto (ver PlayGames.kt). -->
+        <meta-data
+            android:name="com.google.android.gms.games.APP_ID"
+            android:value="@string/game_services_project_id" />
+
         <!-- v0.7.0: entrega la imagen del Encargo del día a la app con que se comparte. -->
         <provider
             android:name="androidx.core.content.FileProvider"

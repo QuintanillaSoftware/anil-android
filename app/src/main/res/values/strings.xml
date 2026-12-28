@@ -278,13 +278,13 @@
     <string-array name="credit_who">
         <item>Made for Añil by Quintanilla Software, synthesized and drawn with code.</item>
         <item>Lexend and Inter, SIL Open Font License 1.1.</item>
-        <item>Google Mobile Ads SDK (AdMob) and Google User Messaging Platform for consent; Google Firebase (Analytics and Crashlytics) for statistics and crash reports.</item>
+        <item>Google Mobile Ads SDK (AdMob) and Google User Messaging Platform for consent; Google Firebase (Analytics and Crashlytics) for statistics and crash reports; Google Play Games for automatic sign-in.</item>
         <item>Jetpack Compose and AndroidX libraries, Apache License 2.0.</item>
         <item>Inspired by jiquilite and the hand-dyeing tradition of El Salvador.</item>
     </string-array>
     <string name="privacy_title">Privacy policy</string>
     <string name="privacy_app">Añil: Fold, tie and dye · %1$s</string>
-    <string name="privacy_updated">Last updated: December 15, 2026</string>
+    <string name="privacy_updated">Last updated: December 27, 2026</string>
     <string name="privacy_contact">For any privacy question, write to us:</string>
     <string-array name="privacy_titles">
         <item>Who we are</item>
@@ -293,6 +293,7 @@
         <item>Rewarded videos (Google AdMob)</item>
         <item>Consent</item>
         <item>Game statistics and crash reports (Firebase)</item>
+        <item>Google Play Games (optional)</item>
         <item>Permissions</item>
         <item>How to delete your data</item>
         <item>Children</item>
@@ -305,6 +306,7 @@
         <item>Añil only shows rewarded videos, and only when you ask: when you tap “Watch a video” to receive a star reward, or “▶ Hint” to get one more hint after using the level\'s free ones. An ad never appears while you play or without you asking. Google\'s ads component doesn\'t start until you reach your first reward or run out of free hints on a level.\n\nWhen used, the Google Mobile Ads SDK may collect and send to Google: the device\'s advertising ID, the IP address (from which an approximate location is inferred), technical data about the device and app, your interactions with the ad and crash diagnostics of the SDK itself. This data is encrypted in transit and Google handles it under its policy: policies.google.com/privacy and policies.google.com/technologies/partner-sites.\n\nWithout an internet connection no videos load and the game works the same: if there is no video, you get the hint or the reward anyway.</item>
         <item>If you are in the European Economic Area, the United Kingdom, Switzerland or another region that requires it, the game asks for your consent with Google\'s tool (UMP) before showing personalized ads. You can change your choice at any time with the “Ad privacy options” button in About.\n\nYou can also reset or delete your advertising ID, or opt out of personalized ads, in Android settings (Google → Ads).</item>
         <item>To find out which levels are too hard and fix errors, Añil uses two Google Firebase tools:\n\n• Google Analytics for Firebase: records anonymous play events (level opened, whether it was solved, stars, moves, hints used and whether a rewarded video was watched), the game language and technical data such as device model, Android version, country and an app instance ID. It doesn\'t include your name or anything you write.\n• Firebase Crashlytics: if the game closes unexpectedly, it sends a technical report (where in the code it failed, device model, Android version and the level being played).\n\nGoogle processes this data on our behalf under its terms: firebase.google.com/support/privacy. If you tap “Share” on the Order of the day, the game makes an image and a text with your result and hands them to the app you choose; they are only sent if you send them.</item>
+        <item>If you have a Google Play Games profile with automatic sign-in turned on, Google signs you in when you open Añil, with nothing to tap. Google then receives your player profile and the fact that you play Añil, and handles it under its policy: https://policies.google.com/privacy. We don\'t store any data from your profile.\n\nIt\'s optional: you can turn off automatic sign-in or delete your Play Games data in the Google Play Games settings. The game works the same without it.</item>
         <item>The game asks for no sensitive permissions. It only uses internet, network state and the advertising ID, which Google\'s component needs for rewarded videos.\n\nIf you accept the workshop notices (up to 3 a day) or turn on the Order of the day reminder in Settings, Android may ask your permission to show notifications. Notices are chosen and scheduled on your phone, send nothing anywhere, and can be turned off in Settings.</item>
         <item>Game data stays on your phone while the app is installed. To delete all of it: Android Settings → Apps → Añil → Storage → Clear data, or uninstall the game.\n\nFirebase keeps play statistics for up to 14 months and crash reports for up to 90 days. Data received by Google is kept according to its policy. If you email us, we use your message only to reply and keep it only as long as needed to handle your case.</item>
         <item>Añil is a puzzle for everyone, but it is not directed at children under 13 and we don\'t knowingly collect data from children. If you believe a child sent us data by email, write to us and we will delete it.</item>

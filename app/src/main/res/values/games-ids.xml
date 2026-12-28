@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ID del proyecto de Play Juegos (Play Console → Servicios de Juegos → Configuración). No es secreto. -->
+<resources>
+    <string name="game_services_project_id" translatable="false">455919842079</string>
+</resources>

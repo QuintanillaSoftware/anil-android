@@ -278,13 +278,13 @@
     <string-array name="credit_who">
         <item>Feitos para Añil pela Quintanilla Software, sintetizados e desenhados com código.</item>
         <item>Lexend e Inter, SIL Open Font License 1.1.</item>
-        <item>Google Mobile Ads SDK (AdMob) e Google User Messaging Platform para o consentimento; Google Firebase (Analytics e Crashlytics) para estatísticas e relatórios de falhas.</item>
+        <item>Google Mobile Ads SDK (AdMob) e Google User Messaging Platform para o consentimento; Google Firebase (Analytics e Crashlytics) para estatísticas e relatórios de falhas; Google Play Games para o login automático.</item>
         <item>Jetpack Compose e bibliotecas AndroidX, Apache License 2.0.</item>
         <item>Inspirado no jiquilite e na tradição de tingimento artesanal de El Salvador.</item>
     </string-array>
     <string name="privacy_title">Política de privacidade</string>
     <string name="privacy_app">Añil: Dobrar, amarrar e tingir · %1$s</string>
-    <string name="privacy_updated">Última atualização: 15 de dezembro de 2026</string>
+    <string name="privacy_updated">Última atualização: 27 de dezembro de 2026</string>
     <string name="privacy_contact">Para qualquer dúvida sobre privacidade, escreva para nós:</string>
     <string-array name="privacy_titles">
         <item>Quem somos</item>
@@ -293,6 +293,7 @@
         <item>Vídeos com recompensa (Google AdMob)</item>
         <item>Consentimento</item>
         <item>Estatísticas de jogo e relatórios de falhas (Firebase)</item>
+        <item>Google Play Games (opcional)</item>
         <item>Permissões</item>
         <item>Como apagar seus dados</item>
         <item>Crianças</item>
@@ -305,6 +306,7 @@
         <item>Añil só mostra vídeos com recompensa, e só quando você pede: ao tocar em “Assista a um vídeo” para receber uma recompensa de estrelas, ou em “▶ Dica” para ganhar mais uma dica depois de usar as grátis do nível. Nunca aparece um anúncio enquanto você joga nem sem você pedir. O componente de anúncios do Google não é iniciado até você chegar à primeira recompensa ou acabar as dicas grátis de um nível.\n\nQuando usado, o Google Mobile Ads SDK pode coletar e enviar ao Google: o ID de publicidade do aparelho, o endereço IP (do qual se deduz uma localização aproximada), dados técnicos do aparelho e do app, suas interações com o anúncio e diagnósticos de falhas do próprio SDK. Esses dados são criptografados em trânsito e o Google os trata conforme sua política: policies.google.com/privacy e policies.google.com/technologies/partner-sites.\n\nSem conexão com a internet nenhum vídeo carrega e o jogo funciona igual: se não houver vídeo, você recebe a dica ou a recompensa mesmo assim.</item>
         <item>Se você estiver no Espaço Econômico Europeu, no Reino Unido, na Suíça ou em outra região que exija, o jogo pede seu consentimento com a ferramenta do Google (UMP) antes de mostrar anúncios personalizados. Você pode mudar sua escolha a qualquer momento com o botão “Opções de privacidade de anúncios” em Sobre.\n\nVocê também pode redefinir ou excluir seu ID de publicidade, ou desativar os anúncios personalizados, nas configurações do Android (Google → Anúncios).</item>
         <item>Para saber quais níveis estão difíceis demais e corrigir erros, o Añil usa duas ferramentas do Google Firebase:\n\n• Google Analytics para Firebase: registra eventos de jogo anônimos (nível aberto, se deu certo, estrelas, jogadas, dicas usadas e se um vídeo com recompensa foi assistido), o idioma do jogo e dados técnicos como modelo do aparelho, versão do Android, país e um identificador de instalação do app. Não inclui seu nome nem nada que você escreva.\n• Firebase Crashlytics: se o jogo fechar de repente, envia um relatório técnico (onde o código falhou, modelo do aparelho, versão do Android e o nível em jogo).\n\nO Google trata esses dados em nosso nome segundo os termos dele: firebase.google.com/support/privacy. Se você tocar em “Compartilhar” na Encomenda do dia, o jogo cria uma imagem e um texto com seu resultado e os entrega ao app que você escolher; eles só são enviados se você enviar.</item>
+        <item>Se você tem um perfil do Google Play Games com o login automático ativado, o Google conecta você ao abrir o Añil, sem tocar em nada. O Google recebe então seu perfil de jogador e o fato de que você joga Añil, e trata esses dados conforme a política dele: https://policies.google.com/privacy. Nós não guardamos nenhum dado do seu perfil.\n\nÉ opcional: você pode desativar o login automático ou apagar seus dados do Play Games nas configurações do Google Play Games. Sem ele, o jogo funciona igual.</item>
         <item>O jogo não pede permissões sensíveis. Usa só internet, o estado da rede e o ID de publicidade, que o componente do Google precisa para os vídeos com recompensa.\n\nSe você aceitar os avisos da oficina (até 3 por dia) ou ligar o Lembrete da Encomenda do dia em Ajustes, o Android pode pedir permissão para mostrar notificações. Os avisos são escolhidos e programados no seu telefone, não enviam nada a lugar nenhum e podem ser desligados em Ajustes.</item>
         <item>Os dados do jogo ficam no seu celular enquanto o app estiver instalado. Para apagar tudo: Configurações do Android → Apps → Añil → Armazenamento → Limpar dados, ou desinstale o jogo.\n\nO Firebase guarda as estatísticas de jogo por até 14 meses e os relatórios de falhas por até 90 dias. Os dados recebidos pelo Google são mantidos conforme a política dele. Se você nos escrever por e-mail, usamos sua mensagem só para responder e a guardamos apenas pelo tempo necessário.</item>
         <item>Añil é um quebra-cabeça para todos, mas não é dirigido a menores de 13 anos e não coletamos dados de crianças de propósito. Se você acha que uma criança nos enviou dados por e-mail, escreva para nós e vamos apagá-los.</item>
