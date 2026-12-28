@@ -22,6 +22,7 @@ class AnilApp : Application() {
         // Firebase (si el APK trae google-services.json): estadísticas y cierres inesperados.
         com.quintanillasoftware.anil.data.Telemetry.init(this)
         runCatching { com.quintanillasoftware.anil.data.Telemetry.setLanguage(com.quintanillasoftware.anil.data.Language.shown(this)) }
+        com.quintanillasoftware.anil.play.PlayGames.init(this)
     }
 }
 
