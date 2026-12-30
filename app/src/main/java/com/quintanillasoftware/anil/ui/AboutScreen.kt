@@ -61,7 +61,6 @@ import kotlin.math.sin
 object Studio {
     const val NAME = "Quintanilla Software"
     const val TAGLINE = "Ideas que cobran vida."
-    const val FOUNDER = "Aldo Moisés Quintanilla Quintanilla"
     const val YEAR = "2026"
     const val EMAIL = "quintanillasoftware@gmail.com"
     const val WEB = "https://quintanillasoftware.github.io"
@@ -130,9 +129,6 @@ fun AboutScreen(vm: GameViewModel, ads: AdService, scroll: ScrollState) {
                 Text(Studio.TAGLINE, fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, color = Studio.LimaVector)
                 BrandText(stringResource(R.string.about_studio_line), Modifier.padding(top = 6.dp))
                 BrandText(stringResource(R.string.about_country), alpha = 0.75f)
-                Spacer(Modifier.height(12.dp))
-                BrandLabel(stringResource(R.string.about_design))
-                Text(Studio.FOUNDER, fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Studio.BlancoNiebla, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(12.dp))
                 BrandLabel(stringResource(R.string.about_support))
                 BrandText(stringResource(R.string.about_support_hint), alpha = 0.75f)

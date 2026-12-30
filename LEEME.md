@@ -5,6 +5,10 @@ Kotlin + Jetpack Compose, sin servidores. Sonido 100 % generado con código.
 
 Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con capturas en `capturas/`).
 
+## Novedades de la v0.13.2 (solo la empresa)
+
+- Acerca de nombra únicamente a Quintanilla Software, sin personas.
+
 ## Novedades de la v0.13.1 (avisos de Play Console)
 
 - **androidx.fragment 1.9.2.** Los SDK de Google traían la 1.1.0, que Play Console marca como obsoleta. Se sube con una restricción en `app/build.gradle.kts`.
@@ -95,7 +99,7 @@ Descarga directa del APK de prueba: rama `apk` → `anil-latest.apk` (con captur
 
 - **"Un juego de Quintanilla Software" ahora es un enlace** (abajo en la portada, subrayado y con ›) que abre **Acerca de**:
   - El juego: nombre, versión y compilación, y qué es Añil.
-  - **La ficha del estudio con la identidad de marca**: logotipo QS oficial sobre Grafito Núcleo, acento Lima Vector, borde Azul Pulso y la tipografía Inter; el lema "Ideas que cobran vida.", la descripción del estudio, El Salvador y "Diseño y desarrollo: Aldo Moisés Quintanilla Quintanilla".
+  - **La ficha del estudio con la identidad de marca**: logotipo QS oficial sobre Grafito Núcleo, acento Lima Vector, borde Azul Pulso y la tipografía Inter; el lema "Ideas que cobran vida.", la descripción del estudio y El Salvador.
   - **Soporte** (quintanillasoftware@gmail.com, abre el correo con el asunto "Añil 0.6.0") y **sitio web** (quintanillasoftware.github.io).
   - **Tu privacidad**: resumen, la **política de privacidad completa dentro del juego** (lo que Google Play pide) y el enlace a la política en la web. Si la ley de tu región lo exige, aparece el botón **"Opciones de privacidad de anuncios"** (formulario de Google UMP).
   - **Créditos y licencias**: sonidos y dibujos hechos con código por QS, Lexend e Inter (SIL OFL 1.1, con el texto completo de las licencias), Google Mobile Ads y UMP, AndroidX (Apache 2.0) y el homenaje al jiquilite. "© 2026 Quintanilla Software. Todos los derechos reservados."
